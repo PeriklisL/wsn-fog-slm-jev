@@ -1,0 +1,17 @@
+# Python
+.venv/
+__pycache__/
+*.pyc
+*.pyo
+
+# Build & caches
+.gradle/
+contiki-ng/
+build/
+*.native
+*.sky
+*.z1
+
+# Logs & temp
+*.log
+.DS_Store
