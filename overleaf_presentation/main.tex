@@ -1,0 +1,272 @@
+\documentclass[aspectratio=169,10pt]{beamer}
+
+% ============================================================================
+% Dual-Engine Overleaf Compatibility (pdfLaTeX AND XeLaTeX / LuaLaTeX)
+% ============================================================================
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[LGR,T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage[greek,english]{babel}
+  \usepackage{alphabeta}
+\else
+  \usepackage{fontspec}
+  \defaultfontfeatures{Ligatures=TeX}
+  \setmainfont{CMU Sans Serif}
+  \setsansfont{CMU Sans Serif}
+  \setmonofont{CMU Typewriter Text}
+  \usepackage[greek,english]{babel}
+\fi
+
+\usetheme{Madrid}
+\usecolortheme{whale}
+\setbeamertemplate{navigation symbols}{}
+
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta, positioning, shapes.geometric}
+
+\definecolor{accentgreen}{RGB}{39,174,96}
+\definecolor{accentred}{RGB}{192,57,43}
+\definecolor{accentblue}{RGB}{41,128,185}
+
+\title[SLM + JEV σε WSN/Fog]{Έξυπνη Ενδιάμεση Αποθήκευση και Συγκέντρωση Δεδομένων WSN στην Άκρη του Δικτύου (SLM + JEV)}
+\subtitle{Προαιρετική Εργασία Μαθήματος «Δίκτυα ΙΙ» (Θέμα 3) --- 2026--2027}
+\author[Περικλής κ.ά.]{Περικλής [Επώνυμο] \and [Όνομα Συμφοιτητή/τριας]}
+\institute[]{Εργαστήριο Δικτύων Επικοινωνιών \& Ασύρματων Δικτύων Αισθητήρων}
+\date{Ιανουάριος 2027}
+
+\begin{document}
+
+% ----------------------------------------------------------------------------
+% Slide 1: Title
+% ----------------------------------------------------------------------------
+\begin{frame}
+  \titlepage
+\end{frame}
+
+% ----------------------------------------------------------------------------
+% Slide 2: Outline
+% ----------------------------------------------------------------------------
+\begin{frame}{Δομή Παρουσίασης}
+  \tableofcontents
+\end{frame}
+
+% ============================================================================
+\section{Πρόβλημα \& Κίνητρο}
+% ============================================================================
+\begin{frame}{Το Δίλημμα των Βιομηχανικών WSNs στην Άκρη του Δικτύου}
+  \begin{columns}[T]
+    \begin{column}{0.48\textwidth}
+      \begin{alertblock}{1. Νεφοκεντρική Προσέγγιση (Send-All)}
+        \begin{itemize}
+          \item Δεκάδες κόμβοι WSN εκπέμπουν συνεχώς τηλεμετρία (CoAP / 6LoWPAN / RPL).
+          \item $>80\%$ των μετρήσεων είναι επαναλαμβανόμενες τιμές ρουτίνας.
+          \item \textbf{Πρόβλημα:} Κορεσμός ζεύξης επιστροφής (backhaul) \& καθυστέρηση WAN.
+        \end{itemize}
+      \end{alertblock}
+    \end{column}
+    \begin{column}{0.48\textwidth}
+      \begin{alertblock}{2. Αδιάκριτο Edge AI (Always-SLM)}
+        \begin{itemize}
+          \item Τοποθέτηση Small Language Model (SLM) στον κόμβο ομίχλης (Fog Node).
+          \item Εξαγωγή συμπεράσματος σε CPU: $\approx 1.0$--$1.5\text{ s}$ ανά πακέτο!
+          \item \textbf{Πρόβλημα:} Με ρυθμό αφίξεων $\approx 3\text{ pkts/s}$, ο κόμβος Fog καταρρέει ($\rho = \lambda/\mu > 3.3$)!
+        \end{itemize}
+      \end{alertblock}
+    \end{column}
+  \end{columns}
+
+  \vspace{0.35cm}
+  \begin{exampleblock}{Ο Στόχος μας (Υβριδικό Agentic AI: SLM + JEV)}
+    Σύζευξη ενός τοπικού κβαντισμένου SLM (\texttt{Qwen2.5-0.5B Q4\_K\_M}) με το μοντέλο αποφάσεων \textbf{Joint Energy-Value (JEV)} για ταυτόχρονη ελαχιστοποίηση κίνησης backhaul, ενέργειας Fog και καθυστέρησης κρίσιμων συναγερμών.
+  \end{exampleblock}
+\end{frame}
+
+% ============================================================================
+\section{Αρχιτεκτονική Συστήματος}
+% ============================================================================
+\begin{frame}{Αρχιτεκτονική Τριών Επιπέδων (WSN --- Fog --- Cloud)}
+  \centering
+  \resizebox{0.96\textwidth}{!}{%
+  \begin{tikzpicture}[
+    box/.style={rectangle, rounded corners=4pt, draw=black!75, thick, minimum height=1.0cm, align=center, font=\footnotesize},
+    arr/.style={-{Stealth[length=2.5mm]}, thick}
+  ]
+    \node[box, fill=cyan!12, minimum width=2.8cm] (wsn) {\textbf{16-Mote WSN (Cooja)}\\IEEE 802.15.4 / 6LoWPAN\\Multi-Hop RPL + CoAP CON};
+    \node[box, fill=orange!15, right=1.0cm of wsn, minimum width=2.8cm] (gate) {\textbf{Novelty Gate}\\Envelope \& $\Delta_k$\\($0.07\text{ ms}$)};
+    \node[box, fill=yellow!22, above=0.55cm of gate, minimum width=2.8cm] (slm) {\textbf{Local SLM Engine}\\\texttt{Qwen2.5-0.5B-Instruct}\\\texttt{GGUF Q4\_K\_M}};
+    \node[box, fill=orange!25, right=1.0cm of gate, minimum width=2.9cm] (jev) {\textbf{JEV Optimizer}\\$\arg\max_a \mathcal{U}(a)$};
+    \node[box, fill=green!14, right=1.0cm of jev, minimum width=3.1cm] (actions) {1. \texttt{CACHE} (Local RAM)\\2. \texttt{SUMMARIZE} (SLM)\\3. \texttt{DIRECT\_FORWARD}};
+    \node[box, fill=purple!12, right=1.0cm of actions, minimum width=2.5cm] (cloud) {\textbf{Cloud API}\\FastAPI\\Ingestion};
+
+    \draw[arr] (wsn) -- node[above, font=\scriptsize] {CoAP} (gate);
+    \draw[arr] (gate) -- node[left, font=\scriptsize] {$\eta_k \ge 0.25$} (slm);
+    \draw[arr] (slm) -| node[above, pos=0.25, font=\scriptsize] {VoI $\nu_k$} (jev);
+    \draw[arr] (gate) -- node[below, font=\scriptsize] {Fast $\nu_k$} (jev);
+    \draw[arr] (jev) -- (actions);
+    \draw[arr] (actions) -- (cloud);
+  \end{tikzpicture}%
+  }
+
+  \vspace{0.3cm}
+  \begin{itemize}
+    \item \textbf{Μηδενική Διαρροή Ετικετών (Zero Label Leakage):} Στον αέρα ταξιδεύουν μόνο αριθμητικές τιμές (\texttt{node|seq|temp|vib|bat}) μεγέθους $15$--$18\text{ B}$.
+    \item \textbf{Αποτύπωμα Μνήμης Fog:} Μόλις $\approx 640$--$682\text{ MB}$ RAM (κατάλληλο για Raspberry Pi 4/5 \& Jetson).
+  \end{itemize}
+\end{frame}
+
+% ============================================================================
+\section{Μαθηματικό Μοντέλο SLM \& JEV}
+% ============================================================================
+\begin{frame}{Δυναμικός Δείκτης Σημασιολογικής Αξίας ($\nu_k$) \& Εξίσωση JEV}
+  \begin{block}{1. Υβριδική Εκτίμηση Σημασιολογικής Αξίας ($\nu_k \in [0,1]$)}
+    \begin{itemize}
+      \item Δείκτης καινοτομίας $\eta_k = 0.65\,s_{\text{phys}}(T_k, V_k) + 0.35\,\Delta_k$ (με ασύμμετρη αναγνώριση επαναφοράς/ψύξης ώστε να μην πυροδοτούνται ψευδείς συναγερμοί).
+      \item Αν $\eta_k < 0.25$: Ακαριαία εκτίμηση σε $0.07\text{ ms}$ χωρίς κλήση SLM.
+      \item Αν $\eta_k \ge 0.25$: Λεκτικοποίηση συμφραζομένων \& 4-shot JSON κλήση στο \texttt{Qwen2.5-0.5B}.
+    \end{itemize}
+  \end{block}
+
+  \begin{block}{2. Συνάρτηση Χρησιμότητας Joint Energy-Value (JEV)}
+    \[
+      a_k^* = \arg\max_{a \in \mathcal{A}} \Big[\, w_v \, \mathcal{V}(a \mid \nu_k, r_{\text{buf}}) - w_e \, \mathcal{E}_{\text{fog}}(a \mid p_{\text{cpu}}) - w_t \, \mathcal{C}_{\text{net}}(a) \,\Big]
+    \]
+    \begin{itemize}
+      \item $w_v = 0.55$ (Αξία), $w_e = 0.20$ (Ενέργεια Fog), $w_t = 0.25$ (Κόστος Δικτύου Cloud).
+      \item Προσαρμόζεται δυναμικά στην πληρότητα της cache ($r_{\text{buf}}$) και στον φόρτο CPU ($p_{\text{cpu}}$).
+    \end{itemize}
+  \end{block}
+\end{frame}
+
+% ============================================================================
+\section{Υλοποίηση Contiki-NG / Cooja}
+% ============================================================================
+\begin{frame}{Τοπολογία 16 Κόμβων Πολλαπλών Αλμάτων στο Cooja}
+  \begin{columns}[c]
+    \begin{column}{0.48\textwidth}
+      \begin{itemize}
+        \item \textbf{Λειτουργικό:} Contiki-NG (Docker).
+        \item \textbf{Πρωτόκολλα:} IEEE 802.15.4 (Ch. 26, CSMA/CA), 6LoWPAN (IPHC), RPL-Lite (MRHOF), \texttt{CoAP CON POST /telemetry}.
+        \item \textbf{Ραδιομέσο UDGM:} $R_{\text{tx}} = 40\text{ m}$, $R_{\text{int}} = 60\text{ m}$, απώλειες καναλιού $0.98 \times 0.98$.
+        \item \textbf{2-Hop Δέντρο:}
+          \begin{itemize}
+            \item \texttt{N1}: DODAG Root \& CoAP Server.
+            \item \texttt{N2--N6}: 1-Hop RPL Relays.
+            \item \texttt{N7--N16}: 2-Hop Outer Leaves.
+          \end{itemize}
+        \item \textbf{Energest:} Καταγραφή CPU, LPM, TX, RX ticks ανά $30\text{ s}$.
+      \end{itemize}
+    \end{column}
+    \begin{column}{0.50\textwidth}
+      \centering
+      \includegraphics[width=0.92\textwidth]{figures/fig1_topology.png}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% ============================================================================
+\section{Πειραματική Αξιολόγηση (5 Seeds)}
+% ============================================================================
+\begin{frame}{Επίδοση WSN \& Ενεργειακό Κόστος Αναμετάδοσης (Energest)}
+  \begin{table}
+    \centering
+    \footnotesize
+    \begin{tabular}{cccccccc}
+      \toprule
+      \textbf{Seed} & \textbf{TX} & \textbf{RX} & \textbf{CoAP PDR} & \textbf{WSN p50} & \textbf{Outer TX} & \textbf{Inner Relay TX} & \textbf{Root TX} \\
+      \midrule
+      101 & 232 & 231 & 0.9957 & 45.0 ms & 0.126\% & 0.438\% & 1.050\% \\
+      202 & 233 & 232 & 0.9957 & 42.5 ms & 0.130\% & 0.451\% & 1.086\% \\
+      303 & 236 & 235 & 0.9958 & 43.0 ms & 0.130\% & 0.445\% & 1.082\% \\
+      404 & 239 & 238 & 0.9958 & 44.0 ms & 0.129\% & 0.460\% & 1.087\% \\
+      505 & 234 & 233 & 0.9957 & 44.0 ms & 0.125\% & 0.446\% & 1.068\% \\
+      \midrule
+      \textbf{Διάμεσος} & \textbf{234} & \textbf{233} & \textbf{0.9957} & \textbf{44.0 ms} & \textbf{0.129\%} & \textbf{0.446\%} & \textbf{1.082\%} \\
+      \bottomrule
+    \end{tabular}
+  \end{table}
+
+  \begin{itemize}
+    \item \textbf{Αξιοπιστία CoAP CON:} $\text{PDR} = 99.57\%$ σε $1{,}174$ μεταδόσεις δύο αλμάτων (p95 καθυστέρησης: $93.7\text{ ms}$).
+    \item \textbf{Φαινόμενο Συμφόρησης Ρίζας (Funneling Effect):} Οι ενδιάμεσοι κόμβοι (\texttt{N2--N6}) ξοδεύουν \textbf{$3.46\times$ περισσότερη ενέργεια εκπομπής} από τα εξωτερικά φύλλα.
+  \end{itemize}
+\end{frame}
+
+% ----------------------------------------------------------------------------
+\begin{frame}{Μελέτη Αφαίρεσης (Ablation Study) σε 5 Ανεξάρτητα Seeds}
+  \centering
+  \includegraphics[width=0.83\textwidth]{figures/fig2_ablation_4panel.png}
+\end{frame}
+
+% ----------------------------------------------------------------------------
+\begin{frame}{Συγκριτικός Πίνακας Πολιτικών στο Fog Node}
+  \begin{table}
+    \centering
+    \footnotesize
+    \begin{tabular}{lcccccc}
+      \toprule
+      \textbf{Πολιτική} & \textbf{Backhaul (B)} & \textbf{Εξοικονόμηση} & \textbf{Fog p50} & \textbf{Ενέργεια / 100p} & \textbf{F1-Score} & \textbf{Crit. Direct} \\
+      \midrule
+      \texttt{Send-All} & $31{,}037$ & $0.00\%$ & $<0.05\text{ ms}$ & $\approx 0\text{ J}$ & N/A & $100.0\%$ \\
+      \texttt{Always-SLM} & $\approx 13{,}900$ & $55.21\%$ & $1{,}449.7\text{ ms}$ & $2{,}355.3\text{ J}$ & $0.824$ & $100.0\%$ \\
+      \texttt{Heuristic + JEV} & $12{,}726$ & $58.48\%$ & $0.04\text{ ms}$ & $0.16\text{ J}$ & $1.000^*$ & $100.0\%$ \\
+      \textbf{\texttt{Hybrid SLM + JEV}} & \textbf{13,447} & \textbf{56.13\%} & \textbf{0.07 ms} & \textbf{677.7 J} & \textbf{0.973} & \textbf{100.0\%} \\
+      \bottomrule
+    \end{tabular}
+  \end{table}
+
+  \begin{itemize}
+    \item \textbf{$-56.13\%$ Κίνηση Backhaul} (95\% CI: $54.72\%$--$58.48\%$).
+    \item \textbf{$-71.2\%$ Υπολογιστική Ενέργεια Fog} έναντι του \texttt{Always-SLM} ($\approx 200/233$ πακέτα παρακάμπτουν το SLM).
+    \item \textbf{Υψηλότερο $F_1 = 0.973$} έναντι του \texttt{Always-SLM} ($0.824$), με \textbf{$100.0\%$ ακαριαία προώθηση} όλων των κρίσιμων συμβάντων!
+  \end{itemize}
+\end{frame}
+
+% ----------------------------------------------------------------------------
+\begin{frame}{Χρονική Εξέλιξη Ροής, VoI ($\nu_k$) και Συμπίεσης (Seed 101)}
+  \centering
+  \includegraphics[width=0.84\textwidth]{figures/fig3_timeseries_voi.png}
+\end{frame}
+
+% ============================================================================
+\section{Ζωντανή Επίδειξη \& Συμπεράσματα}
+% ============================================================================
+\begin{frame}{Ζωντανή Επίδειξη Συστήματος (Live End-to-End Demo)}
+  \begin{block}{Ακολουθία Εκτέλεσης σε 3 Τερματικά}
+    \begin{enumerate}
+      \item \textbf{Cloud Ingestion Server (FastAPI):}\\
+        \texttt{python3 cloud\_mock/server.py}
+      \item \textbf{Fog Agentic AI σε Live Streaming (\texttt{Qwen2.5-0.5B} + JEV):}\\
+        \texttt{python3 fog\_node/fog\_agent.py contiki-ng/tools/cooja/COOJA.testlog --follow}
+      \item \textbf{Εξομοιωτής Cooja (16 Κόμβοι CoAP Multi-Hop):}\\
+        \texttt{./scripts/run\_cooja.sh /home/user/workspace/wsn/simulation.csc}
+    \end{enumerate}
+  \end{block}
+
+  \begin{exampleblock}{Παράδειγμα Σημασιολογικής Σύνοψης από το \texttt{Qwen2.5-0.5B}}
+    \emph{``Cloud logs show 8 readings with average temp 24.2C, vibration 0.30g, 0 elevated alerts, and battery 100-100\%.''}
+  \end{exampleblock}
+\end{frame}
+
+% ----------------------------------------------------------------------------
+\begin{frame}{Συμπεράσματα \& Μελλοντικά Βήματα}
+  \begin{itemize}
+    \item \textbf{Βασικό Εύρημα:} Τα SLMs στην άκρη του δικτύου προσφέρουν ουσιαστική σημασιολογική σύμπτυξη και διάγνωση, αλλά \emph{μόνο} όταν προστατεύονται από μηχανισμό επιλεκτικής ενεργοποίησης και βελτιστοποίησης πόρων (JEV).
+    \item \textbf{Μετρήσιμα Οφέλη:} $-56.1\%$ κίνηση Cloud, $-71.2\%$ ενέργεια Fog, $0.07\text{ ms}$ διάμεση απόκριση, $100\%$ αξιοπιστία στα επείγοντα συμβάντα.
+    \item \textbf{Μελλοντικές Επεκτάσεις:}
+      \begin{enumerate}
+        \item Κλειστός βρόχος ελέγχου (\texttt{CoAP PUT}) από το Fog προς τους αισθητήρες για προσαρμοστική δειγματοληψία.
+        \item Συνδυασμός με χρονοπρογραμματισμένο MAC (\texttt{6TiSCH/TSCH}) και κρυπτογραφία \texttt{OSCORE}.
+        \item Δοκιμή σε φυσική συστοιχία κόμβων \texttt{nRF52840} και Raspberry Pi 5.
+      \end{enumerate}
+  \end{itemize}
+
+  \vspace{0.3cm}
+  \centering
+  \textbf{\Large Ευχαριστούμε! --- Ερωτήσεις;}
+\end{frame}
+
+\end{document}
