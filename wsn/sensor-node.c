@@ -1,147 +1,217 @@
 #include "contiki.h"
+#include "contiki-net.h"
 #include "sys/node-id.h"
 #include "sys/log.h"
+#include "sys/energest.h"
 #include "net/routing/routing.h"
 #include "net/netstack.h"
-#include "net/ipv6/simple-udp.h"
+#include "coap-engine.h"
+#include "coap-blocking-api.h"
 #include "random.h"
 
 #include <stdio.h>
 #include <string.h>
 #include <stdlib.h>
 
-#define LOG_MODULE "WSN-App"
+#define LOG_MODULE "WSN-CoAP"
 #define LOG_LEVEL LOG_LEVEL_INFO
 
-#define UDP_PORT 5678
 #define ROOT_NODE_ID 1
 #define SEND_INTERVAL (5 * CLOCK_SECOND)
+#define ENERGY_REPORT_CYCLES 6 /* Report Energest every ~30s */
 
-static struct simple_udp_connection udp_conn;
-
-PROCESS(sensor_node_process, "Industrial WSN Sensor Node");
-AUTOSTART_PROCESSES(&sensor_node_process);
+static coap_endpoint_t root_ep;
+static uint8_t root_ep_ready = 0;
 
 /*---------------------------------------------------------------------------*/
-/* Receiver Callback (Executed only on Root/Sink Node)                       */
+/* CoAP Resource Handler on Node 1 (RPL Root / Fog Gateway)                  */
 /*---------------------------------------------------------------------------*/
+static void res_telemetry_post_handler(coap_message_t *request,
+                                       coap_message_t *response,
+                                       uint8_t *buffer,
+                                       uint16_t preferred_size,
+                                       int32_t *offset);
+
+RESOURCE(res_telemetry,
+         "title=\"Industrial Telemetry Ingestion\";rt=\"Telemetry\"",
+         NULL,
+         res_telemetry_post_handler,
+         NULL,
+         NULL);
+
 static void
-rx_callback(struct simple_udp_connection *c,
-            const uip_ipaddr_t *sender_addr,
-            uint16_t sender_port,
-            const uip_ipaddr_t *receiver_addr,
-            uint16_t receiver_port,
-            const uint8_t *data,
-            uint16_t datalen)
+res_telemetry_post_handler(coap_message_t *request,
+                           coap_message_t *response,
+                           uint8_t *buffer,
+                           uint16_t preferred_size,
+                           int32_t *offset)
 {
-  char rx_buf[128];
-  uint16_t len = datalen < sizeof(rx_buf) - 1 ? datalen : sizeof(rx_buf) - 1;
-  memcpy(rx_buf, data, len);
+  const uint8_t *payload = NULL;
+  int datalen = coap_get_payload(request, &payload);
+
+  if(datalen <= 0 || payload == NULL) {
+    coap_set_status_code(response, BAD_REQUEST_4_00);
+    return;
+  }
+
+  char rx_buf[96];
+  uint16_t len = (uint16_t)datalen < sizeof(rx_buf) - 1 ? (uint16_t)datalen : sizeof(rx_buf) - 1;
+  memcpy(rx_buf, payload, len);
   rx_buf[len] = '\0';
 
-  /* Parse message: node_id|seq|temp_x100|vib_x100|bat|event */
+  /* Parse compact numeric CoAP payload: node_id|seq|temp_x100|vib_x100|bat */
   unsigned int src_id = 0, seq = 0, bat = 100;
   int temp_x100 = 0, vib_x100 = 0;
-  char event_str[32] = "UNKNOWN";
 
-  int fields = sscanf(rx_buf, "%u|%u|%d|%d|%u|%31s",
-                      &src_id, &seq, &temp_x100, &vib_x100, &bat, event_str);
+  int fields = sscanf(rx_buf, "%u|%u|%d|%d|%u",
+                      &src_id, &seq, &temp_x100, &vib_x100, &bat);
 
-  if(fields == 6) {
-    /* Print machine-readable JSON line with [FOG_INPUT] prefix for the Fog Node */
-    printf("[FOG_INPUT] {\"node\":%u,\"seq\":%u,\"temp\":%d.%02d,\"vib\":%d.%02d,\"bat\":%u,\"event\":\"%s\"}\n",
+  if(fields == 5) {
+    printf("[FOG_INPUT] {\"node\":%u,\"seq\":%u,\"temp\":%d.%02d,\"vib\":%d.%02d,\"bat\":%u,\"coap_bytes\":%u}\n",
            src_id, seq,
            temp_x100 / 100, abs(temp_x100 % 100),
            vib_x100 / 100, abs(vib_x100 % 100),
-           bat, event_str);
+           bat, len);
+    printf("MTR|RX|%u|%u\n", src_id, seq);
+
+    const char *ack_msg = "OK";
+    memcpy(buffer, ack_msg, 2);
+    coap_set_status_code(response, CREATED_2_01);
+    coap_set_payload(response, buffer, 2);
   } else {
-    /* Raw logging if format differed */
-    printf("[FOG_RAW] %s\n", rx_buf);
+    coap_set_status_code(response, BAD_REQUEST_4_00);
   }
 }
 
 /*---------------------------------------------------------------------------*/
-/* Main Process Thread                                                       */
+/* CoAP Client Response Callback                                             */
 /*---------------------------------------------------------------------------*/
+static void
+client_response_handler(coap_message_t *response)
+{
+  if(response == NULL) {
+    LOG_WARN("Node %u CoAP request timed out\n", node_id);
+  }
+}
+
+/*---------------------------------------------------------------------------*/
+/* Energest Logging Helper                                                   */
+/*---------------------------------------------------------------------------*/
+static void
+log_energest_metrics(void)
+{
+  energest_flush();
+  unsigned long long total = (unsigned long long)ENERGEST_GET_TOTAL_TIME();
+  unsigned long long cpu = (unsigned long long)energest_type_time(ENERGEST_TYPE_CPU);
+  unsigned long long lpm = (unsigned long long)energest_type_time(ENERGEST_TYPE_LPM);
+  unsigned long long tx = (unsigned long long)energest_type_time(ENERGEST_TYPE_TRANSMIT);
+  unsigned long long rx = (unsigned long long)energest_type_time(ENERGEST_TYPE_LISTEN);
+
+  printf("MTR|ENERGY|%u|%llu|%llu|%llu|%llu|%llu\n",
+         node_id, cpu, lpm, tx, rx, total);
+}
+
+/*---------------------------------------------------------------------------*/
+/* Main Process                                                              */
+/*---------------------------------------------------------------------------*/
+PROCESS(sensor_node_process, "Industrial WSN CoAP Sensor Node");
+AUTOSTART_PROCESSES(&sensor_node_process);
+
 PROCESS_THREAD(sensor_node_process, ev, data)
 {
   static struct etimer periodic_timer;
   static uint16_t seq_num = 0;
+  static uint16_t cycle_count = 0;
   static uint8_t battery = 100;
-  char tx_buf[128];
+  static coap_message_t request[1];
+  static char tx_buf[96];
   uip_ipaddr_t root_ip;
 
   PROCESS_BEGIN();
 
-  /* Initialize UDP connection */
-  simple_udp_register(&udp_conn, UDP_PORT, NULL, UDP_PORT, rx_callback);
-
   if(node_id == ROOT_NODE_ID) {
-    /* Node 1 becomes the RPL DODAG Root / Border Gateway */
     NETSTACK_ROUTING.root_start();
-    LOG_INFO("Node %u configured as RPL DODAG Root (Fog Gateway)\n", node_id);
+    coap_activate_resource(&res_telemetry, "telemetry");
+    LOG_INFO("Node %u configured as RPL Root + CoAP Fog Gateway (/telemetry)\n", node_id);
   } else {
-    LOG_INFO("Node %u started as Sensor Client. Waiting for RPL DAG...\n", node_id);
+    LOG_INFO("Node %u started as CoAP Sensor Client. Waiting for RPL DAG...\n", node_id);
   }
 
-  /* Set periodic transmission timer with slight random jitter to prevent collisions */
-  etimer_set(&periodic_timer, SEND_INTERVAL + (random_rand() % (2 * CLOCK_SECOND)));
+  /* Initial jittered timer to prevent synchronized startup collisions */
+  etimer_set(&periodic_timer, SEND_INTERVAL + (random_rand() % (3 * CLOCK_SECOND)));
 
   while(1) {
     PROCESS_WAIT_EVENT_UNTIL(etimer_expired(&periodic_timer));
+    cycle_count++;
 
-    /* Only sender nodes transmit telemetry */
     if(node_id != ROOT_NODE_ID) {
       if(NETSTACK_ROUTING.node_is_reachable() && NETSTACK_ROUTING.get_root_ipaddr(&root_ip)) {
-        seq_num++;
-
-        /* Simulate realistic industrial sensor dynamics */
-        int temp_x100;
-        int vib_x100;
-        const char *event_type = "NORMAL";
-
-        /* Randomly inject events to test Semantic Value of Information (VoI) */
-        unsigned int dice = random_rand() % 100;
-
-        if(dice < 10) {
-          /* Severe Overheat Event (High Semantic Value) */
-          temp_x100 = 8500 + (random_rand() % 1200); /* 85.0C - 97.0C */
-          vib_x100 = 150 + (random_rand() % 100);    /* 1.5g - 2.5g */
-          event_type = "CRITICAL_OVERHEAT";
-        } else if(dice < 20) {
-          /* High Vibration / Bearing Anomaly (High Semantic Value) */
-          temp_x100 = 3500 + (random_rand() % 500);  /* 35.0C - 40.0C */
-          vib_x100 = 550 + (random_rand() % 350);    /* 5.5g - 9.0g */
-          event_type = "VIBRATION_WARNING";
-        } else {
-          /* Normal Routine Operation (Low Semantic Value) */
-          temp_x100 = 2200 + (random_rand() % 400);  /* 22.0C - 26.0C */
-          vib_x100 = 20 + (random_rand() % 30);      /* 0.2g - 0.5g */
-          event_type = "NORMAL";
+        if(!root_ep_ready) {
+          uip_ipaddr_copy(&root_ep.ipaddr, &root_ip);
+          root_ep.port = UIP_HTONS(COAP_DEFAULT_PORT);
+          root_ep.secure = false;
+          root_ep_ready = 1;
         }
 
-        /* Simulate battery consumption */
+        seq_num++;
+
+        /* Simulate realistic industrial telemetry dynamics:
+         * ~85% Routine nominal operation
+         * ~8% Moderate drift / warning
+         * ~7% Critical emergency (overheat or severe bearing vibration)
+         */
+        int temp_x100;
+        int vib_x100;
+        const char *gt_label = "NORMAL";
+        unsigned int dice = random_rand() % 100;
+
+        if(dice < 4) {
+          /* Critical Thermal Overheat */
+          temp_x100 = 8200 + (random_rand() % 1500); /* 82.0C - 97.0C */
+          vib_x100 = 150 + (random_rand() % 120);    /* 1.5g - 2.7g */
+          gt_label = "CRITICAL";
+        } else if(dice < 7) {
+          /* Critical Mechanical Shock / Vibration */
+          temp_x100 = 3600 + (random_rand() % 700);  /* 36.0C - 43.0C */
+          vib_x100 = 550 + (random_rand() % 350);    /* 5.5g - 9.0g */
+          gt_label = "CRITICAL";
+        } else if(dice < 15) {
+          /* Moderate Drift Warning */
+          temp_x100 = 4400 + (random_rand() % 1200); /* 44.0C - 56.0C */
+          vib_x100 = 200 + (random_rand() % 150);    /* 2.0g - 3.5g */
+          gt_label = "WARNING";
+        } else {
+          /* Routine Nominal Operation */
+          temp_x100 = 2200 + (random_rand() % 500);  /* 22.0C - 27.0C */
+          vib_x100 = 15 + (random_rand() % 35);      /* 0.15g - 0.50g */
+          gt_label = "NORMAL";
+        }
+
         if(seq_num % 20 == 0 && battery > 10) {
           battery--;
         }
 
-        /* Format payload: node_id|seq|temp_x100|vib_x100|bat|event */
-        snprintf(tx_buf, sizeof(tx_buf), "%u|%u|%d|%d|%u|%s",
-                 node_id, seq_num, temp_x100, vib_x100, battery, event_type);
+        /* Compact numeric payload ONLY (no ground-truth label sent over air) */
+        snprintf(tx_buf, sizeof(tx_buf), "%u|%u|%d|%d|%u",
+                 node_id, seq_num, temp_x100, vib_x100, battery);
 
-        LOG_INFO("TX [Seq %u] (%s): Temp=%d.%02d C, Vib=%d.%02d g, Bat=%u%%\n",
-                 seq_num, event_type,
-                 temp_x100 / 100, abs(temp_x100 % 100),
-                 vib_x100 / 100, abs(vib_x100 % 100),
-                 battery);
+        /* Log TX and Ground Truth locally for offline PDR & F1 evaluation */
+        printf("MTR|TX|%u|%u|%s\n", node_id, seq_num, gt_label);
 
-        simple_udp_sendto(&udp_conn, tx_buf, strlen(tx_buf), &root_ip);
+        coap_init_message(request, COAP_TYPE_CON, COAP_POST, 0);
+        coap_set_header_uri_path(request, "telemetry");
+        coap_set_payload(request, (uint8_t *)tx_buf, strlen(tx_buf));
+
+        COAP_BLOCKING_REQUEST(&root_ep, request, client_response_handler);
       } else {
-        LOG_INFO("Node %u searching for RPL parent/root...\n", node_id);
+        LOG_INFO("Node %u waiting for RPL route...\n", node_id);
       }
     }
 
-    /* Reset timer with jitter */
+    if(cycle_count % ENERGY_REPORT_CYCLES == 0) {
+      log_energest_metrics();
+    }
+
     etimer_set(&periodic_timer, SEND_INTERVAL + (random_rand() % (2 * CLOCK_SECOND)));
   }
 
