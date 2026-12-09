@@ -4,7 +4,13 @@
 #include "sys/log.h"
 #include "sys/energest.h"
 #include "net/routing/routing.h"
+#include "net/routing/rpl-lite/rpl.h"
+#include "net/routing/rpl-lite/rpl-neighbor.h"
+#include "net/link-stats.h"
+#include "net/ipv6/uip.h"
+#include "net/ipv6/uipbuf.h"
 #include "net/netstack.h"
+#include "dev/radio.h"
 #include "coap-engine.h"
 #include "coap-blocking-api.h"
 #include "random.h"
@@ -13,6 +19,7 @@
 #include <string.h>
 #include <stdlib.h>
 
+/* Ρυθμίσεις καταγραφής και βασικές σταθερές του κόμβου */
 #define LOG_MODULE "WSN-CoAP"
 #define LOG_LEVEL LOG_LEVEL_INFO
 
@@ -23,6 +30,7 @@
 static coap_endpoint_t root_ep;
 static uint8_t root_ep_ready = 0;
 
+/* Η μέθοδος POST του πόρου /telemetry δέχεται τηλεμετρία από τους αισθητήρες */
 /*---------------------------------------------------------------------------*/
 /* CoAP Resource Handler on Node 1 (RPL Root / Fog Gateway)                  */
 /*---------------------------------------------------------------------------*/
@@ -46,6 +54,7 @@ res_telemetry_post_handler(coap_message_t *request,
                            uint16_t preferred_size,
                            int32_t *offset)
 {
+  /* Διαβάζουμε το payload μόνο αν έχει σταλεί έγκυρα δεδομένα */
   const uint8_t *payload = NULL;
   int datalen = coap_get_payload(request, &payload);
 
@@ -55,6 +64,7 @@ res_telemetry_post_handler(coap_message_t *request,
   }
 
   char rx_buf[96];
+  /* Περιορίζουμε το μήκος για να αποφύγουμε υπερχείλιση του buffer */
   uint16_t len = (uint16_t)datalen < sizeof(rx_buf) - 1 ? (uint16_t)datalen : sizeof(rx_buf) - 1;
   memcpy(rx_buf, payload, len);
   rx_buf[len] = '\0';
@@ -67,12 +77,19 @@ res_telemetry_post_handler(coap_message_t *request,
                       &src_id, &seq, &temp_x100, &vib_x100, &bat);
 
   if(fields == 5) {
+    radio_value_t last_rssi = -90;
+    NETSTACK_RADIO.get_value(RADIO_PARAM_LAST_RSSI, &last_rssi);
+    unsigned int ttl = UIP_IP_BUF->ttl;
+    unsigned int hops = (ttl <= 64 && ttl > 0) ? (64 - ttl + 1) : 1;
+
+    /* Εκτύπωση της τηλεμετρίας για αποθήκευση στα αρχεία πειράματος */
     printf("[FOG_INPUT] {\"node\":%u,\"seq\":%u,\"temp\":%d.%02d,\"vib\":%d.%02d,\"bat\":%u,\"coap_bytes\":%u}\n",
            src_id, seq,
            temp_x100 / 100, abs(temp_x100 % 100),
            vib_x100 / 100, abs(vib_x100 % 100),
            bat, len);
     printf("MTR|RX|%u|%u\n", src_id, seq);
+    printf("MTR|RF_RX|%u|%u|%d|%u\n", src_id, seq, (int)last_rssi, hops);
 
     const char *ack_msg = "OK";
     memcpy(buffer, ack_msg, 2);
@@ -89,6 +106,7 @@ res_telemetry_post_handler(coap_message_t *request,
 static void
 client_response_handler(coap_message_t *response)
 {
+  /* Εμφανίζουμε μήνυμα μόνο όταν λήξει το χρονικό όριο του CoAP αιτήματος */
   if(response == NULL) {
     LOG_WARN("Node %u CoAP request timed out\n", node_id);
   }
@@ -100,6 +118,7 @@ client_response_handler(coap_message_t *response)
 static void
 log_energest_metrics(void)
 {
+  /* Συγχρονίζουμε και διαβάζουμε τους μετρητές ενεργειακής κατανάλωσης */
   energest_flush();
   unsigned long long total = (unsigned long long)ENERGEST_GET_TOTAL_TIME();
   unsigned long long cpu = (unsigned long long)energest_type_time(ENERGEST_TYPE_CPU);
@@ -119,6 +138,7 @@ AUTOSTART_PROCESSES(&sensor_node_process);
 
 PROCESS_THREAD(sensor_node_process, ev, data)
 {
+  /* Μεταβλητές που διατηρούν την κατάσταση ανάμεσα σε επαναλήψεις της διαδικασίας */
   static struct etimer periodic_timer;
   static uint16_t seq_num = 0;
   static uint16_t cycle_count = 0;
@@ -129,6 +149,7 @@ PROCESS_THREAD(sensor_node_process, ev, data)
 
   PROCESS_BEGIN();
 
+  /* Ο κόμβος 1 λειτουργεί ως RPL root και CoAP πύλη */
   if(node_id == ROOT_NODE_ID) {
     NETSTACK_ROUTING.root_start();
     coap_activate_resource(&res_telemetry, "telemetry");
@@ -140,10 +161,12 @@ PROCESS_THREAD(sensor_node_process, ev, data)
   /* Initial jittered timer to prevent synchronized startup collisions */
   etimer_set(&periodic_timer, SEND_INTERVAL + (random_rand() % (3 * CLOCK_SECOND)));
 
+  /* Περιοδική εκτέλεση αποστολής και καταγραφής μετρήσεων */
   while(1) {
     PROCESS_WAIT_EVENT_UNTIL(etimer_expired(&periodic_timer));
     cycle_count++;
 
+    /* Μόνο οι αισθητήρες αποστέλλουν τηλεμετρία προς το root */
     if(node_id != ROOT_NODE_ID) {
       if(NETSTACK_ROUTING.node_is_reachable() && NETSTACK_ROUTING.get_root_ipaddr(&root_ip)) {
         if(!root_ep_ready) {
@@ -165,6 +188,7 @@ PROCESS_THREAD(sensor_node_process, ev, data)
         const char *gt_label = "NORMAL";
         unsigned int dice = random_rand() % 100;
 
+        /* Επιλέγουμε ψευδοτυχαίο σενάριο λειτουργίας ανάλογα με το ζάρι */
         if(dice < 4) {
           /* Critical Thermal Overheat */
           temp_x100 = 8200 + (random_rand() % 1500); /* 82.0C - 97.0C */
@@ -187,6 +211,7 @@ PROCESS_THREAD(sensor_node_process, ev, data)
           gt_label = "NORMAL";
         }
 
+        /* Μειώνουμε την προσομοιωμένη μπαταρία κάθε 20 σειριακά μηνύματα */
         if(seq_num % 20 == 0 && battery > 10) {
           battery--;
         }
@@ -195,6 +220,18 @@ PROCESS_THREAD(sensor_node_process, ev, data)
         snprintf(tx_buf, sizeof(tx_buf), "%u|%u|%d|%d|%u",
                  node_id, seq_num, temp_x100, vib_x100, battery);
 
+        /* Log RPL parent link quality (RSSI in dBm, ETX x128, Rank) */
+        if(curr_instance.used && curr_instance.dag.preferred_parent != NULL) {
+          rpl_nbr_t *p = curr_instance.dag.preferred_parent;
+          const linkaddr_t *ll = rpl_neighbor_get_lladdr(p);
+          const struct link_stats *ls = rpl_neighbor_get_link_stats(p);
+          unsigned int p_id = (ll != NULL) ? ll->u8[LINKADDR_SIZE - 1] : 0;
+          int p_rssi = (ls != NULL && ls->rssi != LINK_STATS_RSSI_UNKNOWN) ? (int)ls->rssi : -100;
+          unsigned int p_etx = (ls != NULL) ? (unsigned int)ls->etx : 128;
+          unsigned int rank = (unsigned int)curr_instance.dag.rank;
+          printf("MTR|LINK|%u|%u|%d|%u|%u\n", node_id, p_id, p_rssi, p_etx, rank);
+        }
+
         /* Log TX and Ground Truth locally for offline PDR & F1 evaluation */
         printf("MTR|TX|%u|%u|%s\n", node_id, seq_num, gt_label);
 
@@ -202,12 +239,14 @@ PROCESS_THREAD(sensor_node_process, ev, data)
         coap_set_header_uri_path(request, "telemetry");
         coap_set_payload(request, (uint8_t *)tx_buf, strlen(tx_buf));
 
+        /* Αποστολή αξιόπιστου CoAP αιτήματος προς τη πύλη */
         COAP_BLOCKING_REQUEST(&root_ep, request, client_response_handler);
       } else {
         LOG_INFO("Node %u waiting for RPL route...\n", node_id);
       }
     }
 
+    /* Αναφορά κατανάλωσης ενέργειας σε προκαθορισμένο πλήθος κύκλων */
     if(cycle_count % ENERGY_REPORT_CYCLES == 0) {
       log_energest_metrics();
     }
