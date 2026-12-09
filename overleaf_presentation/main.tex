@@ -231,6 +231,25 @@
   \includegraphics[width=0.84\textwidth]{figures/fig3_timeseries_voi.png}
 \end{frame}
 
+% ----------------------------------------------------------------------------
+\begin{frame}{Ρεαλιστικό Εργοστάσιο $200\times 50\text{ m}$ ($10{,}000\text{ m}^2$, 28 Κόμβοι, Cooja MRM)}
+  \begin{columns}[c]
+    \begin{column}{0.38\textwidth}
+      \footnotesize
+      \begin{itemize}
+        \item \textbf{Ray-Tracing MRM:} Τοίχοι σκυροδέματος, πυράντοχα firewalls $1\text{ m}$ \& μεταλλικές μηχανές CNC/Πρέσες.
+        \item \textbf{Ανακατανομή Αλμάτων:} Από \texttt{[1h:16, 2h:11]} χωρίς τοίχους $\rightarrow$ \texttt{[1h:5, 2h:12, 3h:6, 4h:4]} μέσω θυρών \& κεντρικού διαδρόμου.
+        \item \textbf{Καθυστέρηση CoAP:} $+62.4\%$ διάμεσος ($38.6 \rightarrow 62.7\text{ ms}$), $\text{PDR} = 100\%$.
+        \item \textbf{Hotspot Διαδρόμου:} Έως $6.7\times$ υψηλότερο TX duty cycle στους κόμβους σπονδυλικής στήλης (\texttt{N4}: $1.87\%$).
+      \end{itemize}
+    \end{column}
+    \begin{column}{0.61\textwidth}
+      \centering
+      \includegraphics[width=0.98\textwidth]{figures/fig4_factory_200x50.png}
+    \end{column}
+  \end{columns}
+\end{frame}
+
 % ============================================================================
 \section{Ζωντανή Επίδειξη \& Συμπεράσματα}
 % ============================================================================

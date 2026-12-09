@@ -1,0 +1,3753 @@
+Random seed: 101
+30000|4|[INFO: Main      ] Starting Contiki-NG-dba7cb6-dirty
+30000|4|[INFO: Main      ] - Routing: RPL Lite
+30000|4|[INFO: Main      ] - Net: sicslowpan
+30000|4|[INFO: Main      ] - MAC: CSMA
+30000|4|[INFO: Main      ] - 802.15.4 PANID: 0xabcd
+30000|4|[INFO: Main      ] - 802.15.4 Default channel: 26
+30000|4|[INFO: Main      ] Node ID: 4
+30000|4|[INFO: Main      ] Link-layer address: 0004.0004.0004.0004
+30000|4|[INFO: Main      ] Tentative link-local IPv6 address: fe80::204:4:4:4
+30000|4|[INFO: WSN-CoAP  ] Node 4 started as CoAP Sensor Client. Waiting for RPL DAG...
+31000|25|[INFO: Main      ] Starting Contiki-NG-dba7cb6-dirty
+31000|25|[INFO: Main      ] - Routing: RPL Lite
+31000|25|[INFO: Main      ] - Net: sicslowpan
+31000|25|[INFO: Main      ] - MAC: CSMA
+31000|25|[INFO: Main      ] - 802.15.4 PANID: 0xabcd
+31000|25|[INFO: Main      ] - 802.15.4 Default channel: 26
+31000|25|[INFO: Main      ] Node ID: 25
+31000|25|[INFO: Main      ] Link-layer address: 0019.0019.0019.0019
+31000|25|[INFO: Main      ] Tentative link-local IPv6 address: fe80::219:19:19:19
+31000|25|[INFO: WSN-CoAP  ] Node 25 started as CoAP Sensor Client. Waiting for RPL DAG...
+51000|24|[INFO: Main      ] Starting Contiki-NG-dba7cb6-dirty
+51000|24|[INFO: Main      ] - Routing: RPL Lite
+51000|24|[INFO: Main      ] - Net: sicslowpan
+51000|24|[INFO: Main      ] - MAC: CSMA
+51000|24|[INFO: Main      ] - 802.15.4 PANID: 0xabcd
+51000|24|[INFO: Main      ] - 802.15.4 Default channel: 26
+51000|24|[INFO: Main      ] Node ID: 24
+51000|24|[INFO: Main      ] Link-layer address: 0018.0018.0018.0018
+51000|24|[INFO: Main      ] Tentative link-local IPv6 address: fe80::218:18:18:18
+51000|24|[INFO: WSN-CoAP  ] Node 24 started as CoAP Sensor Client. Waiting for RPL DAG...
+128000|23|[INFO: Main      ] Starting Contiki-NG-dba7cb6-dirty
+128000|23|[INFO: Main      ] - Routing: RPL Lite
+128000|23|[INFO: Main      ] - Net: sicslowpan
+128000|23|[INFO: Main      ] - MAC: CSMA
+128000|23|[INFO: Main      ] - 802.15.4 PANID: 0xabcd
+128000|23|[INFO: Main      ] - 802.15.4 Default channel: 26
+128000|23|[INFO: Main      ] Node ID: 23
+128000|23|[INFO: Main      ] Link-layer address: 0017.0017.0017.0017
+128000|23|[INFO: Main      ] Tentative link-local IPv6 address: fe80::217:17:17:17
+128000|23|[INFO: WSN-CoAP  ] Node 23 started as CoAP Sensor Client. Waiting for RPL DAG...
+139000|7|[INFO: Main      ] Starting Contiki-NG-dba7cb6-dirty
+139000|7|[INFO: Main      ] - Routing: RPL Lite
+139000|7|[INFO: Main      ] - Net: sicslowpan
+139000|7|[INFO: Main      ] - MAC: CSMA
+139000|7|[INFO: Main      ] - 802.15.4 PANID: 0xabcd
+139000|7|[INFO: Main      ] - 802.15.4 Default channel: 26
+139000|7|[INFO: Main      ] Node ID: 7
+139000|7|[INFO: Main      ] Link-layer address: 0007.0007.0007.0007
+139000|7|[INFO: Main      ] Tentative link-local IPv6 address: fe80::207:7:7:7
+139000|7|[INFO: WSN-CoAP  ] Node 7 started as CoAP Sensor Client. Waiting for RPL DAG...
+251000|17|[INFO: Main      ] Starting Contiki-NG-dba7cb6-dirty
+251000|17|[INFO: Main      ] - Routing: RPL Lite
+251000|17|[INFO: Main      ] - Net: sicslowpan
+251000|17|[INFO: Main      ] - MAC: CSMA
+251000|17|[INFO: Main      ] - 802.15.4 PANID: 0xabcd
+251000|17|[INFO: Main      ] - 802.15.4 Default channel: 26
+251000|17|[INFO: Main      ] Node ID: 17
+251000|17|[INFO: Main      ] Link-layer address: 0011.0011.0011.0011
+251000|17|[INFO: Main      ] Tentative link-local IPv6 address: fe80::211:11:11:11
+251000|17|[INFO: WSN-CoAP  ] Node 17 started as CoAP Sensor Client. Waiting for RPL DAG...
+312000|1|[INFO: Main      ] Starting Contiki-NG-dba7cb6-dirty
+312000|1|[INFO: Main      ] - Routing: RPL Lite
+312000|1|[INFO: Main      ] - Net: sicslowpan
+312000|1|[INFO: Main      ] - MAC: CSMA
+312000|1|[INFO: Main      ] - 802.15.4 PANID: 0xabcd
+312000|1|[INFO: Main      ] - 802.15.4 Default channel: 26
+312000|1|[INFO: Main      ] Node ID: 1
+312000|1|[INFO: Main      ] Link-layer address: 0001.0001.0001.0001
+312000|1|[INFO: Main      ] Tentative link-local IPv6 address: fe80::201:1:1:1
+312000|1|[INFO: WSN-CoAP  ] Node 1 configured as RPL Root + CoAP Fog Gateway (/telemetry)
+415000|12|[INFO: Main      ] Starting Contiki-NG-dba7cb6-dirty
+415000|12|[INFO: Main      ] - Routing: RPL Lite
+415000|12|[INFO: Main      ] - Net: sicslowpan
+415000|12|[INFO: Main      ] - MAC: CSMA
+415000|12|[INFO: Main      ] - 802.15.4 PANID: 0xabcd
+415000|12|[INFO: Main      ] - 802.15.4 Default channel: 26
+415000|12|[INFO: Main      ] Node ID: 12
+415000|12|[INFO: Main      ] Link-layer address: 000c.000c.000c.000c
+415000|12|[INFO: Main      ] Tentative link-local IPv6 address: fe80::20c:c:c:c
+415000|12|[INFO: WSN-CoAP  ] Node 12 started as CoAP Sensor Client. Waiting for RPL DAG...
+441000|26|[INFO: Main      ] Starting Contiki-NG-dba7cb6-dirty
+441000|26|[INFO: Main      ] - Routing: RPL Lite
+441000|26|[INFO: Main      ] - Net: sicslowpan
+441000|26|[INFO: Main      ] - MAC: CSMA
+441000|26|[INFO: Main      ] - 802.15.4 PANID: 0xabcd
+441000|26|[INFO: Main      ] - 802.15.4 Default channel: 26
+441000|26|[INFO: Main      ] Node ID: 26
+441000|26|[INFO: Main      ] Link-layer address: 001a.001a.001a.001a
+441000|26|[INFO: Main      ] Tentative link-local IPv6 address: fe80::21a:1a:1a:1a
+441000|26|[INFO: WSN-CoAP  ] Node 26 started as CoAP Sensor Client. Waiting for RPL DAG...
+471000|9|[INFO: Main      ] Starting Contiki-NG-dba7cb6-dirty
+471000|9|[INFO: Main      ] - Routing: RPL Lite
+471000|9|[INFO: Main      ] - Net: sicslowpan
+471000|9|[INFO: Main      ] - MAC: CSMA
+471000|9|[INFO: Main      ] - 802.15.4 PANID: 0xabcd
+471000|9|[INFO: Main      ] - 802.15.4 Default channel: 26
+471000|9|[INFO: Main      ] Node ID: 9
+471000|9|[INFO: Main      ] Link-layer address: 0009.0009.0009.0009
+471000|9|[INFO: Main      ] Tentative link-local IPv6 address: fe80::209:9:9:9
+471000|9|[INFO: WSN-CoAP  ] Node 9 started as CoAP Sensor Client. Waiting for RPL DAG...
+475000|8|[INFO: Main      ] Starting Contiki-NG-dba7cb6-dirty
+475000|8|[INFO: Main      ] - Routing: RPL Lite
+475000|8|[INFO: Main      ] - Net: sicslowpan
+475000|8|[INFO: Main      ] - MAC: CSMA
+475000|8|[INFO: Main      ] - 802.15.4 PANID: 0xabcd
+475000|8|[INFO: Main      ] - 802.15.4 Default channel: 26
+475000|8|[INFO: Main      ] Node ID: 8
+475000|8|[INFO: Main      ] Link-layer address: 0008.0008.0008.0008
+475000|8|[INFO: Main      ] Tentative link-local IPv6 address: fe80::208:8:8:8
+475000|8|[INFO: WSN-CoAP  ] Node 8 started as CoAP Sensor Client. Waiting for RPL DAG...
+505000|19|[INFO: Main      ] Starting Contiki-NG-dba7cb6-dirty
+505000|19|[INFO: Main      ] - Routing: RPL Lite
+505000|19|[INFO: Main      ] - Net: sicslowpan
+505000|19|[INFO: Main      ] - MAC: CSMA
+505000|19|[INFO: Main      ] - 802.15.4 PANID: 0xabcd
+505000|19|[INFO: Main      ] - 802.15.4 Default channel: 26
+505000|19|[INFO: Main      ] Node ID: 19
+505000|19|[INFO: Main      ] Link-layer address: 0013.0013.0013.0013
+505000|19|[INFO: Main      ] Tentative link-local IPv6 address: fe80::213:13:13:13
+505000|19|[INFO: WSN-CoAP  ] Node 19 started as CoAP Sensor Client. Waiting for RPL DAG...
+506000|20|[INFO: Main      ] Starting Contiki-NG-dba7cb6-dirty
+506000|20|[INFO: Main      ] - Routing: RPL Lite
+506000|20|[INFO: Main      ] - Net: sicslowpan
+506000|20|[INFO: Main      ] - MAC: CSMA
+506000|20|[INFO: Main      ] - 802.15.4 PANID: 0xabcd
+506000|20|[INFO: Main      ] - 802.15.4 Default channel: 26
+506000|20|[INFO: Main      ] Node ID: 20
+506000|20|[INFO: Main      ] Link-layer address: 0014.0014.0014.0014
+506000|20|[INFO: Main      ] Tentative link-local IPv6 address: fe80::214:14:14:14
+506000|20|[INFO: WSN-CoAP  ] Node 20 started as CoAP Sensor Client. Waiting for RPL DAG...
+546000|18|[INFO: Main      ] Starting Contiki-NG-dba7cb6-dirty
+546000|18|[INFO: Main      ] - Routing: RPL Lite
+546000|18|[INFO: Main      ] - Net: sicslowpan
+546000|18|[INFO: Main      ] - MAC: CSMA
+546000|18|[INFO: Main      ] - 802.15.4 PANID: 0xabcd
+546000|18|[INFO: Main      ] - 802.15.4 Default channel: 26
+546000|18|[INFO: Main      ] Node ID: 18
+546000|18|[INFO: Main      ] Link-layer address: 0012.0012.0012.0012
+546000|18|[INFO: Main      ] Tentative link-local IPv6 address: fe80::212:12:12:12
+546000|18|[INFO: WSN-CoAP  ] Node 18 started as CoAP Sensor Client. Waiting for RPL DAG...
+570000|28|[INFO: Main      ] Starting Contiki-NG-dba7cb6-dirty
+570000|28|[INFO: Main      ] - Routing: RPL Lite
+570000|28|[INFO: Main      ] - Net: sicslowpan
+570000|28|[INFO: Main      ] - MAC: CSMA
+570000|28|[INFO: Main      ] - 802.15.4 PANID: 0xabcd
+570000|28|[INFO: Main      ] - 802.15.4 Default channel: 26
+570000|28|[INFO: Main      ] Node ID: 28
+570000|28|[INFO: Main      ] Link-layer address: 001c.001c.001c.001c
+570000|28|[INFO: Main      ] Tentative link-local IPv6 address: fe80::21c:1c:1c:1c
+570000|28|[INFO: WSN-CoAP  ] Node 28 started as CoAP Sensor Client. Waiting for RPL DAG...
+577000|10|[INFO: Main      ] Starting Contiki-NG-dba7cb6-dirty
+577000|10|[INFO: Main      ] - Routing: RPL Lite
+577000|10|[INFO: Main      ] - Net: sicslowpan
+577000|10|[INFO: Main      ] - MAC: CSMA
+577000|10|[INFO: Main      ] - 802.15.4 PANID: 0xabcd
+577000|10|[INFO: Main      ] - 802.15.4 Default channel: 26
+577000|10|[INFO: Main      ] Node ID: 10
+577000|10|[INFO: Main      ] Link-layer address: 000a.000a.000a.000a
+577000|10|[INFO: Main      ] Tentative link-local IPv6 address: fe80::20a:a:a:a
+577000|10|[INFO: WSN-CoAP  ] Node 10 started as CoAP Sensor Client. Waiting for RPL DAG...
+630000|27|[INFO: Main      ] Starting Contiki-NG-dba7cb6-dirty
+630000|27|[INFO: Main      ] - Routing: RPL Lite
+630000|27|[INFO: Main      ] - Net: sicslowpan
+630000|27|[INFO: Main      ] - MAC: CSMA
+630000|27|[INFO: Main      ] - 802.15.4 PANID: 0xabcd
+630000|27|[INFO: Main      ] - 802.15.4 Default channel: 26
+630000|27|[INFO: Main      ] Node ID: 27
+630000|27|[INFO: Main      ] Link-layer address: 001b.001b.001b.001b
+630000|27|[INFO: Main      ] Tentative link-local IPv6 address: fe80::21b:1b:1b:1b
+630000|27|[INFO: WSN-CoAP  ] Node 27 started as CoAP Sensor Client. Waiting for RPL DAG...
+640000|14|[INFO: Main      ] Starting Contiki-NG-dba7cb6-dirty
+640000|14|[INFO: Main      ] - Routing: RPL Lite
+640000|14|[INFO: Main      ] - Net: sicslowpan
+640000|14|[INFO: Main      ] - MAC: CSMA
+640000|14|[INFO: Main      ] - 802.15.4 PANID: 0xabcd
+640000|14|[INFO: Main      ] - 802.15.4 Default channel: 26
+640000|14|[INFO: Main      ] Node ID: 14
+640000|14|[INFO: Main      ] Link-layer address: 000e.000e.000e.000e
+640000|14|[INFO: Main      ] Tentative link-local IPv6 address: fe80::20e:e:e:e
+640000|14|[INFO: WSN-CoAP  ] Node 14 started as CoAP Sensor Client. Waiting for RPL DAG...
+647000|11|[INFO: Main      ] Starting Contiki-NG-dba7cb6-dirty
+647000|11|[INFO: Main      ] - Routing: RPL Lite
+647000|11|[INFO: Main      ] - Net: sicslowpan
+647000|11|[INFO: Main      ] - MAC: CSMA
+647000|11|[INFO: Main      ] - 802.15.4 PANID: 0xabcd
+647000|11|[INFO: Main      ] - 802.15.4 Default channel: 26
+647000|11|[INFO: Main      ] Node ID: 11
+647000|11|[INFO: Main      ] Link-layer address: 000b.000b.000b.000b
+647000|11|[INFO: Main      ] Tentative link-local IPv6 address: fe80::20b:b:b:b
+647000|11|[INFO: WSN-CoAP  ] Node 11 started as CoAP Sensor Client. Waiting for RPL DAG...
+727000|15|[INFO: Main      ] Starting Contiki-NG-dba7cb6-dirty
+727000|15|[INFO: Main      ] - Routing: RPL Lite
+727000|15|[INFO: Main      ] - Net: sicslowpan
+727000|15|[INFO: Main      ] - MAC: CSMA
+727000|15|[INFO: Main      ] - 802.15.4 PANID: 0xabcd
+727000|15|[INFO: Main      ] - 802.15.4 Default channel: 26
+727000|15|[INFO: Main      ] Node ID: 15
+727000|15|[INFO: Main      ] Link-layer address: 000f.000f.000f.000f
+727000|15|[INFO: Main      ] Tentative link-local IPv6 address: fe80::20f:f:f:f
+727000|15|[INFO: WSN-CoAP  ] Node 15 started as CoAP Sensor Client. Waiting for RPL DAG...
+743000|6|[INFO: Main      ] Starting Contiki-NG-dba7cb6-dirty
+743000|6|[INFO: Main      ] - Routing: RPL Lite
+743000|6|[INFO: Main      ] - Net: sicslowpan
+743000|6|[INFO: Main      ] - MAC: CSMA
+743000|6|[INFO: Main      ] - 802.15.4 PANID: 0xabcd
+743000|6|[INFO: Main      ] - 802.15.4 Default channel: 26
+743000|6|[INFO: Main      ] Node ID: 6
+743000|6|[INFO: Main      ] Link-layer address: 0006.0006.0006.0006
+743000|6|[INFO: Main      ] Tentative link-local IPv6 address: fe80::206:6:6:6
+743000|6|[INFO: WSN-CoAP  ] Node 6 started as CoAP Sensor Client. Waiting for RPL DAG...
+745000|21|[INFO: Main      ] Starting Contiki-NG-dba7cb6-dirty
+745000|21|[INFO: Main      ] - Routing: RPL Lite
+745000|21|[INFO: Main      ] - Net: sicslowpan
+745000|21|[INFO: Main      ] - MAC: CSMA
+745000|21|[INFO: Main      ] - 802.15.4 PANID: 0xabcd
+745000|21|[INFO: Main      ] - 802.15.4 Default channel: 26
+745000|21|[INFO: Main      ] Node ID: 21
+745000|21|[INFO: Main      ] Link-layer address: 0015.0015.0015.0015
+745000|21|[INFO: Main      ] Tentative link-local IPv6 address: fe80::215:15:15:15
+745000|21|[INFO: WSN-CoAP  ] Node 21 started as CoAP Sensor Client. Waiting for RPL DAG...
+763000|22|[INFO: Main      ] Starting Contiki-NG-dba7cb6-dirty
+763000|22|[INFO: Main      ] - Routing: RPL Lite
+763000|22|[INFO: Main      ] - Net: sicslowpan
+763000|22|[INFO: Main      ] - MAC: CSMA
+763000|22|[INFO: Main      ] - 802.15.4 PANID: 0xabcd
+763000|22|[INFO: Main      ] - 802.15.4 Default channel: 26
+763000|22|[INFO: Main      ] Node ID: 22
+763000|22|[INFO: Main      ] Link-layer address: 0016.0016.0016.0016
+763000|22|[INFO: Main      ] Tentative link-local IPv6 address: fe80::216:16:16:16
+763000|22|[INFO: WSN-CoAP  ] Node 22 started as CoAP Sensor Client. Waiting for RPL DAG...
+774000|13|[INFO: Main      ] Starting Contiki-NG-dba7cb6-dirty
+774000|13|[INFO: Main      ] - Routing: RPL Lite
+774000|13|[INFO: Main      ] - Net: sicslowpan
+774000|13|[INFO: Main      ] - MAC: CSMA
+774000|13|[INFO: Main      ] - 802.15.4 PANID: 0xabcd
+774000|13|[INFO: Main      ] - 802.15.4 Default channel: 26
+774000|13|[INFO: Main      ] Node ID: 13
+774000|13|[INFO: Main      ] Link-layer address: 000d.000d.000d.000d
+774000|13|[INFO: Main      ] Tentative link-local IPv6 address: fe80::20d:d:d:d
+774000|13|[INFO: WSN-CoAP  ] Node 13 started as CoAP Sensor Client. Waiting for RPL DAG...
+802000|3|[INFO: Main      ] Starting Contiki-NG-dba7cb6-dirty
+802000|3|[INFO: Main      ] - Routing: RPL Lite
+802000|3|[INFO: Main      ] - Net: sicslowpan
+802000|3|[INFO: Main      ] - MAC: CSMA
+802000|3|[INFO: Main      ] - 802.15.4 PANID: 0xabcd
+802000|3|[INFO: Main      ] - 802.15.4 Default channel: 26
+802000|3|[INFO: Main      ] Node ID: 3
+802000|3|[INFO: Main      ] Link-layer address: 0003.0003.0003.0003
+802000|3|[INFO: Main      ] Tentative link-local IPv6 address: fe80::203:3:3:3
+802000|3|[INFO: WSN-CoAP  ] Node 3 started as CoAP Sensor Client. Waiting for RPL DAG...
+898000|16|[INFO: Main      ] Starting Contiki-NG-dba7cb6-dirty
+898000|16|[INFO: Main      ] - Routing: RPL Lite
+898000|16|[INFO: Main      ] - Net: sicslowpan
+898000|16|[INFO: Main      ] - MAC: CSMA
+898000|16|[INFO: Main      ] - 802.15.4 PANID: 0xabcd
+898000|16|[INFO: Main      ] - 802.15.4 Default channel: 26
+898000|16|[INFO: Main      ] Node ID: 16
+898000|16|[INFO: Main      ] Link-layer address: 0010.0010.0010.0010
+898000|16|[INFO: Main      ] Tentative link-local IPv6 address: fe80::210:10:10:10
+898000|16|[INFO: WSN-CoAP  ] Node 16 started as CoAP Sensor Client. Waiting for RPL DAG...
+935000|2|[INFO: Main      ] Starting Contiki-NG-dba7cb6-dirty
+935000|2|[INFO: Main      ] - Routing: RPL Lite
+935000|2|[INFO: Main      ] - Net: sicslowpan
+935000|2|[INFO: Main      ] - MAC: CSMA
+935000|2|[INFO: Main      ] - 802.15.4 PANID: 0xabcd
+935000|2|[INFO: Main      ] - 802.15.4 Default channel: 26
+935000|2|[INFO: Main      ] Node ID: 2
+935000|2|[INFO: Main      ] Link-layer address: 0002.0002.0002.0002
+935000|2|[INFO: Main      ] Tentative link-local IPv6 address: fe80::202:2:2:2
+935000|2|[INFO: WSN-CoAP  ] Node 2 started as CoAP Sensor Client. Waiting for RPL DAG...
+936000|5|[INFO: Main      ] Starting Contiki-NG-dba7cb6-dirty
+936000|5|[INFO: Main      ] - Routing: RPL Lite
+936000|5|[INFO: Main      ] - Net: sicslowpan
+936000|5|[INFO: Main      ] - MAC: CSMA
+936000|5|[INFO: Main      ] - 802.15.4 PANID: 0xabcd
+936000|5|[INFO: Main      ] - 802.15.4 Default channel: 26
+936000|5|[INFO: Main      ] Node ID: 5
+936000|5|[INFO: Main      ] Link-layer address: 0005.0005.0005.0005
+936000|5|[INFO: Main      ] Tentative link-local IPv6 address: fe80::205:5:5:5
+936000|5|[INFO: WSN-CoAP  ] Node 5 started as CoAP Sensor Client. Waiting for RPL DAG...
+3553040|2|[WARN: RPL       ] just joined, no parent yet, setting timer for leaving
+3553040|3|[WARN: RPL       ] just joined, no parent yet, setting timer for leaving
+3553040|4|[WARN: RPL       ] just joined, no parent yet, setting timer for leaving
+3553040|5|[WARN: RPL       ] just joined, no parent yet, setting timer for leaving
+3553040|7|[WARN: RPL       ] just joined, no parent yet, setting timer for leaving
+3553040|18|[WARN: RPL       ] just joined, no parent yet, setting timer for leaving
+4061296|7|[WARN: RPL       ] found parent: fe80::201:1:1:1, staying in DAG
+5122296|18|[WARN: RPL       ] found parent: fe80::201:1:1:1, staying in DAG
+5478000|26|[INFO: WSN-CoAP  ] Node 26 waiting for RPL route...
+5533000|8|[INFO: WSN-CoAP  ] Node 8 waiting for RPL route...
+5892000|4|[INFO: WSN-CoAP  ] Node 4 waiting for RPL route...
+5893000|23|[INFO: WSN-CoAP  ] Node 23 waiting for RPL route...
+5953000|21|[INFO: WSN-CoAP  ] Node 21 waiting for RPL route...
+6321000|25|[INFO: WSN-CoAP  ] Node 25 waiting for RPL route...
+6374000|14|[INFO: WSN-CoAP  ] Node 14 waiting for RPL route...
+6654000|22|[INFO: WSN-CoAP  ] Node 22 waiting for RPL route...
+6785000|13|[INFO: WSN-CoAP  ] Node 13 waiting for RPL route...
+6914000|9|[INFO: WSN-CoAP  ] Node 9 waiting for RPL route...
+6991000|5|[INFO: WSN-CoAP  ] Node 5 waiting for RPL route...
+7153000|7|[INFO: WSN-CoAP  ] Node 7 waiting for RPL route...
+7229000|15|[INFO: WSN-CoAP  ] Node 15 waiting for RPL route...
+7418000|17|[INFO: WSN-CoAP  ] Node 17 waiting for RPL route...
+7509000|3|[INFO: WSN-CoAP  ] Node 3 waiting for RPL route...
+7637000|24|[INFO: WSN-CoAP  ] Node 24 waiting for RPL route...
+7937000|19|[INFO: WSN-CoAP  ] Node 19 waiting for RPL route...
+7938000|12|[INFO: WSN-CoAP  ] Node 12 waiting for RPL route...
+8056000|10|[INFO: WSN-CoAP  ] Node 10 waiting for RPL route...
+8141000|11|[INFO: WSN-CoAP  ] Node 11 waiting for RPL route...
+8181000|2|[INFO: WSN-CoAP  ] Node 2 waiting for RPL route...
+8239000|18|[INFO: WSN-CoAP  ] Node 18 waiting for RPL route...
+8262000|28|[INFO: WSN-CoAP  ] Node 28 waiting for RPL route...
+8312000|16|[INFO: WSN-CoAP  ] Node 16 waiting for RPL route...
+8403000|20|[INFO: WSN-CoAP  ] Node 20 waiting for RPL route...
+8434000|27|[INFO: WSN-CoAP  ] Node 27 waiting for RPL route...
+8510000|6|[INFO: WSN-CoAP  ] Node 6 waiting for RPL route...
+10118296|4|[WARN: RPL       ] found parent: fe80::201:1:1:1, staying in DAG
+10542000|8|[INFO: WSN-CoAP  ] Node 8 waiting for RPL route...
+11008000|26|[INFO: WSN-CoAP  ] Node 26 waiting for RPL route...
+11288040|8|[WARN: RPL       ] just joined, no parent yet, setting timer for leaving
+11288040|9|[WARN: RPL       ] just joined, no parent yet, setting timer for leaving
+11288040|10|[WARN: RPL       ] just joined, no parent yet, setting timer for leaving
+11779000|4|[INFO: WSN-CoAP  ] Node 4 waiting for RPL route...
+11974000|21|[INFO: WSN-CoAP  ] Node 21 waiting for RPL route...
+11976000|23|[INFO: WSN-CoAP  ] Node 23 waiting for RPL route...
+12057000|14|[INFO: WSN-CoAP  ] Node 14 waiting for RPL route...
+12313000|5|[INFO: WSN-CoAP  ] Node 5 waiting for RPL route...
+12515000|25|[INFO: WSN-CoAP  ] Node 25 waiting for RPL route...
+12566000|13|[INFO: WSN-CoAP  ] Node 13 waiting for RPL route...
+13196000|10|[INFO: WSN-CoAP  ] Node 10 waiting for RPL route...
+13320000|3|[INFO: WSN-CoAP  ] Node 3 waiting for RPL route...
+13348000|7|MTR|LINK|7|1|-91|369|497
+13348000|7|MTR|TX|7|1|NORMAL
+13351000|24|[INFO: WSN-CoAP  ] Node 24 waiting for RPL route...
+13371304|1|[FOG_INPUT] {"node":7,"seq":1,"temp":26.14,"vib":0.34,"bat":100,"coap_bytes":15}
+13371304|1|MTR|RX|7|1
+13371304|1|MTR|RF_RX|7|1|-91|1
+13504000|22|[INFO: WSN-CoAP  ] Node 22 waiting for RPL route...
+13544000|17|[INFO: WSN-CoAP  ] Node 17 waiting for RPL route...
+13657296|2|[WARN: RPL       ] found parent: fe80::201:1:1:1, staying in DAG
+13712000|15|[INFO: WSN-CoAP  ] Node 15 waiting for RPL route...
+13715000|9|[INFO: WSN-CoAP  ] Node 9 waiting for RPL route...
+13728000|16|[INFO: WSN-CoAP  ] Node 16 waiting for RPL route...
+13840000|18|MTR|LINK|18|1|-91|280|408
+13840000|18|MTR|TX|18|1|NORMAL
+13848000|20|[INFO: WSN-CoAP  ] Node 20 waiting for RPL route...
+13862336|1|[FOG_INPUT] {"node":18,"seq":1,"temp":24.91,"vib":0.49,"bat":100,"coap_bytes":16}
+13862336|1|MTR|RX|18|1
+13862336|1|MTR|RF_RX|18|1|-91|1
+13984040|19|[WARN: RPL       ] just joined, no parent yet, setting timer for leaving
+13984040|20|[WARN: RPL       ] just joined, no parent yet, setting timer for leaving
+14271000|11|[INFO: WSN-CoAP  ] Node 11 waiting for RPL route...
+14330000|27|[INFO: WSN-CoAP  ] Node 27 waiting for RPL route...
+14402000|28|[INFO: WSN-CoAP  ] Node 28 waiting for RPL route...
+14452000|2|[INFO: WSN-CoAP  ] Node 2 waiting for RPL route...
+14509000|6|[INFO: WSN-CoAP  ] Node 6 waiting for RPL route...
+14664000|19|[INFO: WSN-CoAP  ] Node 19 waiting for RPL route...
+14716000|12|[INFO: WSN-CoAP  ] Node 12 waiting for RPL route...
+15836296|10|[WARN: RPL       ] found parent: fe80::207:7:7:7, staying in DAG
+16225296|3|[WARN: RPL       ] found parent: fe80::201:1:1:1, staying in DAG
+16304000|26|[INFO: WSN-CoAP  ] Node 26 waiting for RPL route...
+16779000|8|[INFO: WSN-CoAP  ] Node 8 waiting for RPL route...
+17317800|22|[WARN: RPL       ] dis_input: not in an instance yet, discard
+17317800|23|[WARN: RPL       ] dis_input: not in an instance yet, discard
+17317800|24|[WARN: RPL       ] dis_input: not in an instance yet, discard
+17835000|13|[INFO: WSN-CoAP  ] Node 13 waiting for RPL route...
+17944000|23|[INFO: WSN-CoAP  ] Node 23 waiting for RPL route...
+18188000|4|MTR|LINK|4|1|-90|270|398
+18188000|4|MTR|TX|4|1|NORMAL
+18211304|1|[FOG_INPUT] {"node":4,"seq":1,"temp":23.31,"vib":0.26,"bat":100,"coap_bytes":15}
+18211304|1|MTR|RX|4|1
+18211304|1|MTR|RF_RX|4|1|-90|1
+18243000|5|[INFO: WSN-CoAP  ] Node 5 waiting for RPL route...
+18588000|25|[INFO: WSN-CoAP  ] Node 25 waiting for RPL route...
+18609000|21|[INFO: WSN-CoAP  ] Node 21 waiting for RPL route...
+18719000|10|MTR|LINK|10|7|-78|196|658
+18719000|10|MTR|TX|10|1|NORMAL
+18740624|1|[FOG_INPUT] {"node":10,"seq":1,"temp":22.96,"vib":0.43,"bat":100,"coap_bytes":16}
+18740624|1|MTR|RX|10|1
+18740624|1|MTR|RF_RX|10|1|-91|2
+18894296|8|[WARN: RPL       ] found parent: fe80::207:7:7:7, staying in DAG
+18901000|15|[INFO: WSN-CoAP  ] Node 15 waiting for RPL route...
+18939000|14|[INFO: WSN-CoAP  ] Node 14 waiting for RPL route...
+19026800|6|[WARN: RPL       ] dis_input: not in an instance yet, discard
+19026800|24|[WARN: RPL       ] dis_input: not in an instance yet, discard
+19463000|17|[INFO: WSN-CoAP  ] Node 17 waiting for RPL route...
+19552000|3|[INFO: WSN-CoAP  ] Node 3 waiting for RPL route...
+19610000|16|[INFO: WSN-CoAP  ] Node 16 waiting for RPL route...
+19681000|11|[INFO: WSN-CoAP  ] Node 11 waiting for RPL route...
+19707000|28|[INFO: WSN-CoAP  ] Node 28 waiting for RPL route...
+19776040|13|[WARN: RPL       ] just joined, no parent yet, setting timer for leaving
+19850000|22|[INFO: WSN-CoAP  ] Node 22 waiting for RPL route...
+19920000|7|MTR|LINK|7|1|-91|326|454
+19920000|7|MTR|TX|7|2|NORMAL
+19959304|1|[FOG_INPUT] {"node":7,"seq":2,"temp":24.14,"vib":0.44,"bat":100,"coap_bytes":15}
+19959304|1|MTR|RX|7|2
+19959304|1|MTR|RF_RX|7|2|-91|1
+20007000|6|[INFO: WSN-CoAP  ] Node 6 waiting for RPL route...
+20068000|24|[INFO: WSN-CoAP  ] Node 24 waiting for RPL route...
+20078000|18|MTR|LINK|18|1|-91|264|392
+20078000|18|MTR|TX|18|2|NORMAL
+20083040|6|[WARN: RPL       ] just joined, no parent yet, setting timer for leaving
+20083040|22|[WARN: RPL       ] just joined, no parent yet, setting timer for leaving
+20101000|20|[INFO: WSN-CoAP  ] Node 20 waiting for RPL route...
+20131336|1|[FOG_INPUT] {"node":18,"seq":2,"temp":22.44,"vib":0.39,"bat":100,"coap_bytes":16}
+20131336|1|MTR|RX|18|2
+20131336|1|MTR|RF_RX|18|2|-91|1
+20144000|19|[INFO: WSN-CoAP  ] Node 19 waiting for RPL route...
+20204000|9|[INFO: WSN-CoAP  ] Node 9 waiting for RPL route...
+20341000|2|MTR|LINK|2|1|-77|195|323
+20341000|2|MTR|TX|2|1|NORMAL
+20354304|1|[FOG_INPUT] {"node":2,"seq":1,"temp":26.38,"vib":0.27,"bat":100,"coap_bytes":15}
+20354304|1|MTR|RX|2|1
+20354304|1|MTR|RF_RX|2|1|-77|1
+20360000|12|[INFO: WSN-CoAP  ] Node 12 waiting for RPL route...
+20613800|15|[WARN: RPL       ] dis_input: not in an instance yet, discard
+20613800|16|[WARN: RPL       ] dis_input: not in an instance yet, discard
+21267000|27|[INFO: WSN-CoAP  ] Node 27 waiting for RPL route...
+21872296|9|[WARN: RPL       ] found parent: fe80::207:7:7:7, staying in DAG
+22062296|19|[WARN: RPL       ] found parent: fe80::212:12:12:12, staying in DAG
+22259000|26|[INFO: WSN-CoAP  ] Node 26 waiting for RPL route...
+22289800|11|[WARN: RPL       ] dis_input: not in an instance yet, discard
+22289800|23|[WARN: RPL       ] dis_input: not in an instance yet, discard
+22902800|23|[WARN: RPL       ] dis_input: not in an instance yet, discard
+22902800|24|[WARN: RPL       ] dis_input: not in an instance yet, discard
+22902800|25|[WARN: RPL       ] dis_input: not in an instance yet, discard
+23012000|23|[INFO: WSN-CoAP  ] Node 23 waiting for RPL route...
+23747000|8|MTR|LINK|8|7|-78|196|658
+23747000|8|MTR|TX|8|1|NORMAL
+23857000|5|[INFO: WSN-CoAP  ] Node 5 waiting for RPL route...
+23857592|1|[FOG_INPUT] {"node":8,"seq":1,"temp":25.21,"vib":0.17,"bat":100,"coap_bytes":15}
+23857592|1|MTR|RX|8|1
+23857592|1|MTR|RF_RX|8|1|-91|2
+24248000|4|MTR|LINK|4|1|-90|255|383
+24248000|4|MTR|TX|4|2|NORMAL
+24269040|11|[WARN: RPL       ] just joined, no parent yet, setting timer for leaving
+24269040|12|[WARN: RPL       ] just joined, no parent yet, setting timer for leaving
+24269040|21|[WARN: RPL       ] just joined, no parent yet, setting timer for leaving
+24289304|1|[FOG_INPUT] {"node":4,"seq":2,"temp":24.96,"vib":0.32,"bat":100,"coap_bytes":15}
+24289304|1|MTR|RX|4|2
+24289304|1|MTR|RF_RX|4|2|-90|1
+24465000|10|MTR|LINK|10|7|-78|189|651
+24465000|10|MTR|TX|10|2|NORMAL
+24526624|1|[FOG_INPUT] {"node":10,"seq":2,"temp":24.84,"vib":0.31,"bat":100,"coap_bytes":16}
+24526624|1|MTR|RX|10|2
+24526624|1|MTR|RF_RX|10|2|-91|2
+24611000|17|[INFO: WSN-CoAP  ] Node 17 waiting for RPL route...
+24719000|14|[INFO: WSN-CoAP  ] Node 14 waiting for RPL route...
+24808000|13|[INFO: WSN-CoAP  ] Node 13 waiting for RPL route...
+24844296|5|[WARN: RPL       ] found parent: fe80::202:2:2:2, staying in DAG
+24990000|21|[INFO: WSN-CoAP  ] Node 21 waiting for RPL route...
+25010000|25|[INFO: WSN-CoAP  ] Node 25 waiting for RPL route...
+25343000|28|[INFO: WSN-CoAP  ] Node 28 waiting for RPL route...
+25393000|15|[INFO: WSN-CoAP  ] Node 15 waiting for RPL route...
+25512000|16|[INFO: WSN-CoAP  ] Node 16 waiting for RPL route...
+25548000|24|[INFO: WSN-CoAP  ] Node 24 waiting for RPL route...
+25621296|20|[WARN: RPL       ] found parent: fe80::212:12:12:12, staying in DAG
+25640000|9|[INFO: WSN-CoAP  ] Node 9 waiting for RPL route...
+25712296|22|[WARN: RPL       ] found parent: fe80::204:4:4:4, staying in DAG
+25885000|20|[INFO: WSN-CoAP  ] Node 20 waiting for RPL route...
+25909000|11|[INFO: WSN-CoAP  ] Node 11 waiting for RPL route...
+25930000|12|[INFO: WSN-CoAP  ] Node 12 waiting for RPL route...
+25939000|2|MTR|LINK|2|1|-77|188|316
+25939000|2|MTR|TX|2|2|NORMAL
+25945000|3|MTR|LINK|3|1|-86|208|336
+25945000|3|MTR|TX|3|1|NORMAL
+25961304|1|[FOG_INPUT] {"node":2,"seq":2,"temp":24.38,"vib":0.46,"bat":100,"coap_bytes":15}
+25961304|1|MTR|RX|2|2
+25961304|1|MTR|RF_RX|2|2|-77|1
+25973304|1|[FOG_INPUT] {"node":3,"seq":1,"temp":26.63,"vib":0.40,"bat":100,"coap_bytes":15}
+25973304|1|MTR|RX|3|1
+25973304|1|MTR|RF_RX|3|1|-86|1
+26314000|6|[INFO: WSN-CoAP  ] Node 6 waiting for RPL route...
+26452000|22|[INFO: WSN-CoAP  ] Node 22 waiting for RPL route...
+26533000|7|MTR|LINK|7|1|-91|279|407
+26533000|7|MTR|TX|7|3|WARNING
+26543336|1|[FOG_INPUT] {"node":7,"seq":3,"temp":55.27,"vib":3.03,"bat":100,"coap_bytes":16}
+26543336|1|MTR|RX|7|3
+26543336|1|MTR|RF_RX|7|3|-91|1
+26985000|18|MTR|LINK|18|1|-91|288|416
+26985000|18|MTR|TX|18|3|NORMAL
+26993336|1|[FOG_INPUT] {"node":18,"seq":3,"temp":25.68,"vib":0.16,"bat":100,"coap_bytes":16}
+26993336|1|MTR|RX|18|3
+26993336|1|MTR|RF_RX|18|3|-91|1
+27038000|27|[INFO: WSN-CoAP  ] Node 27 waiting for RPL route...
+27052296|13|[WARN: RPL       ] found parent: fe80::202:2:2:2, staying in DAG
+27140000|19|[INFO: WSN-CoAP  ] Node 19 waiting for RPL route...
+28097000|23|[INFO: WSN-CoAP  ] Node 23 waiting for RPL route...
+29151000|26|[INFO: WSN-CoAP  ] Node 26 waiting for RPL route...
+29371296|21|[WARN: RPL       ] found parent: fe80::203:3:3:3, staying in DAG
+29836000|17|[INFO: WSN-CoAP  ] Node 17 waiting for RPL route...
+30032000|5|MTR|LINK|5|2|-92|346|650
+30032000|5|MTR|TX|5|1|NORMAL
+30086000|21|[INFO: WSN-CoAP  ] Node 21 waiting for RPL route...
+30122592|1|[FOG_INPUT] {"node":5,"seq":1,"temp":26.86,"vib":0.38,"bat":100,"coap_bytes":15}
+30122592|1|MTR|RX|5|1
+30122592|1|MTR|RF_RX|5|1|-77|2
+30130000|8|MTR|LINK|8|7|-78|189|651
+30130000|8|MTR|TX|8|2|NORMAL
+30241000|25|[INFO: WSN-CoAP  ] Node 25 waiting for RPL route...
+30269592|1|[FOG_INPUT] {"node":8,"seq":2,"temp":23.57,"vib":0.23,"bat":100,"coap_bytes":15}
+30269592|1|MTR|RX|8|2
+30269592|1|MTR|RF_RX|8|2|-91|2
+30321000|13|[INFO: WSN-CoAP  ] Node 13 waiting for RPL route...
+30583296|11|[WARN: RPL       ] found parent: fe80::203:3:3:3, staying in DAG
+30801000|4|MTR|LINK|4|1|-90|255|383
+30801000|4|MTR|TX|4|3|NORMAL
+30821304|1|[FOG_INPUT] {"node":4,"seq":3,"temp":26.53,"vib":0.17,"bat":100,"coap_bytes":15}
+30821304|1|MTR|RX|4|3
+30821304|1|MTR|RF_RX|4|3|-90|1
+30867000|16|[INFO: WSN-CoAP  ] Node 16 waiting for RPL route...
+31008296|6|[WARN: RPL       ] found parent: fe80::204:4:4:4, staying in DAG
+31028000|9|MTR|LINK|9|7|-83|203|665
+31028000|9|MTR|TX|9|1|NORMAL
+31079000|10|MTR|LINK|10|7|-78|182|644
+31079000|10|MTR|TX|10|3|NORMAL
+31092592|1|[FOG_INPUT] {"node":9,"seq":1,"temp":25.17,"vib":0.16,"bat":100,"coap_bytes":15}
+31092592|1|MTR|RX|9|1
+31092592|1|MTR|RF_RX|9|1|-91|2
+31125000|14|[INFO: WSN-CoAP  ] Node 14 waiting for RPL route...
+31180624|1|[FOG_INPUT] {"node":10,"seq":3,"temp":22.61,"vib":0.19,"bat":100,"coap_bytes":16}
+31180624|1|MTR|RX|10|3
+31180624|1|MTR|RF_RX|10|3|-91|2
+31458000|2|MTR|LINK|2|1|-77|166|294
+31458000|2|MTR|TX|2|3|NORMAL
+31475304|1|[FOG_INPUT] {"node":2,"seq":3,"temp":26.24,"vib":0.46,"bat":100,"coap_bytes":15}
+31475304|1|MTR|RX|2|3
+31475304|1|MTR|RF_RX|2|3|-77|1
+31486000|28|[INFO: WSN-CoAP  ] Node 28 waiting for RPL route...
+31503000|3|MTR|LINK|3|1|-86|200|328
+31503000|3|MTR|TX|3|2|NORMAL
+31516304|1|[FOG_INPUT] {"node":3,"seq":2,"temp":23.29,"vib":0.24,"bat":100,"coap_bytes":15}
+31516304|1|MTR|RX|3|2
+31516304|1|MTR|RF_RX|3|2|-86|1
+31591000|15|[INFO: WSN-CoAP  ] Node 15 waiting for RPL route...
+31731000|24|[INFO: WSN-CoAP  ] Node 24 waiting for RPL route...
+31984040|16|[WARN: RPL       ] just joined, no parent yet, setting timer for leaving
+31984040|24|[WARN: RPL       ] just joined, no parent yet, setting timer for leaving
+32081000|20|MTR|LINK|20|18|-83|203|619
+32081000|20|MTR|TX|20|1|NORMAL
+32172000|27|[INFO: WSN-CoAP  ] Node 27 waiting for RPL route...
+32201624|1|[FOG_INPUT] {"node":20,"seq":1,"temp":23.40,"vib":0.32,"bat":100,"coap_bytes":16}
+32201624|1|MTR|RX|20|1
+32201624|1|MTR|RF_RX|20|1|-91|2
+32204800|23|[WARN: RPL       ] dis_input: not in an instance yet, discard
+32204800|25|[WARN: RPL       ] dis_input: not in an instance yet, discard
+32313000|12|[INFO: WSN-CoAP  ] Node 12 waiting for RPL route...
+32418000|6|[INFO: WSN-CoAP  ] Node 6 waiting for RPL route...
+32558800|17|[WARN: RPL       ] dis_input: not in an instance yet, discard
+32558800|26|[WARN: RPL       ] dis_input: not in an instance yet, discard
+32654000|11|[INFO: WSN-CoAP  ] Node 11 waiting for RPL route...
+32754000|7|MTR|LINK|7|1|-91|287|415
+32754000|7|MTR|TX|7|4|NORMAL
+32757000|18|MTR|LINK|18|1|-91|331|459
+32757000|18|MTR|TX|18|4|NORMAL
+32759800|25|[WARN: RPL       ] dis_input: not in an instance yet, discard
+32769000|22|MTR|LINK|22|4|-72|188|546
+32769000|22|MTR|TX|22|1|CRITICAL
+32810304|1|[FOG_INPUT] {"node":7,"seq":4,"temp":23.01,"vib":0.43,"bat":100,"coap_bytes":15}
+32810304|1|MTR|RX|7|4
+32810304|1|MTR|RF_RX|7|4|-91|1
+32817656|1|[FOG_INPUT] {"node":22,"seq":1,"temp":90.97,"vib":2.22,"bat":100,"coap_bytes":17}
+32817656|1|MTR|RX|22|1
+32817656|1|MTR|RF_RX|22|1|-90|2
+32835336|1|[FOG_INPUT] {"node":18,"seq":4,"temp":25.59,"vib":0.32,"bat":100,"coap_bytes":16}
+32835336|1|MTR|RX|18|4
+32835336|1|MTR|RF_RX|18|4|-91|1
+33283040|14|[WARN: RPL       ] just joined, no parent yet, setting timer for leaving
+33428000|19|MTR|LINK|19|18|-78|196|612
+33428000|19|MTR|TX|19|1|NORMAL
+33454624|1|[FOG_INPUT] {"node":19,"seq":1,"temp":25.03,"vib":0.18,"bat":100,"coap_bytes":16}
+33454624|1|MTR|RX|19|1
+33454624|1|MTR|RF_RX|19|1|-91|2
+34347000|26|[INFO: WSN-CoAP  ] Node 26 waiting for RPL route...
+34347000|26|MTR|ENERGY|26|33906000|0|0|33906000|33906000
+34448800|26|[WARN: RPL       ] dis_input: not in an instance yet, discard
+34448800|27|[WARN: RPL       ] dis_input: not in an instance yet, discard
+34849800|26|[WARN: RPL       ] dis_input: not in an instance yet, discard
+34849800|28|[WARN: RPL       ] dis_input: not in an instance yet, discard
+34958000|23|[INFO: WSN-CoAP  ] Node 23 waiting for RPL route...
+34958000|23|MTR|ENERGY|23|34830000|0|2800|34827200|34830000
+34985296|12|[WARN: RPL       ] found parent: fe80::203:3:3:3, staying in DAG
+35099040|23|[WARN: RPL       ] just joined, no parent yet, setting timer for leaving
+35099040|25|[WARN: RPL       ] just joined, no parent yet, setting timer for leaving
+35198000|17|[INFO: WSN-CoAP  ] Node 17 waiting for RPL route...
+35198000|17|MTR|ENERGY|17|34947000|0|2800|34944200|34947000
+35453800|15|[WARN: RPL       ] dis_input: not in an instance yet, discard
+35453800|27|[WARN: RPL       ] dis_input: not in an instance yet, discard
+35453800|28|[WARN: RPL       ] dis_input: not in an instance yet, discard
+35573000|13|MTR|LINK|13|2|-88|210|514
+35573000|13|MTR|TX|13|1|NORMAL
+35661624|1|[FOG_INPUT] {"node":13,"seq":1,"temp":22.27,"vib":0.21,"bat":100,"coap_bytes":16}
+35661624|1|MTR|RX|13|1
+35661624|1|MTR|RF_RX|13|1|-77|2
+35734112|13|MTR|ENERGY|13|34960112|0|37440|34922672|34960112
+36559000|8|MTR|LINK|8|7|-78|182|606
+36559000|8|MTR|TX|8|3|NORMAL
+36638592|1|[FOG_INPUT] {"node":8,"seq":3,"temp":24.20,"vib":0.43,"bat":100,"coap_bytes":15}
+36638592|1|MTR|RX|8|3
+36638592|1|MTR|RF_RX|8|3|-91|2
+36655000|28|[INFO: WSN-CoAP  ] Node 28 waiting for RPL route...
+36655000|28|MTR|ENERGY|28|36085000|0|2800|36082200|36085000
+36682000|10|MTR|LINK|10|7|-78|176|600
+36682000|10|MTR|TX|10|4|NORMAL
+36707496|1|[FOG_INPUT] {"node":18,"seq":4,"temp":25.59,"vib":0.32,"bat":100,"coap_bytes":16}
+36707496|1|MTR|RX|18|4
+36707496|1|MTR|RF_RX|18|4|-91|1
+36713704|8|MTR|ENERGY|8|36238704|0|53568|36185136|36238704
+36720000|3|MTR|LINK|3|1|-86|179|307
+36720000|3|MTR|TX|3|3|NORMAL
+36740000|21|MTR|LINK|21|3|-71|218|546
+36740000|21|MTR|TX|21|1|NORMAL
+36742304|1|[FOG_INPUT] {"node":3,"seq":3,"temp":25.32,"vib":0.30,"bat":100,"coap_bytes":15}
+36742304|1|MTR|RX|3|3
+36742304|1|MTR|RF_RX|3|3|-86|1
+36749624|1|[FOG_INPUT] {"node":10,"seq":4,"temp":26.16,"vib":0.43,"bat":100,"coap_bytes":16}
+36749624|1|MTR|RX|10|4
+36749624|1|MTR|RF_RX|10|4|-91|2
+36785800|15|[WARN: RPL       ] dis_input: not in an instance yet, discard
+36785800|17|[WARN: RPL       ] dis_input: not in an instance yet, discard
+36786000|4|MTR|LINK|4|1|-90|233|361
+36786000|4|MTR|TX|4|4|NORMAL
+36787568|3|MTR|ENERGY|3|35985568|0|90680|35894888|35985568
+36814512|1|[FOG_INPUT] {"node":4,"seq":4,"temp":26.31,"vib":0.47,"bat":100,"coap_bytes":15}
+36814512|1|MTR|RX|4|4
+36814512|1|MTR|RF_RX|4|4|-90|1
+36826112|10|MTR|ENERGY|10|36249112|0|60256|36188856|36249112
+36904000|14|[INFO: WSN-CoAP  ] Node 14 waiting for RPL route...
+36904000|14|MTR|ENERGY|14|36264000|0|8000|36256000|36264000
+36915568|4|MTR|ENERGY|4|36885568|0|125232|36760336|36885568
+36927624|1|[FOG_INPUT] {"node":21,"seq":1,"temp":24.62,"vib":0.18,"bat":100,"coap_bytes":16}
+36927624|1|MTR|RX|21|1
+36927624|1|MTR|RF_RX|21|1|-86|2
+36968112|21|MTR|ENERGY|21|36223112|0|35200|36187912|36223112
+37051000|9|MTR|LINK|9|7|-83|195|619
+37051000|9|MTR|TX|9|2|NORMAL
+37112592|1|[FOG_INPUT] {"node":9,"seq":2,"temp":26.22,"vib":0.41,"bat":100,"coap_bytes":15}
+37112592|1|MTR|RX|9|2
+37112592|1|MTR|RF_RX|9|2|-91|2
+37156000|25|[INFO: WSN-CoAP  ] Node 25 waiting for RPL route...
+37156000|25|MTR|ENERGY|25|37125000|0|5600|37119400|37125000
+37168000|5|MTR|LINK|5|2|-92|362|666
+37168000|5|MTR|TX|5|2|NORMAL
+37203112|9|MTR|ENERGY|9|36732112|0|42968|36689144|36732112
+37267592|1|[FOG_INPUT] {"node":5,"seq":2,"temp":23.38,"vib":0.37,"bat":100,"coap_bytes":15}
+37267592|1|MTR|RX|5|2
+37267592|1|MTR|RF_RX|5|2|-77|2
+37314000|15|[INFO: WSN-CoAP  ] Node 15 waiting for RPL route...
+37314000|15|MTR|ENERGY|15|36587000|0|2800|36584200|36587000
+37373576|5|MTR|ENERGY|5|36437576|0|148544|36289032|36437576
+37377000|20|MTR|LINK|20|18|-83|195|660
+37377000|20|MTR|TX|20|2|NORMAL
+37447000|2|MTR|LINK|2|1|-77|155|283
+37447000|2|MTR|TX|2|4|NORMAL
+37449624|1|[FOG_INPUT] {"node":20,"seq":2,"temp":22.76,"vib":0.48,"bat":100,"coap_bytes":16}
+37449624|1|MTR|RX|20|2
+37449624|1|MTR|RF_RX|20|2|-91|2
+37486000|16|[INFO: WSN-CoAP  ] Node 16 waiting for RPL route...
+37486000|16|MTR|ENERGY|16|36588000|0|44400|36543600|36588000
+37493304|1|[FOG_INPUT] {"node":2,"seq":4,"temp":22.67,"vib":0.22,"bat":100,"coap_bytes":15}
+37493304|1|MTR|RX|2|4
+37493304|1|MTR|RF_RX|2|4|-77|1
+37526392|2|MTR|ENERGY|2|36591392|0|176696|36414696|36591392
+37548112|20|MTR|ENERGY|20|37042112|0|43032|36999080|37042112
+37612000|24|[INFO: WSN-CoAP  ] Node 24 waiting for RPL route...
+37612000|24|MTR|ENERGY|24|37561000|0|18400|37542600|37561000
+37677000|12|[INFO: WSN-CoAP  ] Node 12 waiting for RPL route...
+37677000|12|MTR|ENERGY|12|37262000|0|23600|37238400|37262000
+37740000|1|MTR|ENERGY|1|37428000|0|419328|37008672|37428000
+38084000|27|[INFO: WSN-CoAP  ] Node 27 waiting for RPL route...
+38084000|27|MTR|ENERGY|27|37454000|0|2800|37451200|37454000
+38533000|7|MTR|LINK|7|1|-91|249|377
+38533000|7|MTR|TX|7|5|NORMAL
+38541304|1|[FOG_INPUT] {"node":7,"seq":5,"temp":25.52,"vib":0.25,"bat":100,"coap_bytes":15}
+38541304|1|MTR|RX|7|5
+38541304|1|MTR|RF_RX|7|5|-91|1
+38580232|7|MTR|ENERGY|7|38441232|0|287752|38153480|38441232
+38715000|11|MTR|LINK|11|3|-71|185|481
+38715000|11|MTR|TX|11|1|NORMAL
+38781624|1|[FOG_INPUT] {"node":11,"seq":1,"temp":24.91,"vib":0.24,"bat":100,"coap_bytes":16}
+38781624|1|MTR|RX|11|1
+38781624|1|MTR|RF_RX|11|1|-86|2
+38860112|11|MTR|ENERGY|11|38213112|0|40240|38172872|38213112
+39045000|6|MTR|LINK|6|4|-88|235|593
+39045000|6|MTR|TX|6|1|NORMAL
+39092592|1|[FOG_INPUT] {"node":6,"seq":1,"temp":25.31,"vib":0.18,"bat":100,"coap_bytes":15}
+39092592|1|MTR|RX|6|1
+39092592|1|MTR|RF_RX|6|1|-90|2
+39129112|6|MTR|ENERGY|6|38386112|0|42480|38343632|38386112
+39359000|19|MTR|LINK|19|18|-78|189|654
+39359000|19|MTR|TX|19|2|NORMAL
+39437624|1|[FOG_INPUT] {"node":19,"seq":2,"temp":23.93,"vib":0.47,"bat":100,"coap_bytes":16}
+39437624|1|MTR|RX|19|2
+39437624|1|MTR|RF_RX|19|2|-91|2
+39477112|19|MTR|ENERGY|19|38972112|0|43032|38929080|38972112
+39534000|26|[INFO: WSN-CoAP  ] Node 26 waiting for RPL route...
+39681000|22|MTR|LINK|22|4|-72|182|540
+39681000|22|MTR|TX|22|2|CRITICAL
+39719656|1|[FOG_INPUT] {"node":22,"seq":2,"temp":89.04,"vib":1.79,"bat":100,"coap_bytes":17}
+39719656|1|MTR|RX|22|2
+39719656|1|MTR|RF_RX|22|2|-90|2
+39755112|22|MTR|ENERGY|22|38992112|0|55320|38936792|38992112
+40032040|15|[WARN: RPL       ] just joined, no parent yet, setting timer for leaving
+40032040|26|[WARN: RPL       ] just joined, no parent yet, setting timer for leaving
+40676000|23|[INFO: WSN-CoAP  ] Node 23 waiting for RPL route...
+41107000|13|MTR|LINK|13|2|-88|201|481
+41107000|13|MTR|TX|13|2|NORMAL
+41218624|1|[FOG_INPUT] {"node":13,"seq":2,"temp":23.18,"vib":0.24,"bat":100,"coap_bytes":16}
+41218624|1|MTR|RX|13|2
+41218624|1|MTR|RF_RX|13|2|-77|2
+42117000|17|[INFO: WSN-CoAP  ] Node 17 waiting for RPL route...
+42125000|8|MTR|LINK|8|7|-78|176|600
+42125000|8|MTR|TX|8|4|NORMAL
+42226592|1|[FOG_INPUT] {"node":8,"seq":4,"temp":26.29,"vib":0.41,"bat":100,"coap_bytes":15}
+42226592|1|MTR|RX|8|4
+42226592|1|MTR|RF_RX|8|4|-91|2
+42473000|3|MTR|LINK|3|1|-86|156|284
+42473000|3|MTR|TX|3|4|NORMAL
+42494304|1|[FOG_INPUT] {"node":3,"seq":4,"temp":22.85,"vib":0.15,"bat":100,"coap_bytes":15}
+42494304|1|MTR|RX|3|4
+42494304|1|MTR|RF_RX|3|4|-86|1
+42717000|5|MTR|LINK|5|3|-88|231|527
+42717000|5|MTR|TX|5|3|NORMAL
+42783592|1|[FOG_INPUT] {"node":5,"seq":3,"temp":24.68,"vib":0.44,"bat":100,"coap_bytes":15}
+42783592|1|MTR|RX|5|3
+42783592|1|MTR|RF_RX|5|3|-86|2
+43026000|21|MTR|LINK|21|3|-71|209|505
+43026000|21|MTR|TX|21|2|NORMAL
+43038000|25|[INFO: WSN-CoAP  ] Node 25 waiting for RPL route...
+43102624|1|[FOG_INPUT] {"node":21,"seq":2,"temp":26.98,"vib":0.26,"bat":100,"coap_bytes":16}
+43102624|1|MTR|RX|21|2
+43102624|1|MTR|RF_RX|21|2|-86|2
+43176000|18|MTR|LINK|18|1|-91|346|474
+43176000|18|MTR|TX|18|5|NORMAL
+43178000|28|[INFO: WSN-CoAP  ] Node 28 waiting for RPL route...
+43207000|14|[INFO: WSN-CoAP  ] Node 14 waiting for RPL route...
+43215336|1|[FOG_INPUT] {"node":18,"seq":5,"temp":26.18,"vib":0.35,"bat":100,"coap_bytes":16}
+43215336|1|MTR|RX|18|5
+43215336|1|MTR|RF_RX|18|5|-91|1
+43266296|24|[WARN: RPL       ] found parent: fe80::216:16:16:16, staying in DAG
+43275000|9|MTR|LINK|9|7|-83|188|612
+43275000|9|MTR|TX|9|3|NORMAL
+43318568|18|MTR|ENERGY|18|42772568|0|264688|42507880|42772568
+43325000|10|MTR|LINK|10|7|-78|171|595
+43325000|10|MTR|TX|10|5|NORMAL
+43353592|1|[FOG_INPUT] {"node":9,"seq":3,"temp":23.33,"vib":0.26,"bat":100,"coap_bytes":15}
+43353592|1|MTR|RX|9|3
+43353592|1|MTR|RF_RX|9|3|-91|2
+43402000|16|[INFO: WSN-CoAP  ] Node 16 waiting for RPL route...
+43403000|4|MTR|LINK|4|1|-90|214|342
+43403000|4|MTR|TX|4|5|NORMAL
+43418304|1|[FOG_INPUT] {"node":4,"seq":5,"temp":23.00,"vib":0.40,"bat":100,"coap_bytes":15}
+43418304|1|MTR|RX|4|5
+43418304|1|MTR|RF_RX|4|5|-90|1
+43462624|1|[FOG_INPUT] {"node":10,"seq":5,"temp":23.01,"vib":0.47,"bat":100,"coap_bytes":16}
+43462624|1|MTR|RX|10|5
+43462624|1|MTR|RF_RX|10|5|-91|2
+43535000|20|MTR|LINK|20|18|-83|188|653
+43535000|20|MTR|TX|20|3|NORMAL
+43589624|1|[FOG_INPUT] {"node":20,"seq":3,"temp":22.69,"vib":0.36,"bat":100,"coap_bytes":16}
+43589624|1|MTR|RX|20|3
+43589624|1|MTR|RF_RX|20|3|-91|2
+43660000|15|[INFO: WSN-CoAP  ] Node 15 waiting for RPL route...
+43678000|12|MTR|LINK|12|3|-78|196|492
+43678000|12|MTR|TX|12|1|NORMAL
+43699624|1|[FOG_INPUT] {"node":12,"seq":1,"temp":25.33,"vib":0.25,"bat":100,"coap_bytes":16}
+43699624|1|MTR|RX|12|1
+43699624|1|MTR|RF_RX|12|1|-86|2
+43775296|14|[WARN: RPL       ] found parent: fe80::20d:d:d:d, staying in DAG
+43824000|7|MTR|LINK|7|1|-91|275|403
+43824000|7|MTR|TX|7|6|NORMAL
+43834304|1|[FOG_INPUT] {"node":7,"seq":6,"temp":26.38,"vib":0.17,"bat":100,"coap_bytes":15}
+43834304|1|MTR|RX|7|6
+43834304|1|MTR|RF_RX|7|6|-91|1
+44378000|24|[INFO: WSN-CoAP  ] Node 24 waiting for RPL route...
+44522000|2|MTR|LINK|2|1|-77|149|277
+44522000|2|MTR|TX|2|5|NORMAL
+44537304|1|[FOG_INPUT] {"node":2,"seq":5,"temp":26.60,"vib":0.33,"bat":100,"coap_bytes":15}
+44537304|1|MTR|RX|2|5
+44537304|1|MTR|RF_RX|2|5|-77|1
+44545000|11|MTR|LINK|11|3|-71|179|475
+44545000|11|MTR|TX|11|2|NORMAL
+44601624|1|[FOG_INPUT] {"node":11,"seq":2,"temp":25.40,"vib":0.32,"bat":100,"coap_bytes":16}
+44601624|1|MTR|RX|11|2
+44601624|1|MTR|RF_RX|11|2|-86|2
+44830000|27|[INFO: WSN-CoAP  ] Node 27 waiting for RPL route...
+44912000|26|[INFO: WSN-CoAP  ] Node 26 waiting for RPL route...
+45133000|19|MTR|LINK|19|18|-78|182|647
+45133000|19|MTR|TX|19|3|NORMAL
+45202624|1|[FOG_INPUT] {"node":19,"seq":3,"temp":26.29,"vib":0.38,"bat":100,"coap_bytes":16}
+45202624|1|MTR|RX|19|3
+45202624|1|MTR|RF_RX|19|3|-91|2
+45305000|22|MTR|LINK|22|4|-72|176|535
+45305000|22|MTR|TX|22|3|NORMAL
+45381624|1|[FOG_INPUT] {"node":22,"seq":3,"temp":26.25,"vib":0.33,"bat":100,"coap_bytes":16}
+45381624|1|MTR|RX|22|3
+45381624|1|MTR|RF_RX|22|3|-90|2
+45498296|23|[WARN: RPL       ] found parent: fe80::216:16:16:16, staying in DAG
+45552000|6|MTR|LINK|6|4|-88|224|583
+45552000|6|MTR|TX|6|2|NORMAL
+45572592|1|[FOG_INPUT] {"node":6,"seq":2,"temp":24.00,"vib":0.30,"bat":100,"coap_bytes":15}
+45572592|1|MTR|RX|6|2
+45572592|1|MTR|RF_RX|6|2|-90|2
+45696000|23|[INFO: WSN-CoAP  ] Node 23 waiting for RPL route...
+45922296|25|[WARN: RPL       ] found parent: fe80::216:16:16:16, staying in DAG
+46102296|26|[WARN: RPL       ] found parent: fe80::206:6:6:6, staying in DAG
+46599000|13|MTR|LINK|13|2|-88|206|486
+46599000|13|MTR|TX|13|3|NORMAL
+46652624|1|[FOG_INPUT] {"node":13,"seq":3,"temp":23.66,"vib":0.16,"bat":100,"coap_bytes":16}
+46652624|1|MTR|RX|13|3
+46652624|1|MTR|RF_RX|13|3|-77|2
+47197000|17|[INFO: WSN-CoAP  ] Node 17 waiting for RPL route...
+48150000|3|MTR|LINK|3|1|-86|143|271
+48150000|3|MTR|TX|3|5|NORMAL
+48187304|1|[FOG_INPUT] {"node":3,"seq":5,"temp":23.35,"vib":0.22,"bat":100,"coap_bytes":15}
+48187304|1|MTR|RX|3|5
+48187304|1|MTR|RF_RX|3|5|-86|1
+48713000|18|MTR|LINK|18|1|-91|297|425
+48713000|18|MTR|TX|18|6|WARNING
+48805368|1|[FOG_INPUT] {"node":18,"seq":6,"temp":54.83,"vib":2.22,"bat":100,"coap_bytes":17}
+48805368|1|MTR|RX|18|6
+48805368|1|MTR|RF_RX|18|6|-91|1
+48883000|8|MTR|LINK|8|7|-78|171|595
+48883000|8|MTR|TX|8|5|NORMAL
+48934592|1|[FOG_INPUT] {"node":8,"seq":5,"temp":26.76,"vib":0.32,"bat":100,"coap_bytes":15}
+48934592|1|MTR|RX|8|5
+48934592|1|MTR|RF_RX|8|5|-91|2
+48984000|4|MTR|LINK|4|1|-90|201|329
+48984000|4|MTR|TX|4|6|NORMAL
+48997000|28|[INFO: WSN-CoAP  ] Node 28 waiting for RPL route...
+49027304|1|[FOG_INPUT] {"node":4,"seq":6,"temp":22.82,"vib":0.46,"bat":100,"coap_bytes":15}
+49027304|1|MTR|RX|4|6
+49027304|1|MTR|RF_RX|4|6|-90|1
+49136296|15|[WARN: RPL       ] found parent: fe80::206:6:6:6, staying in DAG
+49193000|5|MTR|LINK|5|3|-88|220|491
+49193000|5|MTR|TX|5|4|CRITICAL
+49229624|1|[FOG_INPUT] {"node":5,"seq":4,"temp":40.79,"vib":8.17,"bat":100,"coap_bytes":16}
+49229624|1|MTR|RX|5|4
+49229624|1|MTR|RF_RX|5|4|-86|2
+49300000|14|MTR|LINK|14|13|-76|193|671
+49300000|14|MTR|TX|14|1|NORMAL
+49342000|16|[INFO: WSN-CoAP  ] Node 16 waiting for RPL route...
+49398000|9|MTR|LINK|9|7|-83|194|618
+49398000|9|MTR|TX|9|4|NORMAL
+49399624|1|[FOG_INPUT] {"node":14,"seq":1,"temp":26.13,"vib":0.17,"bat":100,"coap_bytes":16}
+49399624|1|MTR|RX|14|1
+49399624|1|MTR|RF_RX|14|1|-77|3
+49455592|1|[FOG_INPUT] {"node":9,"seq":4,"temp":23.28,"vib":0.25,"bat":100,"coap_bytes":15}
+49455592|1|MTR|RX|9|4
+49455592|1|MTR|RF_RX|9|4|-91|2
+49643000|25|[INFO: WSN-CoAP  ] Node 25 waiting for RPL route...
+49785000|20|MTR|LINK|20|18|-83|182|647
+49785000|20|MTR|TX|20|4|NORMAL
+49810624|1|[FOG_INPUT] {"node":20,"seq":4,"temp":24.51,"vib":0.27,"bat":100,"coap_bytes":16}
+49810624|1|MTR|RX|20|4
+49810624|1|MTR|RF_RX|20|4|-91|2
+49827000|10|MTR|LINK|10|7|-78|166|590
+49827000|10|MTR|TX|10|6|NORMAL
+49829000|24|MTR|LINK|24|22|-82|201|731
+49829000|24|MTR|TX|24|1|CRITICAL
+49841000|21|MTR|LINK|21|3|-71|200|471
+49841000|21|MTR|TX|21|3|NORMAL
+49901624|1|[FOG_INPUT] {"node":21,"seq":3,"temp":22.02,"vib":0.42,"bat":100,"coap_bytes":16}
+49901624|1|MTR|RX|21|3
+49901624|1|MTR|RF_RX|21|3|-86|2
+49913000|7|MTR|LINK|7|1|-91|234|362
+49913000|7|MTR|TX|7|7|WARNING
+49962624|1|[FOG_INPUT] {"node":10,"seq":6,"temp":23.47,"vib":0.37,"bat":100,"coap_bytes":16}
+49962624|1|MTR|RX|10|6
+49962624|1|MTR|RF_RX|10|6|-91|2
+49968000|15|[INFO: WSN-CoAP  ] Node 15 waiting for RPL route...
+50002448|1|[FOG_INPUT] {"node":7,"seq":7,"temp":52.53,"vib":2.81,"bat":100,"coap_bytes":16}
+50002448|1|MTR|RX|7|7
+50002448|1|MTR|RF_RX|7|7|-91|1
+50141656|1|[FOG_INPUT] {"node":24,"seq":1,"temp":91.13,"vib":1.89,"bat":100,"coap_bytes":17}
+50141656|1|MTR|RX|24|1
+50141656|1|MTR|RF_RX|24|1|-90|3
+50273000|12|MTR|LINK|12|3|-78|189|460
+50273000|12|MTR|TX|12|2|NORMAL
+50311624|1|[FOG_INPUT] {"node":12,"seq":2,"temp":23.23,"vib":0.28,"bat":100,"coap_bytes":16}
+50311624|1|MTR|RX|12|2
+50311624|1|MTR|RF_RX|12|2|-86|2
+50812000|26|MTR|LINK|26|6|-71|185|758
+50812000|26|MTR|TX|26|1|NORMAL
+50881624|1|[FOG_INPUT] {"node":26,"seq":1,"temp":26.06,"vib":0.25,"bat":100,"coap_bytes":16}
+50881624|1|MTR|RX|26|1
+50881624|1|MTR|RF_RX|26|1|-90|3
+51212000|2|MTR|LINK|2|1|-77|140|268
+51212000|2|MTR|TX|2|6|NORMAL
+51250304|1|[FOG_INPUT] {"node":2,"seq":6,"temp":23.63,"vib":0.29,"bat":100,"coap_bytes":15}
+51250304|1|MTR|RX|2|6
+51250304|1|MTR|RF_RX|2|6|-77|1
+51468040|27|[WARN: RPL       ] just joined, no parent yet, setting timer for leaving
+51468040|28|[WARN: RPL       ] just joined, no parent yet, setting timer for leaving
+51523000|22|MTR|LINK|22|4|-72|155|514
+51523000|22|MTR|TX|22|4|NORMAL
+51546000|11|MTR|LINK|11|3|-71|173|444
+51546000|11|MTR|TX|11|3|NORMAL
+51586624|1|[FOG_INPUT] {"node":22,"seq":4,"temp":24.22,"vib":0.17,"bat":100,"coap_bytes":16}
+51586624|1|MTR|RX|22|4
+51586624|1|MTR|RF_RX|22|4|-90|2
+51597624|1|[FOG_INPUT] {"node":11,"seq":3,"temp":25.42,"vib":0.29,"bat":100,"coap_bytes":16}
+51597624|1|MTR|RX|11|3
+51597624|1|MTR|RF_RX|11|3|-86|2
+51612000|19|MTR|LINK|19|18|-78|176|641
+51612000|19|MTR|TX|19|4|NORMAL
+51661624|1|[FOG_INPUT] {"node":19,"seq":4,"temp":23.62,"vib":0.19,"bat":100,"coap_bytes":16}
+51661624|1|MTR|RX|19|4
+51661624|1|MTR|RF_RX|19|4|-91|2
+51736000|6|MTR|LINK|6|4|-88|190|549
+51736000|6|MTR|TX|6|3|NORMAL
+51791592|1|[FOG_INPUT] {"node":6,"seq":3,"temp":23.27,"vib":0.16,"bat":100,"coap_bytes":15}
+51791592|1|MTR|RX|6|3
+51791592|1|MTR|RF_RX|6|3|-90|2
+51817000|27|[INFO: WSN-CoAP  ] Node 27 waiting for RPL route...
+52093000|13|MTR|LINK|13|2|-88|184|464
+52093000|13|MTR|TX|13|4|NORMAL
+52116624|1|[FOG_INPUT] {"node":13,"seq":4,"temp":22.24,"vib":0.18,"bat":100,"coap_bytes":16}
+52116624|1|MTR|RX|13|4
+52116624|1|MTR|RF_RX|13|4|-77|2
+52337000|23|MTR|LINK|23|22|-75|192|722
+52337000|23|MTR|TX|23|1|NORMAL
+52385624|1|[FOG_INPUT] {"node":23,"seq":1,"temp":26.43,"vib":0.22,"bat":100,"coap_bytes":16}
+52385624|1|MTR|RX|23|1
+52385624|1|MTR|RF_RX|23|1|-90|3
+52711000|17|[INFO: WSN-CoAP  ] Node 17 waiting for RPL route...
+53449040|17|[WARN: RPL       ] just joined, no parent yet, setting timer for leaving
+54482000|18|MTR|LINK|18|1|-91|322|450
+54482000|18|MTR|TX|18|7|CRITICAL
+54508368|1|[FOG_INPUT] {"node":18,"seq":7,"temp":86.87,"vib":1.79,"bat":100,"coap_bytes":17}
+54508368|1|MTR|RX|18|7
+54508368|1|MTR|RF_RX|18|7|-91|1
+54516000|3|MTR|LINK|3|1|-86|135|263
+54516000|3|MTR|TX|3|6|NORMAL
+54529304|1|[FOG_INPUT] {"node":3,"seq":6,"temp":25.03,"vib":0.40,"bat":100,"coap_bytes":15}
+54529304|1|MTR|RX|3|6
+54529304|1|MTR|RF_RX|3|6|-86|1
+54566000|28|[INFO: WSN-CoAP  ] Node 28 waiting for RPL route...
+54599000|14|MTR|LINK|14|13|-76|186|664
+54599000|14|MTR|TX|14|2|NORMAL
+54704624|1|[FOG_INPUT] {"node":14,"seq":2,"temp":22.77,"vib":0.43,"bat":100,"coap_bytes":16}
+54704624|1|MTR|RX|14|2
+54704624|1|MTR|RF_RX|14|2|-77|3
+54851000|16|[INFO: WSN-CoAP  ] Node 16 waiting for RPL route...
+54996000|21|MTR|LINK|21|3|-71|192|463
+54996000|21|MTR|TX|21|4|NORMAL
+55042624|1|[FOG_INPUT] {"node":21,"seq":4,"temp":25.89,"vib":0.40,"bat":100,"coap_bytes":16}
+55042624|1|MTR|RX|21|4
+55042624|1|MTR|RF_RX|21|4|-86|2
+55289000|24|MTR|LINK|24|22|-82|193|723
+55289000|24|MTR|TX|24|2|NORMAL
+55370624|1|[FOG_INPUT] {"node":24,"seq":2,"temp":26.36,"vib":0.34,"bat":100,"coap_bytes":16}
+55370624|1|MTR|RX|24|2
+55370624|1|MTR|RF_RX|24|2|-90|3
+55414000|25|MTR|LINK|25|22|-78|196|726
+55414000|25|MTR|TX|25|1|NORMAL
+55434000|20|MTR|LINK|20|18|-83|176|641
+55434000|20|MTR|TX|20|5|CRITICAL
+55446000|10|MTR|LINK|10|7|-78|162|586
+55446000|10|MTR|TX|10|7|NORMAL
+55487656|1|[FOG_INPUT] {"node":20,"seq":5,"temp":86.49,"vib":2.26,"bat":100,"coap_bytes":17}
+55487656|1|MTR|RX|20|5
+55487656|1|MTR|RF_RX|20|5|-91|2
+55506624|1|[FOG_INPUT] {"node":10,"seq":7,"temp":24.17,"vib":0.37,"bat":100,"coap_bytes":16}
+55506624|1|MTR|RX|10|7
+55506624|1|MTR|RF_RX|10|7|-91|2
+55523000|4|MTR|LINK|4|1|-90|192|320
+55523000|4|MTR|TX|4|7|NORMAL
+55572624|1|[FOG_INPUT] {"node":25,"seq":1,"temp":22.86,"vib":0.40,"bat":100,"coap_bytes":16}
+55572624|1|MTR|RX|25|1
+55572624|1|MTR|RF_RX|25|1|-90|3
+55620000|8|MTR|LINK|8|7|-78|166|590
+55620000|8|MTR|TX|8|6|NORMAL
+55642304|1|[FOG_INPUT] {"node":4,"seq":7,"temp":24.40,"vib":0.34,"bat":100,"coap_bytes":15}
+55642304|1|MTR|RX|4|7
+55642304|1|MTR|RF_RX|4|7|-90|1
+55736592|1|[FOG_INPUT] {"node":8,"seq":6,"temp":23.76,"vib":0.25,"bat":100,"coap_bytes":15}
+55736592|1|MTR|RX|8|6
+55736592|1|MTR|RF_RX|8|6|-91|2
+55768000|7|MTR|LINK|7|1|-91|284|412
+55768000|7|MTR|TX|7|8|NORMAL
+55784304|1|[FOG_INPUT] {"node":7,"seq":8,"temp":22.07,"vib":0.19,"bat":100,"coap_bytes":15}
+55784304|1|MTR|RX|7|8
+55784304|1|MTR|RF_RX|7|8|-91|1
+55926000|15|MTR|LINK|15|6|-71|185|758
+55926000|15|MTR|TX|15|1|NORMAL
+55973000|5|MTR|LINK|5|3|-88|210|481
+55973000|5|MTR|TX|5|5|NORMAL
+56020624|1|[FOG_INPUT] {"node":15,"seq":1,"temp":26.41,"vib":0.30,"bat":100,"coap_bytes":16}
+56020624|1|MTR|RX|15|1
+56020624|1|MTR|RF_RX|15|1|-90|3
+56028592|1|[FOG_INPUT] {"node":5,"seq":5,"temp":26.75,"vib":0.48,"bat":100,"coap_bytes":15}
+56028592|1|MTR|RX|5|5
+56028592|1|MTR|RF_RX|5|5|-86|2
+56114000|9|MTR|LINK|9|7|-83|187|611
+56114000|9|MTR|TX|9|5|NORMAL
+56163592|1|[FOG_INPUT] {"node":9,"seq":5,"temp":25.50,"vib":0.25,"bat":100,"coap_bytes":15}
+56163592|1|MTR|RX|9|5
+56163592|1|MTR|RF_RX|9|5|-91|2
+56641000|26|MTR|LINK|26|6|-71|179|752
+56641000|26|MTR|TX|26|2|NORMAL
+56724624|1|[FOG_INPUT] {"node":26,"seq":2,"temp":22.31,"vib":0.41,"bat":100,"coap_bytes":16}
+56724624|1|MTR|RX|26|2
+56724624|1|MTR|RF_RX|26|2|-90|3
+56912000|11|MTR|LINK|11|3|-71|168|439
+56912000|11|MTR|TX|11|4|NORMAL
+56981624|1|[FOG_INPUT] {"node":11,"seq":4,"temp":26.37,"vib":0.25,"bat":100,"coap_bytes":16}
+56981624|1|MTR|RX|11|4
+56981624|1|MTR|RF_RX|11|4|-86|2
+57351000|12|MTR|LINK|12|3|-78|182|453
+57351000|12|MTR|TX|12|3|NORMAL
+57382624|1|[FOG_INPUT] {"node":12,"seq":3,"temp":22.00,"vib":0.28,"bat":100,"coap_bytes":16}
+57382624|1|MTR|RX|12|3
+57382624|1|MTR|RF_RX|12|3|-86|2
+57902000|27|[INFO: WSN-CoAP  ] Node 27 waiting for RPL route...
+58010000|13|MTR|LINK|13|2|-88|173|453
+58010000|13|MTR|TX|13|5|NORMAL
+58095624|1|[FOG_INPUT] {"node":13,"seq":5,"temp":26.66,"vib":0.41,"bat":100,"coap_bytes":16}
+58095624|1|MTR|RX|13|5
+58095624|1|MTR|RF_RX|13|5|-77|2
+58280000|2|MTR|LINK|2|1|-77|135|263
+58280000|2|MTR|TX|2|7|NORMAL
+58311304|1|[FOG_INPUT] {"node":2,"seq":7,"temp":23.31,"vib":0.23,"bat":100,"coap_bytes":15}
+58311304|1|MTR|RX|2|7
+58311304|1|MTR|RF_RX|2|7|-77|1
+58386000|19|MTR|LINK|19|18|-78|171|636
+58386000|19|MTR|TX|19|5|WARNING
+58410000|22|MTR|LINK|22|4|-72|157|516
+58410000|22|MTR|TX|22|5|NORMAL
+58411656|1|[FOG_INPUT] {"node":19,"seq":5,"temp":46.84,"vib":2.71,"bat":100,"coap_bytes":17}
+58411656|1|MTR|RX|19|5
+58411656|1|MTR|RF_RX|19|5|-91|2
+58438000|17|[INFO: WSN-CoAP  ] Node 17 waiting for RPL route...
+58464000|6|MTR|LINK|6|4|-88|183|542
+58464000|6|MTR|TX|6|4|NORMAL
+58495000|1|[FOG_INPUT] {"node":22,"seq":5,"temp":25.66,"vib":0.24,"bat":100,"coap_bytes":16}
+58495000|1|MTR|RX|22|5
+58495000|1|MTR|RF_RX|22|5|-91|2
+58557592|1|[FOG_INPUT] {"node":6,"seq":4,"temp":24.53,"vib":0.31,"bat":100,"coap_bytes":15}
+58557592|1|MTR|RX|6|4
+58557592|1|MTR|RF_RX|6|4|-90|2
+58822000|23|MTR|LINK|23|22|-75|185|715
+58822000|23|MTR|TX|23|2|CRITICAL
+58905656|1|[FOG_INPUT] {"node":23,"seq":2,"temp":95.73,"vib":2.36,"bat":100,"coap_bytes":17}
+58905656|1|MTR|RX|23|2
+58905656|1|MTR|RF_RX|23|2|-90|3
+59262296|28|[WARN: RPL       ] found parent: fe80::21a:1a:1a:1a, staying in DAG
+59363624|1|[FOG_INPUT] {"node":25,"seq":1,"temp":22.86,"vib":0.40,"bat":100,"coap_bytes":16}
+59363624|1|MTR|RX|25|1
+59363624|1|MTR|RF_RX|25|1|-90|3
+60154000|3|MTR|LINK|3|1|-86|130|258
+60154000|3|MTR|TX|3|7|NORMAL
+60192304|1|[FOG_INPUT] {"node":3,"seq":7,"temp":22.77,"vib":0.15,"bat":100,"coap_bytes":15}
+60192304|1|MTR|RX|3|7
+60192304|1|MTR|RF_RX|3|7|-86|1
+60478000|28|[INFO: WSN-CoAP  ] Node 28 waiting for RPL route...
+60761296|17|[WARN: RPL       ] found parent: fe80::20f:f:f:f, staying in DAG
+60831000|18|MTR|LINK|18|1|-91|290|418
+60831000|18|MTR|TX|18|8|NORMAL
+60863336|1|[FOG_INPUT] {"node":18,"seq":8,"temp":23.74,"vib":0.34,"bat":100,"coap_bytes":16}
+60863336|1|MTR|RX|18|8
+60863336|1|MTR|RF_RX|18|8|-91|1
+61006000|14|MTR|LINK|14|13|-76|180|658
+61006000|14|MTR|TX|14|3|NORMAL
+61063624|1|[FOG_INPUT] {"node":14,"seq":3,"temp":25.25,"vib":0.32,"bat":100,"coap_bytes":16}
+61063624|1|MTR|RX|14|3
+61063624|1|MTR|RF_RX|14|3|-77|3
+61078000|10|MTR|LINK|10|7|-78|158|582
+61078000|10|MTR|TX|10|8|NORMAL
+61144624|1|[FOG_INPUT] {"node":10,"seq":8,"temp":24.95,"vib":0.23,"bat":100,"coap_bytes":16}
+61144624|1|MTR|RX|10|8
+61144624|1|MTR|RF_RX|10|8|-91|2
+61180000|16|[INFO: WSN-CoAP  ] Node 16 waiting for RPL route...
+61470000|15|MTR|LINK|15|6|-71|179|715
+61470000|15|MTR|TX|15|2|NORMAL
+61558624|1|[FOG_INPUT] {"node":15,"seq":2,"temp":24.29,"vib":0.28,"bat":100,"coap_bytes":16}
+61558624|1|MTR|RX|15|2
+61558624|1|MTR|RF_RX|15|2|-90|3
+61931000|21|MTR|LINK|21|3|-71|185|456
+61931000|21|MTR|TX|21|5|CRITICAL
+61986656|1|[FOG_INPUT] {"node":21,"seq":5,"temp":91.25,"vib":1.80,"bat":100,"coap_bytes":17}
+61986656|1|MTR|RX|21|5
+61986656|1|MTR|RF_RX|21|5|-86|2
+61988000|5|MTR|LINK|5|3|-88|201|472
+61988000|5|MTR|TX|5|6|NORMAL
+62038000|26|MTR|LINK|26|6|-71|173|709
+62038000|26|MTR|TX|26|3|NORMAL
+62115592|1|[FOG_INPUT] {"node":5,"seq":6,"temp":24.04,"vib":0.28,"bat":100,"coap_bytes":15}
+62115592|1|MTR|RX|5|6
+62115592|1|MTR|RF_RX|5|6|-86|2
+62138624|1|[FOG_INPUT] {"node":26,"seq":3,"temp":25.00,"vib":0.32,"bat":100,"coap_bytes":16}
+62138624|1|MTR|RX|26|3
+62138624|1|MTR|RF_RX|26|3|-90|3
+62374000|20|MTR|LINK|20|18|-83|171|589
+62374000|20|MTR|TX|20|6|NORMAL
+62406000|24|MTR|LINK|24|22|-82|186|693
+62406000|24|MTR|TX|24|3|NORMAL
+62437624|1|[FOG_INPUT] {"node":20,"seq":6,"temp":26.12,"vib":0.28,"bat":100,"coap_bytes":16}
+62437624|1|MTR|RX|20|6
+62437624|1|MTR|RF_RX|20|6|-91|2
+62492624|1|[FOG_INPUT] {"node":24,"seq":3,"temp":24.37,"vib":0.49,"bat":100,"coap_bytes":16}
+62492624|1|MTR|RX|24|3
+62492624|1|MTR|RF_RX|24|3|-90|3
+62588000|4|MTR|LINK|4|1|-90|202|330
+62588000|4|MTR|TX|4|8|WARNING
+62589000|7|MTR|LINK|7|1|-91|296|424
+62589000|7|MTR|TX|7|9|WARNING
+62620336|1|[FOG_INPUT] {"node":4,"seq":8,"temp":55.81,"vib":2.68,"bat":100,"coap_bytes":16}
+62620336|1|MTR|RX|4|8
+62620336|1|MTR|RF_RX|4|8|-90|1
+62665336|1|[FOG_INPUT] {"node":7,"seq":9,"temp":53.14,"vib":2.12,"bat":100,"coap_bytes":16}
+62665336|1|MTR|RX|7|9
+62665336|1|MTR|RF_RX|7|9|-91|1
+62740000|8|MTR|LINK|8|7|-78|162|586
+62740000|8|MTR|TX|8|7|WARNING
+62823000|9|MTR|LINK|9|7|-83|181|605
+62823000|9|MTR|TX|9|6|NORMAL
+62873624|1|[FOG_INPUT] {"node":8,"seq":7,"temp":47.63,"vib":3.28,"bat":100,"coap_bytes":16}
+62873624|1|MTR|RX|8|7
+62873624|1|MTR|RF_RX|8|7|-91|2
+62891592|1|[FOG_INPUT] {"node":9,"seq":6,"temp":22.39,"vib":0.39,"bat":100,"coap_bytes":15}
+62891592|1|MTR|RX|9|6
+62891592|1|MTR|RF_RX|9|6|-91|2
+63218296|27|[WARN: RPL       ] found parent: fe80::21a:1a:1a:1a, staying in DAG
+63279000|13|MTR|LINK|13|2|-88|164|444
+63279000|13|MTR|TX|13|6|NORMAL
+63323624|1|[FOG_INPUT] {"node":13,"seq":6,"temp":25.77,"vib":0.38,"bat":100,"coap_bytes":16}
+63323624|1|MTR|RX|13|6
+63323624|1|MTR|RF_RX|13|6|-77|2
+63607000|27|[INFO: WSN-CoAP  ] Node 27 waiting for RPL route...
+63819000|2|MTR|LINK|2|1|-77|132|260
+63819000|2|MTR|TX|2|8|CRITICAL
+63833336|1|[FOG_INPUT] {"node":2,"seq":8,"temp":82.39,"vib":2.40,"bat":100,"coap_bytes":16}
+63833336|1|MTR|RX|2|8
+63833336|1|MTR|RF_RX|2|8|-77|1
+63866000|11|MTR|LINK|11|3|-71|164|435
+63866000|11|MTR|TX|11|5|NORMAL
+63874000|6|MTR|LINK|6|4|-88|167|526
+63874000|6|MTR|TX|6|5|NORMAL
+63908624|1|[FOG_INPUT] {"node":11,"seq":5,"temp":24.37,"vib":0.19,"bat":100,"coap_bytes":16}
+63908624|1|MTR|RX|11|5
+63908624|1|MTR|RF_RX|11|5|-86|2
+63939000|19|MTR|LINK|19|18|-78|166|584
+63939000|19|MTR|TX|19|6|NORMAL
+63985592|1|[FOG_INPUT] {"node":6,"seq":5,"temp":24.30,"vib":0.17,"bat":100,"coap_bytes":15}
+63985592|1|MTR|RX|6|5
+63985592|1|MTR|RF_RX|6|5|-90|2
+63993624|1|[FOG_INPUT] {"node":19,"seq":6,"temp":26.28,"vib":0.29,"bat":100,"coap_bytes":16}
+63993624|1|MTR|RX|19|6
+63993624|1|MTR|RF_RX|19|6|-91|2
+64167000|12|MTR|LINK|12|3|-78|176|447
+64167000|12|MTR|TX|12|4|NORMAL
+64197624|1|[FOG_INPUT] {"node":12,"seq":4,"temp":23.04,"vib":0.42,"bat":100,"coap_bytes":16}
+64197624|1|MTR|RX|12|4
+64197624|1|MTR|RF_RX|12|4|-86|2
+64419000|22|MTR|LINK|22|4|-72|146|505
+64419000|22|MTR|TX|22|6|NORMAL
+64489624|1|[FOG_INPUT] {"node":22,"seq":6,"temp":26.05,"vib":0.27,"bat":100,"coap_bytes":16}
+64489624|1|MTR|RX|22|6
+64489624|1|MTR|RF_RX|22|6|-90|2
+64774000|17|[INFO: WSN-CoAP  ] Node 17 waiting for RPL route...
+64855000|23|MTR|LINK|23|22|-75|179|686
+64855000|23|MTR|TX|23|3|NORMAL
+64963624|1|[FOG_INPUT] {"node":23,"seq":3,"temp":22.34,"vib":0.36,"bat":100,"coap_bytes":16}
+64963624|1|MTR|RX|23|3
+64963624|1|MTR|RF_RX|23|3|-90|3
+65009000|25|MTR|LINK|25|22|-78|182|689
+65009000|25|MTR|TX|25|2|NORMAL
+65058296|16|[WARN: RPL       ] found parent: fe80::20f:f:f:f, staying in DAG
+65080624|1|[FOG_INPUT] {"node":25,"seq":2,"temp":26.24,"vib":0.18,"bat":100,"coap_bytes":16}
+65080624|1|MTR|RX|25|2
+65080624|1|MTR|RF_RX|25|2|-90|3
+66008000|28|MTR|LINK|28|26|-79|198|944
+66008000|28|MTR|TX|28|1|NORMAL
+66066504|1|[FOG_INPUT] {"node":28,"seq":1,"temp":23.25,"vib":0.40,"bat":100,"coap_bytes":16}
+66066504|1|MTR|RX|28|1
+66066504|1|MTR|RF_RX|28|1|-90|4
+66257000|18|MTR|LINK|18|1|-91|256|384
+66257000|18|MTR|TX|18|9|NORMAL
+66291336|1|[FOG_INPUT] {"node":18,"seq":9,"temp":22.06,"vib":0.19,"bat":100,"coap_bytes":16}
+66291336|1|MTR|RX|18|9
+66291336|1|MTR|RF_RX|18|9|-91|1
+66503000|16|[INFO: WSN-CoAP  ] Node 16 waiting for RPL route...
+67172000|3|MTR|LINK|3|1|-86|128|256
+67172000|3|MTR|TX|3|8|NORMAL
+67180304|1|[FOG_INPUT] {"node":3,"seq":8,"temp":25.66,"vib":0.26,"bat":100,"coap_bytes":15}
+67180304|1|MTR|RX|3|8
+67180304|1|MTR|RF_RX|3|8|-86|1
+67199000|14|MTR|LINK|14|13|-76|174|618
+67199000|14|MTR|TX|14|4|NORMAL
+67290624|1|[FOG_INPUT] {"node":14,"seq":4,"temp":22.40,"vib":0.28,"bat":100,"coap_bytes":16}
+67290624|1|MTR|RX|14|4
+67290624|1|MTR|RF_RX|14|4|-77|3
+67833000|26|MTR|LINK|26|6|-71|156|692
+67833000|26|MTR|TX|26|4|NORMAL
+67930664|1|[FOG_INPUT] {"node":26,"seq":4,"temp":25.56,"vib":0.40,"bat":100,"coap_bytes":16}
+67930664|1|MTR|RX|26|4
+67930664|1|MTR|RF_RX|26|4|-90|3
+68023832|26|MTR|ENERGY|26|67582832|0|110888|67471944|67582832
+68068000|10|MTR|LINK|10|7|-78|155|567
+68068000|10|MTR|TX|10|9|NORMAL
+68120624|1|[FOG_INPUT] {"node":10,"seq":9,"temp":23.29,"vib":0.38,"bat":100,"coap_bytes":16}
+68120624|1|MTR|RX|10|9
+68120624|1|MTR|RF_RX|10|9|-91|2
+68143000|5|MTR|LINK|5|3|-88|206|477
+68143000|5|MTR|TX|5|7|NORMAL
+68160000|15|MTR|LINK|15|6|-71|164|700
+68160000|15|MTR|TX|15|3|WARNING
+68222656|1|[FOG_INPUT] {"node":15,"seq":3,"temp":55.12,"vib":3.12,"bat":100,"coap_bytes":17}
+68222656|1|MTR|RX|15|3
+68222656|1|MTR|RF_RX|15|3|-90|3
+68299592|1|[FOG_INPUT] {"node":5,"seq":7,"temp":23.09,"vib":0.29,"bat":100,"coap_bytes":15}
+68299592|1|MTR|RX|5|7
+68299592|1|MTR|RF_RX|5|7|-86|2
+68389000|9|MTR|LINK|9|7|-83|175|587
+68389000|9|MTR|TX|9|7|NORMAL
+68399000|7|MTR|LINK|7|1|-91|281|409
+68399000|7|MTR|TX|7|10|NORMAL
+68444336|1|[FOG_INPUT] {"node":7,"seq":10,"temp":22.68,"vib":0.28,"bat":100,"coap_bytes":16}
+68444336|1|MTR|RX|7|10
+68444336|1|MTR|RF_RX|7|10|-91|1
+68510000|24|MTR|LINK|24|22|-82|180|687
+68510000|24|MTR|TX|24|4|NORMAL
+68554624|1|[FOG_INPUT] {"node":24,"seq":4,"temp":22.36,"vib":0.22,"bat":100,"coap_bytes":16}
+68554624|1|MTR|RX|24|4
+68554624|1|MTR|RF_RX|24|4|-90|3
+68558000|8|MTR|LINK|8|7|-78|158|570
+68558000|8|MTR|TX|8|8|NORMAL
+68579000|20|MTR|LINK|20|18|-83|166|584
+68579000|20|MTR|TX|20|7|NORMAL
+68624624|1|[FOG_INPUT] {"node":20,"seq":7,"temp":22.46,"vib":0.41,"bat":100,"coap_bytes":16}
+68624624|1|MTR|RX|20|7
+68624624|1|MTR|RF_RX|20|7|-91|2
+68700592|1|[FOG_INPUT] {"node":9,"seq":7,"temp":26.00,"vib":0.40,"bat":100,"coap_bytes":15}
+68700592|1|MTR|RX|9|7
+68700592|1|MTR|RF_RX|9|7|-91|2
+68713592|1|[FOG_INPUT] {"node":8,"seq":8,"temp":22.23,"vib":0.49,"bat":100,"coap_bytes":15}
+68713592|1|MTR|RX|8|8
+68713592|1|MTR|RF_RX|8|8|-91|2
+68767000|4|MTR|LINK|4|1|-90|156|284
+68767000|4|MTR|TX|4|9|NORMAL
+68821304|1|[FOG_INPUT] {"node":4,"seq":9,"temp":25.84,"vib":0.43,"bat":100,"coap_bytes":15}
+68821304|1|MTR|RX|4|9
+68821304|1|MTR|RF_RX|4|9|-90|1
+68991000|21|MTR|LINK|21|3|-71|179|450
+68991000|21|MTR|TX|21|6|CRITICAL
+69030656|1|[FOG_INPUT] {"node":21,"seq":6,"temp":39.84,"vib":5.66,"bat":100,"coap_bytes":17}
+69030656|1|MTR|RX|21|6
+69030656|1|MTR|RF_RX|21|6|-86|2
+69154000|13|MTR|LINK|13|2|-88|156|436
+69154000|13|MTR|TX|13|7|WARNING
+69225000|11|MTR|LINK|11|3|-71|160|431
+69225000|11|MTR|TX|11|6|NORMAL
+69242656|1|[FOG_INPUT] {"node":13,"seq":7,"temp":53.56,"vib":2.10,"bat":100,"coap_bytes":17}
+69242656|1|MTR|RX|13|7
+69242656|1|MTR|RF_RX|13|7|-77|2
+69292624|1|[FOG_INPUT] {"node":11,"seq":6,"temp":26.62,"vib":0.16,"bat":100,"coap_bytes":16}
+69292624|1|MTR|RX|11|6
+69292624|1|MTR|RF_RX|11|6|-86|2
+69307112|13|MTR|ENERGY|13|68533112|0|157144|68375968|68533112
+69708000|2|MTR|LINK|2|1|-77|129|257
+69708000|2|MTR|TX|2|9|NORMAL
+69731304|1|[FOG_INPUT] {"node":2,"seq":9,"temp":23.16,"vib":0.34,"bat":100,"coap_bytes":15}
+69731304|1|MTR|RX|2|9
+69731304|1|MTR|RF_RX|2|9|-77|1
+69968000|22|MTR|LINK|22|4|-72|138|497
+69968000|22|MTR|TX|22|7|WARNING
+70018656|1|[FOG_INPUT] {"node":22,"seq":7,"temp":45.16,"vib":3.13,"bat":100,"coap_bytes":17}
+70018656|1|MTR|RX|22|7
+70018656|1|MTR|RF_RX|22|7|-90|2
+70103000|17|MTR|LINK|17|15|-78|196|892
+70103000|17|MTR|TX|17|1|NORMAL
+70224624|1|[FOG_INPUT] {"node":17,"seq":1,"temp":26.32,"vib":0.16,"bat":100,"coap_bytes":16}
+70224624|1|MTR|RX|17|1
+70224624|1|MTR|RF_RX|17|1|-90|4
+70349624|17|MTR|ENERGY|17|70098624|0|40240|70058384|70098624
+70453000|27|MTR|LINK|27|26|-76|193|885
+70453000|27|MTR|TX|27|1|NORMAL
+70565000|12|MTR|LINK|12|3|-78|184|455
+70565000|12|MTR|TX|12|5|NORMAL
+70584624|1|[FOG_INPUT] {"node":27,"seq":1,"temp":24.97,"vib":0.17,"bat":100,"coap_bytes":16}
+70584624|1|MTR|RX|27|1
+70584624|1|MTR|RF_RX|27|1|-90|4
+70603624|1|[FOG_INPUT] {"node":12,"seq":5,"temp":26.75,"vib":0.45,"bat":100,"coap_bytes":16}
+70603624|1|MTR|RX|12|5
+70603624|1|MTR|RF_RX|12|5|-86|2
+70861000|6|MTR|LINK|6|4|-88|138|497
+70861000|6|MTR|TX|6|6|NORMAL
+70865000|23|MTR|LINK|23|22|-75|173|680
+70865000|23|MTR|TX|23|4|NORMAL
+70911592|1|[FOG_INPUT] {"node":6,"seq":6,"temp":22.89,"vib":0.47,"bat":100,"coap_bytes":15}
+70911592|1|MTR|RX|6|6
+70911592|1|MTR|RF_RX|6|6|-90|2
+70940000|25|MTR|LINK|25|22|-78|176|683
+70940000|25|MTR|TX|25|3|NORMAL
+71003624|1|[FOG_INPUT] {"node":23,"seq":4,"temp":25.35,"vib":0.30,"bat":100,"coap_bytes":16}
+71003624|1|MTR|RX|23|4
+71003624|1|MTR|RF_RX|23|4|-90|3
+71049072|1|[FOG_INPUT] {"node":25,"seq":3,"temp":22.46,"vib":0.18,"bat":100,"coap_bytes":16}
+71049072|1|MTR|RX|25|3
+71049072|1|MTR|RF_RX|25|3|-90|3
+71053368|23|MTR|ENERGY|23|70925368|0|62088|70863280|70925368
+71076000|19|MTR|LINK|19|18|-78|162|580
+71076000|19|MTR|TX|19|7|NORMAL
+71136624|1|[FOG_INPUT] {"node":19,"seq":7,"temp":24.25,"vib":0.30,"bat":100,"coap_bytes":16}
+71136624|1|MTR|RX|19|7
+71136624|1|MTR|RF_RX|19|7|-91|2
+72120000|18|MTR|LINK|18|1|-91|276|404
+72120000|18|MTR|TX|18|10|NORMAL
+72126368|1|[FOG_INPUT] {"node":18,"seq":10,"temp":24.67,"vib":0.24,"bat":100,"coap_bytes":17}
+72126368|1|MTR|RX|18|10
+72126368|1|MTR|RF_RX|18|10|-91|1
+72383000|14|MTR|LINK|14|13|-76|169|613
+72383000|14|MTR|TX|14|5|NORMAL
+72426624|1|[FOG_INPUT] {"node":14,"seq":5,"temp":24.66,"vib":0.27,"bat":100,"coap_bytes":16}
+72426624|1|MTR|RX|14|5
+72426624|1|MTR|RF_RX|14|5|-77|3
+72438000|28|MTR|LINK|28|26|-79|191|883
+72438000|28|MTR|TX|28|2|WARNING
+72490368|14|MTR|ENERGY|14|71850368|0|72688|71777680|71850368
+72554656|1|[FOG_INPUT] {"node":28,"seq":2,"temp":52.00,"vib":2.34,"bat":100,"coap_bytes":17}
+72554656|1|MTR|RX|28|2
+72554656|1|MTR|RF_RX|28|2|-90|4
+72656624|28|MTR|ENERGY|28|72086624|0|48664|72037960|72086624
+73145000|3|MTR|LINK|3|1|-86|136|264
+73145000|3|MTR|TX|3|9|NORMAL
+73147000|16|MTR|LINK|16|15|-81|200|896
+73147000|16|MTR|TX|16|1|NORMAL
+73186304|1|[FOG_INPUT] {"node":3,"seq":9,"temp":23.97,"vib":0.24,"bat":100,"coap_bytes":15}
+73186304|1|MTR|RX|3|9
+73186304|1|MTR|RF_RX|3|9|-86|1
+73205568|3|MTR|ENERGY|3|72403568|0|406904|71996664|72403568
+73255624|1|[FOG_INPUT] {"node":16,"seq":1,"temp":23.61,"vib":0.49,"bat":100,"coap_bytes":16}
+73255624|1|MTR|RX|16|1
+73255624|1|MTR|RF_RX|16|1|-90|4
+73347000|5|MTR|LINK|5|3|-88|211|482
+73347000|5|MTR|TX|5|8|NORMAL
+73369624|16|MTR|ENERGY|16|72471624|0|84640|72386984|72471624
+73408592|1|[FOG_INPUT] {"node":5,"seq":8,"temp":24.81,"vib":0.40,"bat":100,"coap_bytes":15}
+73408592|1|MTR|RX|5|8
+73408592|1|MTR|RF_RX|5|8|-86|2
+73444112|5|MTR|ENERGY|5|72508112|0|240864|72267248|72508112
+73527000|10|MTR|LINK|10|7|-78|152|564
+73527000|10|MTR|TX|10|10|NORMAL
+73554656|1|[FOG_INPUT] {"node":10,"seq":10,"temp":22.30,"vib":0.22,"bat":100,"coap_bytes":17}
+73554656|1|MTR|RX|10|10
+73554656|1|MTR|RF_RX|10|10|-91|2
+73669112|10|MTR|ENERGY|10|73092112|0|98880|72993232|73092112
+73922000|1|MTR|ENERGY|1|73610000|0|1410624|72199376|73610000
+73991000|26|MTR|LINK|26|6|-71|147|683
+73991000|26|MTR|TX|26|5|NORMAL
+74037624|1|[FOG_INPUT] {"node":26,"seq":5,"temp":23.69,"vib":0.29,"bat":100,"coap_bytes":16}
+74037624|1|MTR|RX|26|5
+74037624|1|MTR|RF_RX|26|5|-90|3
+74238000|8|MTR|LINK|8|7|-78|155|567
+74238000|8|MTR|TX|8|9|NORMAL
+74318592|1|[FOG_INPUT] {"node":8,"seq":9,"temp":26.53,"vib":0.15,"bat":100,"coap_bytes":15}
+74318592|1|MTR|RX|8|9
+74318592|1|MTR|RF_RX|8|9|-91|2
+74339112|8|MTR|ENERGY|8|73864112|0|95288|73768824|73864112
+74394000|21|MTR|LINK|21|3|-71|173|444
+74394000|21|MTR|TX|21|7|NORMAL
+74470624|1|[FOG_INPUT] {"node":21,"seq":7,"temp":24.02,"vib":0.26,"bat":100,"coap_bytes":16}
+74470624|1|MTR|RX|21|7
+74470624|1|MTR|RF_RX|21|7|-86|2
+74498112|21|MTR|ENERGY|21|73753112|0|86544|73666568|73753112
+74576000|7|MTR|LINK|7|1|-91|265|393
+74576000|7|MTR|TX|7|11|WARNING
+74597000|4|MTR|LINK|4|1|-90|151|279
+74597000|4|MTR|TX|4|10|NORMAL
+74598368|1|[FOG_INPUT] {"node":7,"seq":11,"temp":44.68,"vib":2.57,"bat":100,"coap_bytes":17}
+74598368|1|MTR|RX|7|11
+74598368|1|MTR|RF_RX|7|11|-91|1
+74612336|1|[FOG_INPUT] {"node":4,"seq":10,"temp":25.98,"vib":0.19,"bat":100,"coap_bytes":16}
+74612336|1|MTR|RX|4|10
+74612336|1|MTR|RF_RX|4|10|-90|1
+74632568|7|MTR|ENERGY|7|74493568|0|659808|73833760|74493568
+74656568|4|MTR|ENERGY|4|74626568|0|786776|73839792|74626568
+74772000|9|MTR|LINK|9|7|-83|170|582
+74772000|9|MTR|TX|9|8|NORMAL
+74820592|1|[FOG_INPUT] {"node":9,"seq":8,"temp":24.32,"vib":0.41,"bat":100,"coap_bytes":15}
+74820592|1|MTR|RX|9|8
+74820592|1|MTR|RF_RX|9|8|-91|2
+74875112|9|MTR|ENERGY|9|74404112|0|91968|74312144|74404112
+74933000|15|MTR|LINK|15|6|-71|153|689
+74933000|15|MTR|TX|15|4|WARNING
+75004656|1|[FOG_INPUT] {"node":15,"seq":4,"temp":54.39,"vib":2.18,"bat":100,"coap_bytes":17}
+75004656|1|MTR|RX|15|4
+75004656|1|MTR|RF_RX|15|4|-90|3
+75050000|24|MTR|LINK|24|22|-82|174|681
+75050000|24|MTR|TX|24|5|CRITICAL
+75062368|15|MTR|ENERGY|15|74335368|0|122456|74212912|74335368
+75106656|1|[FOG_INPUT] {"node":24,"seq":5,"temp":84.50,"vib":1.57,"bat":100,"coap_bytes":17}
+75106656|1|MTR|RX|24|5
+75106656|1|MTR|RF_RX|24|5|-90|3
+75183368|24|MTR|ENERGY|24|75132368|0|84152|75048216|75132368
+75337000|2|MTR|LINK|2|1|-77|128|256
+75337000|2|MTR|TX|2|10|NORMAL
+75354336|1|[FOG_INPUT] {"node":2,"seq":10,"temp":25.70,"vib":0.23,"bat":100,"coap_bytes":16}
+75354336|1|MTR|RX|2|10
+75354336|1|MTR|RF_RX|2|10|-77|1
+75394568|2|MTR|ENERGY|2|74459568|0|358536|74101032|74459568
+75456000|22|MTR|LINK|22|4|-72|134|493
+75456000|22|MTR|TX|22|8|NORMAL
+75466000|11|MTR|LINK|11|3|-71|156|427
+75466000|11|MTR|TX|11|7|NORMAL
+75481216|1|[FOG_INPUT] {"node":11,"seq":7,"temp":26.07,"vib":0.17,"bat":100,"coap_bytes":16}
+75481216|1|MTR|RX|11|7
+75481216|1|MTR|RF_RX|11|7|-86|2
+75505112|11|MTR|ENERGY|11|74858112|0|83872|74774240|74858112
+75550624|1|[FOG_INPUT] {"node":22,"seq":8,"temp":25.58,"vib":0.49,"bat":100,"coap_bytes":16}
+75550624|1|MTR|RX|22|8
+75550624|1|MTR|RF_RX|22|8|-90|2
+75591000|20|MTR|LINK|20|18|-83|162|580
+75591000|20|MTR|TX|20|8|NORMAL
+75640112|22|MTR|ENERGY|22|74877112|0|295224|74581888|74877112
+75675624|1|[FOG_INPUT] {"node":20,"seq":8,"temp":24.77,"vib":0.44,"bat":100,"coap_bytes":16}
+75675624|1|MTR|RX|20|8
+75675624|1|MTR|RF_RX|20|8|-91|2
+75728936|20|MTR|ENERGY|20|75222936|0|91192|75131744|75222936
+75899000|13|MTR|LINK|13|2|-88|162|418
+75899000|13|MTR|TX|13|8|NORMAL
+75945624|1|[FOG_INPUT] {"node":13,"seq":8,"temp":22.31,"vib":0.37,"bat":100,"coap_bytes":16}
+75945624|1|MTR|RX|13|8
+75945624|1|MTR|RF_RX|13|8|-77|2
+76197000|12|MTR|LINK|12|3|-78|178|449
+76197000|12|MTR|TX|12|6|NORMAL
+76252624|1|[FOG_INPUT] {"node":12,"seq":6,"temp":23.43,"vib":0.47,"bat":100,"coap_bytes":16}
+76252624|1|MTR|RX|12|6
+76252624|1|MTR|RF_RX|12|6|-86|2
+76333112|12|MTR|ENERGY|12|75918112|0|82776|75835336|75918112
+76404000|23|MTR|LINK|23|22|-75|168|675
+76404000|23|MTR|TX|23|5|NORMAL
+76489624|1|[FOG_INPUT] {"node":23,"seq":5,"temp":25.78,"vib":0.42,"bat":100,"coap_bytes":16}
+76489624|1|MTR|RX|23|5
+76489624|1|MTR|RF_RX|23|5|-90|3
+76537000|17|MTR|LINK|17|15|-78|189|875
+76537000|17|MTR|TX|17|2|NORMAL
+76660624|1|[FOG_INPUT] {"node":17,"seq":2,"temp":22.16,"vib":0.39,"bat":100,"coap_bytes":16}
+76660624|1|MTR|RX|17|2
+76660624|1|MTR|RF_RX|17|2|-90|4
+77228000|27|MTR|LINK|27|26|-76|186|878
+77228000|27|MTR|TX|27|2|NORMAL
+77389624|1|[FOG_INPUT] {"node":27,"seq":2,"temp":24.47,"vib":0.22,"bat":100,"coap_bytes":16}
+77389624|1|MTR|RX|27|2
+77389624|1|MTR|RF_RX|27|2|-90|4
+77475000|6|MTR|LINK|6|4|-88|131|427
+77475000|6|MTR|TX|6|7|NORMAL
+77497000|18|MTR|LINK|18|1|-91|260|388
+77497000|18|MTR|TX|18|11|NORMAL
+77526624|27|MTR|ENERGY|27|76896624|0|53672|76842952|76896624
+77554592|1|[FOG_INPUT] {"node":6,"seq":7,"temp":26.93,"vib":0.24,"bat":100,"coap_bytes":15}
+77554592|1|MTR|RX|6|7
+77554592|1|MTR|RF_RX|6|7|-90|2
+77569368|1|[FOG_INPUT] {"node":18,"seq":11,"temp":22.19,"vib":0.31,"bat":100,"coap_bytes":17}
+77569368|1|MTR|RX|18|11
+77569368|1|MTR|RF_RX|18|11|-91|1
+77639568|18|MTR|ENERGY|18|77093568|0|515688|76577880|77093568
+77645000|25|MTR|LINK|25|22|-78|171|678
+77645000|25|MTR|TX|25|4|NORMAL
+77649000|19|MTR|LINK|19|18|-78|158|576
+77649000|19|MTR|TX|19|8|NORMAL
+77664216|1|[FOG_INPUT] {"node":19,"seq":8,"temp":26.52,"vib":0.45,"bat":100,"coap_bytes":16}
+77664216|1|MTR|RX|19|8
+77664216|1|MTR|RF_RX|19|8|-91|2
+77702624|1|[FOG_INPUT] {"node":25,"seq":4,"temp":24.54,"vib":0.31,"bat":100,"coap_bytes":16}
+77702624|1|MTR|RX|25|4
+77702624|1|MTR|RF_RX|25|4|-90|3
+77709112|19|MTR|ENERGY|19|77204112|0|86696|77117416|77204112
+77742112|6|MTR|ENERGY|6|76999112|0|361760|76637352|76999112
+77793368|25|MTR|ENERGY|25|77762368|0|74392|77687976|77762368
+77826000|14|MTR|LINK|14|13|-76|164|608
+77826000|14|MTR|TX|14|6|NORMAL
+77871624|1|[FOG_INPUT] {"node":14,"seq":6,"temp":25.11,"vib":0.17,"bat":100,"coap_bytes":16}
+77871624|1|MTR|RX|14|6
+77871624|1|MTR|RF_RX|14|6|-77|3
+78509000|28|MTR|LINK|28|26|-79|184|876
+78509000|28|MTR|TX|28|3|NORMAL
+78617624|1|[FOG_INPUT] {"node":28,"seq":3,"temp":22.32,"vib":0.18,"bat":100,"coap_bytes":16}
+78617624|1|MTR|RX|28|3
+78617624|1|MTR|RF_RX|28|3|-90|4
+78807000|16|MTR|LINK|16|15|-81|192|878
+78807000|16|MTR|TX|16|2|NORMAL
+78953624|1|[FOG_INPUT] {"node":16,"seq":2,"temp":25.29,"vib":0.35,"bat":100,"coap_bytes":16}
+78953624|1|MTR|RX|16|2
+78953624|1|MTR|RF_RX|16|2|-90|4
+79071000|5|MTR|LINK|5|3|-88|202|473
+79071000|5|MTR|TX|5|9|NORMAL
+79099592|1|[FOG_INPUT] {"node":5,"seq":9,"temp":24.97,"vib":0.28,"bat":100,"coap_bytes":15}
+79099592|1|MTR|RX|5|9
+79099592|1|MTR|RF_RX|5|9|-86|2
+79156112|3|MTR|LINK|3|1|-86|130|258
+79156112|3|MTR|TX|3|10|NORMAL
+79174336|1|[FOG_INPUT] {"node":3,"seq":10,"temp":22.43,"vib":0.18,"bat":100,"coap_bytes":16}
+79174336|1|MTR|RX|3|10
+79174336|1|MTR|RF_RX|3|10|-86|1
+79786000|4|MTR|LINK|4|1|-90|181|309
+79786000|4|MTR|TX|4|11|NORMAL
+79894336|1|[FOG_INPUT] {"node":4,"seq":11,"temp":23.07,"vib":0.46,"bat":100,"coap_bytes":16}
+79894336|1|MTR|RX|4|11
+79894336|1|MTR|RF_RX|4|11|-90|1
+79990000|10|MTR|LINK|10|7|-78|149|561
+79990000|10|MTR|TX|10|11|NORMAL
+80036656|1|[FOG_INPUT] {"node":10,"seq":11,"temp":23.69,"vib":0.17,"bat":100,"coap_bytes":17}
+80036656|1|MTR|RX|10|11
+80036656|1|MTR|RF_RX|10|11|-91|2
+80545000|26|MTR|LINK|26|6|-71|141|677
+80545000|26|MTR|TX|26|6|NORMAL
+80649624|1|[FOG_INPUT] {"node":26,"seq":6,"temp":26.31,"vib":0.41,"bat":100,"coap_bytes":16}
+80649624|1|MTR|RX|26|6
+80649624|1|MTR|RF_RX|26|6|-90|3
+80696000|15|MTR|LINK|15|6|-71|145|681
+80696000|15|MTR|TX|15|5|NORMAL
+80756624|1|[FOG_INPUT] {"node":15,"seq":5,"temp":23.25,"vib":0.29,"bat":100,"coap_bytes":16}
+80756624|1|MTR|RX|15|5
+80756624|1|MTR|RF_RX|15|5|-90|3
+80762000|11|MTR|LINK|11|3|-71|153|424
+80762000|11|MTR|TX|11|8|NORMAL
+80839624|1|[FOG_INPUT] {"node":11,"seq":8,"temp":22.20,"vib":0.26,"bat":100,"coap_bytes":16}
+80839624|1|MTR|RX|11|8
+80839624|1|MTR|RF_RX|11|8|-86|2
+80962000|7|MTR|LINK|7|1|-91|227|355
+80962000|7|MTR|TX|7|12|NORMAL
+80989336|1|[FOG_INPUT] {"node":7,"seq":12,"temp":25.74,"vib":0.15,"bat":100,"coap_bytes":16}
+80989336|1|MTR|RX|7|12
+80989336|1|MTR|RF_RX|7|12|-91|1
+81186000|13|MTR|LINK|13|2|-88|155|411
+81186000|13|MTR|TX|13|9|WARNING
+81248656|1|[FOG_INPUT] {"node":13,"seq":9,"temp":51.97,"vib":2.92,"bat":100,"coap_bytes":17}
+81248656|1|MTR|RX|13|9
+81248656|1|MTR|RF_RX|13|9|-77|2
+81271000|8|MTR|LINK|8|7|-78|152|564
+81271000|8|MTR|TX|8|10|NORMAL
+81361000|2|MTR|LINK|2|1|-77|128|256
+81361000|2|MTR|TX|2|11|NORMAL
+81381000|1|[FOG_INPUT] {"node":8,"seq":10,"temp":22.99,"vib":0.19,"bat":100,"coap_bytes":16}
+81381000|1|MTR|RX|8|10
+81381000|1|MTR|RF_RX|8|10|-77|2
+81384336|1|[FOG_INPUT] {"node":2,"seq":11,"temp":24.91,"vib":0.30,"bat":100,"coap_bytes":16}
+81384336|1|MTR|RX|2|11
+81384336|1|MTR|RF_RX|2|11|-77|1
+81463000|21|MTR|LINK|21|3|-71|168|439
+81463000|21|MTR|TX|21|8|NORMAL
+81482000|9|MTR|LINK|9|7|-83|165|577
+81482000|9|MTR|TX|9|9|NORMAL
+81504624|1|[FOG_INPUT] {"node":21,"seq":8,"temp":25.89,"vib":0.35,"bat":100,"coap_bytes":16}
+81504624|1|MTR|RX|21|8
+81504624|1|MTR|RF_RX|21|8|-86|2
+81535592|1|[FOG_INPUT] {"node":9,"seq":9,"temp":24.45,"vib":0.18,"bat":100,"coap_bytes":15}
+81535592|1|MTR|RX|9|9
+81535592|1|MTR|RF_RX|9|9|-91|2
+81992000|24|MTR|LINK|24|22|-82|169|676
+81992000|24|MTR|TX|24|6|NORMAL
+82085624|1|[FOG_INPUT] {"node":24,"seq":6,"temp":24.91,"vib":0.21,"bat":100,"coap_bytes":16}
+82085624|1|MTR|RX|24|6
+82085624|1|MTR|RF_RX|24|6|-90|3
+82332000|20|MTR|LINK|20|18|-83|171|589
+82332000|20|MTR|TX|20|9|NORMAL
+82367000|22|MTR|LINK|22|4|-72|140|436
+82367000|22|MTR|TX|22|9|NORMAL
+82396624|1|[FOG_INPUT] {"node":22,"seq":9,"temp":22.75,"vib":0.25,"bat":100,"coap_bytes":16}
+82396624|1|MTR|RX|22|9
+82396624|1|MTR|RF_RX|22|9|-90|2
+82416624|1|[FOG_INPUT] {"node":20,"seq":9,"temp":26.44,"vib":0.27,"bat":100,"coap_bytes":16}
+82416624|1|MTR|RX|20|9
+82416624|1|MTR|RF_RX|20|9|-91|2
+82670000|12|MTR|LINK|12|3|-78|173|444
+82670000|12|MTR|TX|12|7|NORMAL
+82736624|1|[FOG_INPUT] {"node":12,"seq":7,"temp":26.18,"vib":0.38,"bat":100,"coap_bytes":16}
+82736624|1|MTR|RX|12|7
+82736624|1|MTR|RF_RX|12|7|-86|2
+82775000|23|MTR|LINK|23|22|-75|164|671
+82775000|23|MTR|TX|23|6|NORMAL
+82904624|1|[FOG_INPUT] {"node":23,"seq":6,"temp":26.33,"vib":0.28,"bat":100,"coap_bytes":16}
+82904624|1|MTR|RX|23|6
+82904624|1|MTR|RF_RX|23|6|-90|3
+82932000|17|MTR|LINK|17|15|-78|182|868
+82932000|17|MTR|TX|17|3|NORMAL
+83052624|1|[FOG_INPUT] {"node":17,"seq":3,"temp":26.95,"vib":0.46,"bat":100,"coap_bytes":16}
+83052624|1|MTR|RX|17|3
+83052624|1|MTR|RF_RX|17|3|-90|4
+83333000|18|MTR|LINK|18|1|-91|244|372
+83333000|18|MTR|TX|18|12|WARNING
+83370400|1|[FOG_INPUT] {"node":18,"seq":12,"temp":51.04,"vib":3.01,"bat":100,"coap_bytes":18}
+83370400|1|MTR|RX|18|12
+83370400|1|MTR|RF_RX|18|12|-91|1
+83554000|25|MTR|LINK|25|22|-78|166|673
+83554000|25|MTR|TX|25|5|NORMAL
+83614504|1|[FOG_INPUT] {"node":25,"seq":5,"temp":23.73,"vib":0.42,"bat":100,"coap_bytes":16}
+83614504|1|MTR|RX|25|5
+83614504|1|MTR|RF_RX|25|5|-90|3
+83645000|14|MTR|LINK|14|13|-76|160|604
+83645000|14|MTR|TX|14|7|NORMAL
+83719624|1|[FOG_INPUT] {"node":14,"seq":7,"temp":22.83,"vib":0.21,"bat":100,"coap_bytes":16}
+83719624|1|MTR|RX|14|7
+83719624|1|MTR|RF_RX|14|7|-77|3
+83864000|19|MTR|LINK|19|18|-78|155|573
+83864000|19|MTR|TX|19|9|WARNING
+83890000|27|MTR|LINK|27|26|-76|180|855
+83890000|27|MTR|TX|27|3|NORMAL
+83898656|1|[FOG_INPUT] {"node":19,"seq":9,"temp":49.86,"vib":2.47,"bat":100,"coap_bytes":17}
+83898656|1|MTR|RX|19|9
+83898656|1|MTR|RF_RX|19|9|-91|2
+83992624|1|[FOG_INPUT] {"node":27,"seq":3,"temp":25.99,"vib":0.25,"bat":100,"coap_bytes":16}
+83992624|1|MTR|RX|27|3
+83992624|1|MTR|RF_RX|27|3|-90|4
+84348000|5|MTR|LINK|5|3|-88|194|465
+84348000|5|MTR|TX|5|10|NORMAL
+84365624|1|[FOG_INPUT] {"node":5,"seq":10,"temp":23.24,"vib":0.16,"bat":100,"coap_bytes":16}
+84365624|1|MTR|RX|5|10
+84365624|1|MTR|RF_RX|5|10|-86|2
+84468000|28|MTR|LINK|28|26|-79|178|853
+84468000|28|MTR|TX|28|4|NORMAL
+84551000|6|MTR|LINK|6|4|-88|128|424
+84551000|6|MTR|TX|6|8|WARNING
+84574504|1|[FOG_INPUT] {"node":28,"seq":4,"temp":23.21,"vib":0.18,"bat":100,"coap_bytes":16}
+84574504|1|MTR|RX|28|4
+84574504|1|MTR|RF_RX|28|4|-90|4
+84636624|1|[FOG_INPUT] {"node":6,"seq":8,"temp":53.43,"vib":2.11,"bat":100,"coap_bytes":16}
+84636624|1|MTR|RX|6|8
+84636624|1|MTR|RF_RX|6|8|-90|2
+85176000|3|MTR|LINK|3|1|-86|128|256
+85176000|3|MTR|TX|3|11|CRITICAL
+85214368|1|[FOG_INPUT] {"node":3,"seq":11,"temp":41.45,"vib":7.36,"bat":100,"coap_bytes":17}
+85214368|1|MTR|RX|3|11
+85214368|1|MTR|RF_RX|3|11|-86|1
+85635000|16|MTR|LINK|16|15|-81|185|871
+85635000|16|MTR|TX|16|3|NORMAL
+85719624|1|[FOG_INPUT] {"node":16,"seq":3,"temp":22.50,"vib":0.32,"bat":100,"coap_bytes":16}
+85719624|1|MTR|RX|16|3
+85719624|1|MTR|RF_RX|16|3|-90|4
+85791000|4|MTR|LINK|4|1|-90|183|311
+85791000|4|MTR|TX|4|12|NORMAL
+85831960|1|[FOG_INPUT] {"node":4,"seq":12,"temp":26.49,"vib":0.46,"bat":100,"coap_bytes":16}
+85831960|1|MTR|RX|4|12
+85831960|1|MTR|RF_RX|4|12|-90|1
+86381000|7|MTR|LINK|7|1|-91|269|397
+86381000|7|MTR|TX|7|13|NORMAL
+86467000|26|MTR|LINK|26|6|-71|136|672
+86467000|26|MTR|TX|26|7|NORMAL
+86525336|1|[FOG_INPUT] {"node":7,"seq":13,"temp":22.25,"vib":0.49,"bat":100,"coap_bytes":16}
+86525336|1|MTR|RX|7|13
+86525336|1|MTR|RF_RX|7|13|-91|1
+86538504|1|[FOG_INPUT] {"node":26,"seq":7,"temp":22.56,"vib":0.28,"bat":100,"coap_bytes":16}
+86538504|1|MTR|RX|26|7
+86538504|1|MTR|RF_RX|26|7|-90|3
+86560000|2|MTR|LINK|2|1|-77|128|256
+86560000|2|MTR|TX|2|12|NORMAL
+86584336|1|[FOG_INPUT] {"node":2,"seq":12,"temp":25.98,"vib":0.48,"bat":100,"coap_bytes":16}
+86584336|1|MTR|RX|2|12
+86584336|1|MTR|RF_RX|2|12|-77|1
+86774000|11|MTR|LINK|11|3|-71|150|421
+86774000|11|MTR|TX|11|9|NORMAL
+86774000|15|MTR|LINK|15|6|-71|139|675
+86774000|15|MTR|TX|15|6|WARNING
+86816496|1|[FOG_INPUT] {"node":15,"seq":6,"temp":44.85,"vib":2.91,"bat":100,"coap_bytes":17}
+86816496|1|MTR|RX|15|6
+86816496|1|MTR|RF_RX|15|6|-86|3
+86837624|1|[FOG_INPUT] {"node":11,"seq":9,"temp":22.56,"vib":0.48,"bat":100,"coap_bytes":16}
+86837624|1|MTR|RX|11|9
+86837624|1|MTR|RF_RX|11|9|-86|2
+86849000|10|MTR|LINK|10|7|-78|146|558
+86849000|10|MTR|TX|10|12|NORMAL
+86898656|1|[FOG_INPUT] {"node":10,"seq":12,"temp":26.01,"vib":0.44,"bat":100,"coap_bytes":17}
+86898656|1|MTR|RX|10|12
+86898656|1|MTR|RF_RX|10|12|-91|2
+87204000|8|MTR|LINK|8|7|-78|149|561
+87204000|8|MTR|TX|8|11|NORMAL
+87233000|9|MTR|LINK|9|7|-83|161|573
+87233000|9|MTR|TX|9|10|NORMAL
+87302624|1|[FOG_INPUT] {"node":8,"seq":11,"temp":25.16,"vib":0.27,"bat":100,"coap_bytes":16}
+87302624|1|MTR|RX|8|11
+87302624|1|MTR|RF_RX|8|11|-91|2
+87348624|1|[FOG_INPUT] {"node":9,"seq":10,"temp":22.92,"vib":0.25,"bat":100,"coap_bytes":16}
+87348624|1|MTR|RX|9|10
+87348624|1|MTR|RF_RX|9|10|-91|2
+87647000|13|MTR|LINK|13|2|-88|149|405
+87647000|13|MTR|TX|13|10|NORMAL
+87725656|1|[FOG_INPUT] {"node":13,"seq":10,"temp":24.41,"vib":0.24,"bat":100,"coap_bytes":17}
+87725656|1|MTR|RX|13|10
+87725656|1|MTR|RF_RX|13|10|-77|2
+87886000|24|MTR|LINK|24|22|-82|164|671
+87886000|24|MTR|TX|24|7|NORMAL
+87994624|1|[FOG_INPUT] {"node":24,"seq":7,"temp":25.38,"vib":0.26,"bat":100,"coap_bytes":16}
+87994624|1|MTR|RX|24|7
+87994624|1|MTR|RF_RX|24|7|-90|3
+88104000|20|MTR|LINK|20|18|-83|166|584
+88104000|20|MTR|TX|20|10|NORMAL
+88120656|1|[FOG_INPUT] {"node":20,"seq":10,"temp":25.15,"vib":0.41,"bat":100,"coap_bytes":17}
+88120656|1|MTR|RX|20|10
+88120656|1|MTR|RF_RX|20|10|-91|2
+88332000|21|MTR|LINK|21|3|-71|164|420
+88332000|21|MTR|TX|21|9|NORMAL
+88348216|1|[FOG_INPUT] {"node":21,"seq":9,"temp":23.69,"vib":0.43,"bat":100,"coap_bytes":16}
+88348216|1|MTR|RX|21|9
+88348216|1|MTR|RF_RX|21|9|-86|2
+88504000|22|MTR|LINK|22|4|-72|135|431
+88504000|22|MTR|TX|22|10|NORMAL
+88545656|1|[FOG_INPUT] {"node":22,"seq":10,"temp":22.24,"vib":0.26,"bat":100,"coap_bytes":17}
+88545656|1|MTR|RX|22|10
+88545656|1|MTR|RF_RX|22|10|-90|2
+88553000|12|MTR|LINK|12|3|-78|168|424
+88553000|12|MTR|TX|12|8|CRITICAL
+88614656|1|[FOG_INPUT] {"node":12,"seq":8,"temp":41.98,"vib":5.86,"bat":100,"coap_bytes":17}
+88614656|1|MTR|RX|12|8
+88614656|1|MTR|RF_RX|12|8|-86|2
+88669000|17|MTR|LINK|17|15|-78|176|737
+88669000|17|MTR|TX|17|4|NORMAL
+88814624|1|[FOG_INPUT] {"node":17,"seq":4,"temp":22.89,"vib":0.49,"bat":100,"coap_bytes":16}
+88814624|1|MTR|RX|17|4
+88814624|1|MTR|RF_RX|17|4|-90|4
+88955000|25|MTR|LINK|25|22|-78|162|669
+88955000|25|MTR|TX|25|6|NORMAL
+89040624|1|[FOG_INPUT] {"node":25,"seq":6,"temp":23.18,"vib":0.17,"bat":100,"coap_bytes":16}
+89040624|1|MTR|RX|25|6
+89040624|1|MTR|RF_RX|25|6|-90|3
+89090000|19|MTR|LINK|19|18|-78|152|570
+89090000|19|MTR|TX|19|10|CRITICAL
+89155688|1|[FOG_INPUT] {"node":19,"seq":10,"temp":86.39,"vib":2.31,"bat":100,"coap_bytes":18}
+89155688|1|MTR|RX|19|10
+89155688|1|MTR|RF_RX|19|10|-91|2
+89187000|27|MTR|LINK|27|26|-76|174|849
+89187000|27|MTR|TX|27|4|CRITICAL
+89331656|1|[FOG_INPUT] {"node":27,"seq":4,"temp":91.25,"vib":2.21,"bat":100,"coap_bytes":17}
+89331656|1|MTR|RX|27|4
+89331656|1|MTR|RF_RX|27|4|-90|4
+89783000|28|MTR|LINK|28|26|-79|173|848
+89783000|28|MTR|TX|28|5|NORMAL
+89833000|18|MTR|LINK|18|1|-91|243|371
+89833000|18|MTR|TX|18|13|NORMAL
+89866624|1|[FOG_INPUT] {"node":28,"seq":5,"temp":22.83,"vib":0.42,"bat":100,"coap_bytes":16}
+89866624|1|MTR|RX|28|5
+89866624|1|MTR|RF_RX|28|5|-90|4
+89879368|1|[FOG_INPUT] {"node":18,"seq":13,"temp":24.84,"vib":0.26,"bat":100,"coap_bytes":17}
+89879368|1|MTR|RX|18|13
+89879368|1|MTR|RF_RX|18|13|-91|1
+89914000|14|MTR|LINK|14|13|-76|156|600
+89914000|14|MTR|TX|14|8|NORMAL
+89926000|23|MTR|LINK|23|22|-75|160|667
+89926000|23|MTR|TX|23|7|NORMAL
+90017624|1|[FOG_INPUT] {"node":14,"seq":8,"temp":25.59,"vib":0.39,"bat":100,"coap_bytes":16}
+90017624|1|MTR|RX|14|8
+90017624|1|MTR|RF_RX|14|8|-77|3
+90047624|1|[FOG_INPUT] {"node":23,"seq":7,"temp":24.56,"vib":0.19,"bat":100,"coap_bytes":16}
+90047624|1|MTR|RX|23|7
+90047624|1|MTR|RF_RX|23|7|-90|3
+90969000|5|MTR|LINK|5|3|-88|187|458
+90969000|5|MTR|TX|5|11|NORMAL
+90999624|1|[FOG_INPUT] {"node":5,"seq":11,"temp":23.93,"vib":0.34,"bat":100,"coap_bytes":16}
+90999624|1|MTR|RX|5|11
+90999624|1|MTR|RF_RX|5|11|-86|2
+91392000|6|MTR|LINK|6|4|-88|128|424
+91392000|6|MTR|TX|6|9|NORMAL
+91435592|1|[FOG_INPUT] {"node":6,"seq":9,"temp":25.87,"vib":0.17,"bat":100,"coap_bytes":15}
+91435592|1|MTR|RX|6|9
+91435592|1|MTR|RF_RX|6|9|-90|2
+91634000|3|MTR|LINK|3|1|-86|128|256
+91634000|3|MTR|TX|3|12|WARNING
+91663368|1|[FOG_INPUT] {"node":3,"seq":12,"temp":51.24,"vib":2.77,"bat":100,"coap_bytes":17}
+91663368|1|MTR|RX|3|12
+91663368|1|MTR|RF_RX|3|12|-86|1
+92003000|2|MTR|LINK|2|1|-77|128|256
+92003000|2|MTR|TX|2|13|NORMAL
+92037336|1|[FOG_INPUT] {"node":2,"seq":13,"temp":26.50,"vib":0.41,"bat":100,"coap_bytes":16}
+92037336|1|MTR|RX|2|13
+92037336|1|MTR|RF_RX|2|13|-77|1
+92154000|16|MTR|LINK|16|15|-81|179|740
+92154000|16|MTR|TX|16|4|NORMAL
+92185000|4|MTR|LINK|4|1|-90|146|274
+92185000|4|MTR|TX|4|13|NORMAL
+92205336|1|[FOG_INPUT] {"node":4,"seq":13,"temp":25.46,"vib":0.21,"bat":100,"coap_bytes":16}
+92205336|1|MTR|RX|4|13
+92205336|1|MTR|RF_RX|4|13|-90|1
+92281624|1|[FOG_INPUT] {"node":16,"seq":4,"temp":25.65,"vib":0.41,"bat":100,"coap_bytes":16}
+92281624|1|MTR|RX|16|4
+92281624|1|MTR|RF_RX|16|4|-90|4
+92518000|8|MTR|LINK|8|7|-78|146|558
+92518000|8|MTR|TX|8|12|CRITICAL
+92564656|1|[FOG_INPUT] {"node":8,"seq":12,"temp":85.03,"vib":2.25,"bat":100,"coap_bytes":17}
+92564656|1|MTR|RX|8|12
+92564656|1|MTR|RF_RX|8|12|-91|2
+92568000|11|MTR|LINK|11|3|-71|147|403
+92568000|11|MTR|TX|11|10|NORMAL
+92592656|1|[FOG_INPUT] {"node":11,"seq":10,"temp":23.38,"vib":0.35,"bat":100,"coap_bytes":17}
+92592656|1|MTR|RX|11|10
+92592656|1|MTR|RF_RX|11|10|-86|2
+93416000|20|MTR|LINK|20|18|-83|162|580
+93416000|20|MTR|TX|20|11|WARNING
+93441688|1|[FOG_INPUT] {"node":20,"seq":11,"temp":45.20,"vib":3.42,"bat":100,"coap_bytes":18}
+93441688|1|MTR|RX|20|11
+93441688|1|MTR|RF_RX|20|11|-91|2
+93444000|24|MTR|LINK|24|22|-82|160|667
+93444000|24|MTR|TX|24|8|CRITICAL
+93454000|10|MTR|LINK|10|7|-78|144|556
+93454000|10|MTR|TX|10|13|WARNING
+93464000|7|MTR|LINK|7|1|-91|254|382
+93464000|7|MTR|TX|7|14|NORMAL
+93475000|26|MTR|LINK|26|6|-71|133|557
+93475000|26|MTR|TX|26|8|NORMAL
+93519336|1|[FOG_INPUT] {"node":7,"seq":14,"temp":22.82,"vib":0.28,"bat":100,"coap_bytes":16}
+93519336|1|MTR|RX|7|14
+93519336|1|MTR|RF_RX|7|14|-91|1
+93532264|1|[FOG_INPUT] {"node":10,"seq":13,"temp":48.24,"vib":2.19,"bat":100,"coap_bytes":18}
+93532264|1|MTR|RX|10|13
+93532264|1|MTR|RF_RX|10|13|-91|2
+93591656|1|[FOG_INPUT] {"node":24,"seq":8,"temp":82.15,"vib":1.51,"bat":100,"coap_bytes":17}
+93591656|1|MTR|RX|24|8
+93591656|1|MTR|RF_RX|24|8|-90|3
+93644624|1|[FOG_INPUT] {"node":26,"seq":8,"temp":25.25,"vib":0.46,"bat":100,"coap_bytes":16}
+93644624|1|MTR|RX|26|8
+93644624|1|MTR|RF_RX|26|8|-90|3
+93699000|9|MTR|LINK|9|7|-83|157|569
+93699000|9|MTR|TX|9|11|NORMAL
+93767624|1|[FOG_INPUT] {"node":9,"seq":11,"temp":22.34,"vib":0.19,"bat":100,"coap_bytes":16}
+93767624|1|MTR|RX|9|11
+93767624|1|MTR|RF_RX|9|11|-91|2
+93804000|15|MTR|LINK|15|6|-71|135|559
+93804000|15|MTR|TX|15|7|NORMAL
+93859504|1|[FOG_INPUT] {"node":15,"seq":7,"temp":24.32,"vib":0.34,"bat":100,"coap_bytes":16}
+93859504|1|MTR|RX|15|7
+93859504|1|MTR|RF_RX|15|7|-90|3
+93861000|22|MTR|LINK|22|4|-72|131|427
+93861000|22|MTR|TX|22|11|NORMAL
+93949656|1|[FOG_INPUT] {"node":22,"seq":11,"temp":25.44,"vib":0.45,"bat":100,"coap_bytes":17}
+93949656|1|MTR|RX|22|11
+93949656|1|MTR|RF_RX|22|11|-90|2
+94231000|25|MTR|LINK|25|22|-78|158|665
+94231000|25|MTR|TX|25|7|NORMAL
+94234000|19|MTR|LINK|19|18|-78|149|567
+94234000|19|MTR|TX|19|11|WARNING
+94277688|1|[FOG_INPUT] {"node":19,"seq":11,"temp":53.49,"vib":2.16,"bat":100,"coap_bytes":18}
+94277688|1|MTR|RX|19|11
+94277688|1|MTR|RF_RX|19|11|-91|2
+94281312|1|[FOG_INPUT] {"node":25,"seq":7,"temp":22.98,"vib":0.42,"bat":100,"coap_bytes":16}
+94281312|1|MTR|RX|25|7
+94281312|1|MTR|RF_RX|25|7|-90|3
+94766000|13|MTR|LINK|13|2|-88|144|400
+94766000|13|MTR|TX|13|11|NORMAL
+94780656|1|[FOG_INPUT] {"node":13,"seq":11,"temp":25.38,"vib":0.34,"bat":100,"coap_bytes":17}
+94780656|1|MTR|RX|13|11
+94780656|1|MTR|RF_RX|13|11|-77|2
+94941000|21|MTR|LINK|21|3|-71|160|416
+94941000|21|MTR|TX|21|10|WARNING
+95012688|1|[FOG_INPUT] {"node":21,"seq":10,"temp":49.45,"vib":2.30,"bat":100,"coap_bytes":18}
+95012688|1|MTR|RX|21|10
+95012688|1|MTR|RF_RX|21|10|-86|2
+95229000|12|MTR|LINK|12|3|-78|164|420
+95229000|12|MTR|TX|12|9|NORMAL
+95245624|1|[FOG_INPUT] {"node":12,"seq":9,"temp":24.23,"vib":0.17,"bat":100,"coap_bytes":16}
+95245624|1|MTR|RX|12|9
+95245624|1|MTR|RF_RX|12|9|-86|2
+95781000|18|MTR|LINK|18|1|-91|245|373
+95781000|18|MTR|TX|18|14|NORMAL
+95792000|17|MTR|LINK|17|15|-78|171|732
+95792000|17|MTR|TX|17|5|NORMAL
+95798368|1|[FOG_INPUT] {"node":18,"seq":14,"temp":22.52,"vib":0.31,"bat":100,"coap_bytes":17}
+95798368|1|MTR|RX|18|14
+95798368|1|MTR|RF_RX|18|14|-91|1
+95897000|14|MTR|LINK|14|13|-76|153|553
+95897000|14|MTR|TX|14|9|NORMAL
+95912624|1|[FOG_INPUT] {"node":17,"seq":5,"temp":22.46,"vib":0.44,"bat":100,"coap_bytes":16}
+95912624|1|MTR|RX|17|5
+95912624|1|MTR|RF_RX|17|5|-90|4
+96037624|1|[FOG_INPUT] {"node":14,"seq":9,"temp":24.48,"vib":0.38,"bat":100,"coap_bytes":16}
+96037624|1|MTR|RX|14|9
+96037624|1|MTR|RF_RX|14|9|-77|3
+96209000|27|MTR|LINK|27|26|-76|169|844
+96209000|27|MTR|TX|27|5|NORMAL
+96310624|1|[FOG_INPUT] {"node":27,"seq":5,"temp":23.57,"vib":0.40,"bat":100,"coap_bytes":16}
+96310624|1|MTR|RX|27|5
+96310624|1|MTR|RF_RX|27|5|-90|4
+96677000|23|MTR|LINK|23|22|-75|169|606
+96677000|23|MTR|TX|23|8|CRITICAL
+96732656|1|[FOG_INPUT] {"node":23,"seq":8,"temp":41.97,"vib":7.84,"bat":100,"coap_bytes":17}
+96732656|1|MTR|RX|23|8
+96732656|1|MTR|RF_RX|23|8|-90|3
+96807000|28|MTR|LINK|28|26|-79|168|843
+96807000|28|MTR|TX|28|6|NORMAL
+96977624|1|[FOG_INPUT] {"node":28,"seq":6,"temp":24.92,"vib":0.24,"bat":100,"coap_bytes":16}
+96977624|1|MTR|RX|28|6
+96977624|1|MTR|RF_RX|28|6|-90|4
+97133000|5|MTR|LINK|5|3|-88|181|452
+97133000|5|MTR|TX|5|12|NORMAL
+97154624|1|[FOG_INPUT] {"node":5,"seq":12,"temp":26.77,"vib":0.16,"bat":100,"coap_bytes":16}
+97154624|1|MTR|RX|5|12
+97154624|1|MTR|RF_RX|5|12|-86|2
+97690000|3|MTR|LINK|3|1|-86|128|256
+97690000|3|MTR|TX|3|13|NORMAL
+97716000|4|MTR|LINK|4|1|-90|181|309
+97716000|4|MTR|TX|4|14|CRITICAL
+97718336|1|[FOG_INPUT] {"node":3,"seq":13,"temp":25.60,"vib":0.39,"bat":100,"coap_bytes":16}
+97718336|1|MTR|RX|3|13
+97718336|1|MTR|RF_RX|3|13|-86|1
+97752368|1|[FOG_INPUT] {"node":4,"seq":14,"temp":86.88,"vib":2.63,"bat":100,"coap_bytes":17}
+97752368|1|MTR|RX|4|14
+97752368|1|MTR|RF_RX|4|14|-90|1
+98345000|16|MTR|LINK|16|15|-81|173|734
+98345000|16|MTR|TX|16|5|NORMAL
+98435000|6|MTR|LINK|6|4|-88|128|424
+98435000|6|MTR|TX|6|10|WARNING
+98444624|1|[FOG_INPUT] {"node":16,"seq":5,"temp":22.51,"vib":0.28,"bat":100,"coap_bytes":16}
+98444624|1|MTR|RX|16|5
+98444624|1|MTR|RF_RX|16|5|-90|4
+98561656|1|[FOG_INPUT] {"node":6,"seq":10,"temp":53.72,"vib":2.91,"bat":100,"coap_bytes":17}
+98561656|1|MTR|RX|6|10
+98561656|1|MTR|RF_RX|6|10|-90|2
+98719000|10|MTR|LINK|10|7|-78|142|554
+98719000|10|MTR|TX|10|14|NORMAL
+98768000|2|MTR|LINK|2|1|-77|128|256
+98768000|2|MTR|TX|2|14|CRITICAL
+98785656|1|[FOG_INPUT] {"node":10,"seq":14,"temp":24.67,"vib":0.47,"bat":100,"coap_bytes":17}
+98785656|1|MTR|RX|10|14
+98785656|1|MTR|RF_RX|10|14|-91|2
+98805368|1|[FOG_INPUT] {"node":2,"seq":14,"temp":42.46,"vib":5.68,"bat":100,"coap_bytes":17}
+98805368|1|MTR|RX|2|14
+98805368|1|MTR|RF_RX|2|14|-77|1
+98987000|11|MTR|LINK|11|3|-71|145|401
+98987000|11|MTR|TX|11|11|NORMAL
+99011000|8|MTR|LINK|8|7|-78|144|556
+99011000|8|MTR|TX|8|13|NORMAL
+99037656|1|[FOG_INPUT] {"node":11,"seq":11,"temp":25.03,"vib":0.27,"bat":100,"coap_bytes":17}
+99037656|1|MTR|RX|11|11
+99037656|1|MTR|RF_RX|11|11|-86|2
+99073624|1|[FOG_INPUT] {"node":8,"seq":13,"temp":24.30,"vib":0.46,"bat":100,"coap_bytes":16}
+99073624|1|MTR|RX|8|13
+99073624|1|MTR|RF_RX|8|13|-91|2
+99109000|22|MTR|LINK|22|4|-72|139|435
+99109000|22|MTR|TX|22|12|NORMAL
+99168656|1|[FOG_INPUT] {"node":22,"seq":12,"temp":24.94,"vib":0.26,"bat":100,"coap_bytes":17}
+99168656|1|MTR|RX|22|12
+99168656|1|MTR|RF_RX|22|12|-90|2
+99263000|20|MTR|LINK|20|18|-83|158|576
+99263000|20|MTR|TX|20|12|NORMAL
+99305280|1|[FOG_INPUT] {"node":20,"seq":12,"temp":23.55,"vib":0.47,"bat":100,"coap_bytes":17}
+99305280|1|MTR|RX|20|12
+99305280|1|MTR|RF_RX|20|12|-91|2
+99403000|24|MTR|LINK|24|22|-82|156|593
+99403000|24|MTR|TX|24|9|NORMAL
+99555624|1|[FOG_INPUT] {"node":24,"seq":9,"temp":22.85,"vib":0.15,"bat":100,"coap_bytes":16}
+99555624|1|MTR|RX|24|9
+99555624|1|MTR|RF_RX|24|9|-90|3
+99564000|26|MTR|LINK|26|6|-71|130|554
+99564000|26|MTR|TX|26|9|NORMAL
+99666624|1|[FOG_INPUT] {"node":26,"seq":9,"temp":24.89,"vib":0.16,"bat":100,"coap_bytes":16}
+99666624|1|MTR|RX|26|9
+99666624|1|MTR|RF_RX|26|9|-90|3
+99770000|7|MTR|LINK|7|1|-91|258|386
+99770000|7|MTR|TX|7|15|NORMAL
+99781336|1|[FOG_INPUT] {"node":7,"seq":15,"temp":22.98,"vib":0.30,"bat":100,"coap_bytes":16}
+99781336|1|MTR|RX|7|15
+99781336|1|MTR|RF_RX|7|15|-91|1
+99804000|15|MTR|LINK|15|6|-71|132|556
+99804000|15|MTR|TX|15|8|NORMAL
+99875624|1|[FOG_INPUT] {"node":15,"seq":8,"temp":26.56,"vib":0.27,"bat":100,"coap_bytes":16}
+99875624|1|MTR|RX|15|8
+99875624|1|MTR|RF_RX|15|8|-90|3
+100050000|19|MTR|LINK|19|18|-78|146|564
+100050000|19|MTR|TX|19|12|CRITICAL
+100086688|1|[FOG_INPUT] {"node":19,"seq":12,"temp":87.05,"vib":2.13,"bat":100,"coap_bytes":18}
+100086688|1|MTR|RX|19|12
+100086688|1|MTR|RF_RX|19|12|-91|2
+100341000|9|MTR|LINK|9|7|-83|154|566
+100341000|9|MTR|TX|9|12|NORMAL
+100392624|1|[FOG_INPUT] {"node":9,"seq":12,"temp":24.30,"vib":0.37,"bat":100,"coap_bytes":16}
+100392624|1|MTR|RX|9|12
+100392624|1|MTR|RF_RX|9|12|-91|2
+100519000|25|MTR|LINK|25|22|-78|155|592
+100519000|25|MTR|TX|25|8|NORMAL
+100569624|1|[FOG_INPUT] {"node":25,"seq":8,"temp":24.21,"vib":0.15,"bat":100,"coap_bytes":16}
+100569624|1|MTR|RX|25|8
+100569624|1|MTR|RF_RX|25|8|-90|3
+100570000|21|MTR|LINK|21|3|-71|156|412
+100570000|21|MTR|TX|21|11|NORMAL
+100598656|1|[FOG_INPUT] {"node":21,"seq":11,"temp":23.48,"vib":0.37,"bat":100,"coap_bytes":17}
+100598656|1|MTR|RX|21|11
+100598656|1|MTR|RF_RX|21|11|-86|2
+101235000|12|MTR|LINK|12|3|-78|160|416
+101235000|12|MTR|TX|12|10|NORMAL
+101289656|1|[FOG_INPUT] {"node":12,"seq":10,"temp":24.92,"vib":0.49,"bat":100,"coap_bytes":17}
+101289656|1|MTR|RX|12|10
+101289656|1|MTR|RF_RX|12|10|-86|2
+101363000|13|MTR|LINK|13|2|-88|140|396
+101363000|13|MTR|TX|13|12|NORMAL
+101413656|1|[FOG_INPUT] {"node":13,"seq":12,"temp":25.59,"vib":0.23,"bat":100,"coap_bytes":17}
+101413656|1|MTR|RX|13|12
+101413656|1|MTR|RF_RX|13|12|-77|2
+101976000|14|MTR|LINK|14|13|-76|150|550
+101976000|14|MTR|TX|14|10|CRITICAL
+102042688|1|[FOG_INPUT] {"node":14,"seq":10,"temp":41.23,"vib":8.42,"bat":100,"coap_bytes":18}
+102042688|1|MTR|RX|14|10
+102042688|1|MTR|RF_RX|14|10|-77|3
+102244000|28|MTR|LINK|28|26|-79|164|839
+102244000|28|MTR|TX|28|7|NORMAL
+102350624|1|[FOG_INPUT] {"node":28,"seq":7,"temp":26.35,"vib":0.17,"bat":100,"coap_bytes":16}
+102350624|1|MTR|RX|28|7
+102350624|1|MTR|RF_RX|28|7|-90|4
+102438000|17|MTR|LINK|17|15|-78|166|727
+102438000|17|MTR|TX|17|6|NORMAL
+102483000|27|MTR|LINK|27|26|-76|164|839
+102483000|27|MTR|TX|27|6|NORMAL
+102566624|1|[FOG_INPUT] {"node":17,"seq":6,"temp":22.15,"vib":0.32,"bat":100,"coap_bytes":16}
+102566624|1|MTR|RX|17|6
+102566624|1|MTR|RF_RX|17|6|-90|4
+102588000|5|MTR|LINK|5|3|-88|188|459
+102588000|5|MTR|TX|5|13|WARNING
+102610160|1|[FOG_INPUT] {"node":5,"seq":13,"temp":48.19,"vib":2.59,"bat":100,"coap_bytes":17}
+102610160|1|MTR|RX|5|13
+102610160|1|MTR|RF_RX|5|13|-86|2
+102655624|1|[FOG_INPUT] {"node":27,"seq":6,"temp":22.23,"vib":0.43,"bat":100,"coap_bytes":16}
+102655624|1|MTR|RX|27|6
+102655624|1|MTR|RF_RX|27|6|-90|4
+102736000|18|MTR|LINK|18|1|-91|212|340
+102736000|18|MTR|TX|18|15|NORMAL
+102744368|1|[FOG_INPUT] {"node":18,"seq":15,"temp":25.28,"vib":0.35,"bat":100,"coap_bytes":17}
+102744368|1|MTR|RX|18|15
+102744368|1|MTR|RF_RX|18|15|-91|1
+103016000|23|MTR|LINK|23|22|-75|164|601
+103016000|23|MTR|TX|23|9|NORMAL
+103097624|1|[FOG_INPUT] {"node":23,"seq":9,"temp":23.44,"vib":0.25,"bat":100,"coap_bytes":16}
+103097624|1|MTR|RX|23|9
+103097624|1|MTR|RF_RX|23|9|-90|3
+103164000|3|MTR|LINK|3|1|-86|128|256
+103164000|3|MTR|TX|3|14|NORMAL
+103187336|1|[FOG_INPUT] {"node":3,"seq":14,"temp":26.52,"vib":0.31,"bat":100,"coap_bytes":16}
+103187336|1|MTR|RX|3|14
+103187336|1|MTR|RF_RX|3|14|-86|1
+103876000|16|MTR|LINK|16|15|-81|168|729
+103876000|16|MTR|TX|16|6|NORMAL
+103917000|4|MTR|LINK|4|1|-90|158|286
+103917000|4|MTR|TX|4|15|NORMAL
+103963336|1|[FOG_INPUT] {"node":4,"seq":15,"temp":24.34,"vib":0.27,"bat":100,"coap_bytes":16}
+103963336|1|MTR|RX|4|15
+103963336|1|MTR|RF_RX|4|15|-90|1
+103998000|2|MTR|LINK|2|1|-77|128|256
+103998000|2|MTR|TX|2|15|NORMAL
+104006624|1|[FOG_INPUT] {"node":16,"seq":6,"temp":24.02,"vib":0.31,"bat":100,"coap_bytes":16}
+104006624|1|MTR|RX|16|6
+104006624|1|MTR|RF_RX|16|6|-90|4
+104009960|1|[FOG_INPUT] {"node":2,"seq":15,"temp":26.55,"vib":0.21,"bat":100,"coap_bytes":16}
+104009960|1|MTR|RX|2|15
+104009960|1|MTR|RF_RX|2|15|-77|1
+104503000|6|MTR|LINK|6|4|-88|157|453
+104503000|6|MTR|TX|6|11|NORMAL
+104544624|1|[FOG_INPUT] {"node":6,"seq":11,"temp":25.91,"vib":0.22,"bat":100,"coap_bytes":16}
+104544624|1|MTR|RX|6|11
+104544624|1|MTR|RF_RX|6|11|-90|2
+104906000|8|MTR|LINK|8|7|-78|142|516
+104906000|8|MTR|TX|8|14|NORMAL
+104965000|10|MTR|LINK|10|7|-78|140|514
+104965000|10|MTR|TX|10|15|NORMAL
+104984624|1|[FOG_INPUT] {"node":8,"seq":14,"temp":24.58,"vib":0.25,"bat":100,"coap_bytes":16}
+104984624|1|MTR|RX|8|14
+104984624|1|MTR|RF_RX|8|14|-91|2
+105055480|1|[FOG_INPUT] {"node":10,"seq":15,"temp":23.92,"vib":0.15,"bat":100,"coap_bytes":17}
+105055480|1|MTR|RX|10|15
+105055480|1|MTR|RF_RX|10|15|-91|2
+105056384|7|MTR|LINK|7|1|-91|234|362
+105056384|7|MTR|TX|7|16|NORMAL
+105098336|1|[FOG_INPUT] {"node":7,"seq":16,"temp":26.53,"vib":0.37,"bat":100,"coap_bytes":16}
+105098336|1|MTR|RX|7|16
+105098336|1|MTR|RF_RX|7|16|-91|1
+105243000|15|MTR|LINK|15|6|-71|129|553
+105243000|15|MTR|TX|15|9|NORMAL
+105337624|1|[FOG_INPUT] {"node":15,"seq":9,"temp":25.33,"vib":0.45,"bat":100,"coap_bytes":16}
+105337624|1|MTR|RX|15|9
+105337624|1|MTR|RF_RX|15|9|-90|3
+105350000|26|MTR|LINK|26|6|-71|128|552
+105350000|26|MTR|TX|26|10|NORMAL
+105369000|20|MTR|LINK|20|18|-83|155|573
+105369000|20|MTR|TX|20|13|NORMAL
+105452656|1|[FOG_INPUT] {"node":20,"seq":13,"temp":23.78,"vib":0.17,"bat":100,"coap_bytes":17}
+105452656|1|MTR|RX|20|13
+105452656|1|MTR|RF_RX|20|13|-91|2
+105521656|1|[FOG_INPUT] {"node":26,"seq":10,"temp":23.94,"vib":0.35,"bat":100,"coap_bytes":17}
+105521656|1|MTR|RX|26|10
+105521656|1|MTR|RF_RX|26|10|-90|3
+105590368|26|MTR|ENERGY|26|105149368|0|287624|104861744|105149368
+105618000|11|MTR|LINK|11|3|-71|143|399
+105618000|11|MTR|TX|11|12|CRITICAL
+105646344|1|[FOG_INPUT] {"node":11,"seq":12,"temp":36.60,"vib":6.24,"bat":100,"coap_bytes":18}
+105646344|1|MTR|RX|11|12
+105646344|1|MTR|RF_RX|11|12|-86|2
+105897000|22|MTR|LINK|22|4|-72|134|430
+105897000|22|MTR|TX|22|13|NORMAL
+105963000|21|MTR|LINK|21|3|-71|153|409
+105963000|21|MTR|TX|21|12|WARNING
+105992656|1|[FOG_INPUT] {"node":22,"seq":13,"temp":22.07,"vib":0.26,"bat":100,"coap_bytes":17}
+105992656|1|MTR|RX|22|13
+105992656|1|MTR|RF_RX|22|13|-90|2
+105999688|1|[FOG_INPUT] {"node":21,"seq":12,"temp":48.89,"vib":2.52,"bat":100,"coap_bytes":18}
+105999688|1|MTR|RX|21|12
+105999688|1|MTR|RF_RX|21|12|-86|2
+106263000|24|MTR|LINK|24|22|-82|153|590
+106263000|24|MTR|TX|24|10|NORMAL
+106355656|1|[FOG_INPUT] {"node":24,"seq":10,"temp":25.94,"vib":0.35,"bat":100,"coap_bytes":17}
+106355656|1|MTR|RX|24|10
+106355656|1|MTR|RF_RX|24|10|-90|3
+106616000|19|MTR|LINK|19|18|-78|144|562
+106616000|19|MTR|TX|19|13|WARNING
+106704688|1|[FOG_INPUT] {"node":19,"seq":13,"temp":54.22,"vib":2.10,"bat":100,"coap_bytes":18}
+106704688|1|MTR|RX|19|13
+106704688|1|MTR|RF_RX|19|13|-91|2
+107402000|9|MTR|LINK|9|7|-83|151|525
+107402000|9|MTR|TX|9|13|NORMAL
+107450216|1|[FOG_INPUT] {"node":9,"seq":13,"temp":22.26,"vib":0.38,"bat":100,"coap_bytes":16}
+107450216|1|MTR|RX|9|13
+107450216|1|MTR|RF_RX|9|13|-91|2
+107461000|12|MTR|LINK|12|3|-78|156|412
+107461000|12|MTR|TX|12|11|NORMAL
+107539656|1|[FOG_INPUT] {"node":12,"seq":11,"temp":22.79,"vib":0.16,"bat":100,"coap_bytes":17}
+107539656|1|MTR|RX|12|11
+107539656|1|MTR|RF_RX|12|11|-86|2
+107575000|14|MTR|LINK|14|13|-76|147|547
+107575000|14|MTR|TX|14|11|NORMAL
+107629000|25|MTR|LINK|25|22|-78|152|589
+107629000|25|MTR|TX|25|9|NORMAL
+107653656|1|[FOG_INPUT] {"node":14,"seq":11,"temp":22.09,"vib":0.46,"bat":100,"coap_bytes":17}
+107653656|1|MTR|RX|14|11
+107653656|1|MTR|RF_RX|14|11|-77|3
+107711368|14|MTR|ENERGY|14|107071368|0|111376|106959992|107071368
+107758624|1|[FOG_INPUT] {"node":25,"seq":9,"temp":24.95,"vib":0.19,"bat":100,"coap_bytes":16}
+107758624|1|MTR|RX|25|9
+107758624|1|MTR|RF_RX|25|9|-90|3
+107819000|13|MTR|LINK|13|2|-88|136|392
+107819000|13|MTR|TX|13|13|NORMAL
+107900656|1|[FOG_INPUT] {"node":13,"seq":13,"temp":22.95,"vib":0.42,"bat":100,"coap_bytes":17}
+107900656|1|MTR|RX|13|13
+107900656|1|MTR|RF_RX|13|13|-77|2
+107926112|13|MTR|ENERGY|13|107152112|0|275824|106876288|107152112
+108014000|5|MTR|LINK|5|3|-88|182|453
+108014000|5|MTR|TX|5|14|NORMAL
+108032624|1|[FOG_INPUT] {"node":5,"seq":14,"temp":23.68,"vib":0.31,"bat":100,"coap_bytes":16}
+108032624|1|MTR|RX|5|14
+108032624|1|MTR|RF_RX|5|14|-86|2
+108058112|5|MTR|ENERGY|5|107122112|0|289744|106832368|107122112
+108189000|18|MTR|LINK|18|1|-91|225|353
+108189000|18|MTR|TX|18|16|NORMAL
+108205368|1|[FOG_INPUT] {"node":18,"seq":16,"temp":22.34,"vib":0.17,"bat":100,"coap_bytes":17}
+108205368|1|MTR|RX|18|16
+108205368|1|MTR|RF_RX|18|16|-91|1
+108413000|27|MTR|LINK|27|26|-76|160|835
+108413000|27|MTR|TX|27|7|NORMAL
+108502624|1|[FOG_INPUT] {"node":27,"seq":7,"temp":24.88,"vib":0.29,"bat":100,"coap_bytes":16}
+108502624|1|MTR|RX|27|7
+108502624|1|MTR|RF_RX|27|7|-90|4
+108752000|23|MTR|LINK|23|22|-75|160|597
+108752000|23|MTR|TX|23|10|NORMAL
+108843000|17|MTR|LINK|17|15|-78|175|736
+108843000|17|MTR|TX|17|7|NORMAL
+108843656|1|[FOG_INPUT] {"node":23,"seq":10,"temp":25.02,"vib":0.48,"bat":100,"coap_bytes":17}
+108843656|1|MTR|RX|23|10
+108843656|1|MTR|RF_RX|23|10|-90|3
+108887000|3|MTR|LINK|3|1|-86|128|256
+108887000|3|MTR|TX|3|15|NORMAL
+108911624|1|[FOG_INPUT] {"node":17,"seq":7,"temp":24.12,"vib":0.41,"bat":100,"coap_bytes":16}
+108911624|1|MTR|RX|17|7
+108911624|1|MTR|RF_RX|17|7|-90|4
+108913000|28|MTR|LINK|28|26|-79|160|835
+108913000|28|MTR|TX|28|8|NORMAL
+108954336|1|[FOG_INPUT] {"node":3,"seq":15,"temp":24.72,"vib":0.45,"bat":100,"coap_bytes":16}
+108954336|1|MTR|RX|3|15
+108954336|1|MTR|RF_RX|3|15|-86|1
+108961568|3|MTR|ENERGY|3|108159568|0|723080|107436488|108159568
+108966368|23|MTR|ENERGY|23|108838368|0|105240|108733128|108838368
+109065624|17|MTR|ENERGY|17|108814624|0|88368|108726256|108814624
+109083624|1|[FOG_INPUT] {"node":28,"seq":8,"temp":24.58,"vib":0.20,"bat":100,"coap_bytes":16}
+109083624|1|MTR|RX|28|8
+109083624|1|MTR|RF_RX|28|8|-90|4
+109188624|28|MTR|ENERGY|28|108618624|0|92296|108526328|108618624
+109199000|16|MTR|LINK|16|15|-81|164|725
+109199000|16|MTR|TX|16|7|CRITICAL
+109299656|1|[FOG_INPUT] {"node":16,"seq":7,"temp":37.57,"vib":5.53,"bat":100,"coap_bytes":17}
+109299656|1|MTR|RX|16|7
+109299656|1|MTR|RF_RX|16|7|-90|4
+109405624|16|MTR|ENERGY|16|108507624|0|128304|108379320|108507624
+109880000|4|MTR|LINK|4|1|-90|216|344
+109880000|4|MTR|TX|4|16|NORMAL
+109900336|1|[FOG_INPUT] {"node":4,"seq":16,"temp":24.72,"vib":0.16,"bat":100,"coap_bytes":16}
+109900336|1|MTR|RX|4|16
+109900336|1|MTR|RF_RX|4|16|-90|1
+109951040|4|MTR|ENERGY|4|109921040|0|1708032|108213008|109921040
+110044000|1|MTR|ENERGY|1|109732000|0|2466576|107265424|109732000
+110338000|7|MTR|LINK|7|1|-91|225|353
+110338000|7|MTR|TX|7|17|NORMAL
+110419336|1|[FOG_INPUT] {"node":7,"seq":17,"temp":22.11,"vib":0.40,"bat":100,"coap_bytes":16}
+110419336|1|MTR|RX|7|17
+110419336|1|MTR|RF_RX|7|17|-91|1
+110438568|7|MTR|ENERGY|7|110299568|0|964600|109334968|110299568
+110440000|2|MTR|LINK|2|1|-77|128|256
+110440000|2|MTR|TX|2|16|NORMAL
+110482336|1|[FOG_INPUT] {"node":2,"seq":16,"temp":25.15,"vib":0.41,"bat":100,"coap_bytes":16}
+110482336|1|MTR|RX|2|16
+110482336|1|MTR|RF_RX|2|16|-77|1
+110516568|2|MTR|ENERGY|2|109581568|0|531536|109050032|109581568
+110884000|10|MTR|LINK|10|7|-78|138|512
+110884000|10|MTR|TX|10|16|NORMAL
+110960656|1|[FOG_INPUT] {"node":10,"seq":16,"temp":25.97,"vib":0.23,"bat":100,"coap_bytes":17}
+110960656|1|MTR|RX|10|16
+110960656|1|MTR|RF_RX|10|16|-91|2
+110995112|10|MTR|ENERGY|10|110418112|0|143992|110274120|110418112
+111017000|11|MTR|LINK|11|3|-71|141|397
+111017000|11|MTR|TX|11|13|NORMAL
+111060656|1|[FOG_INPUT] {"node":11,"seq":13,"temp":23.48,"vib":0.39,"bat":100,"coap_bytes":17}
+111060656|1|MTR|RX|11|13
+111060656|1|MTR|RF_RX|11|13|-86|2
+111084936|11|MTR|ENERGY|11|110437936|0|130016|110307920|110437936
+111261000|6|MTR|LINK|6|4|-88|140|436
+111261000|6|MTR|TX|6|12|WARNING
+111313656|1|[FOG_INPUT] {"node":6,"seq":12,"temp":50.48,"vib":3.20,"bat":100,"coap_bytes":17}
+111313656|1|MTR|RX|6|12
+111313656|1|MTR|RF_RX|6|12|-90|2
+111453000|15|MTR|LINK|15|6|-71|128|552
+111453000|15|MTR|TX|15|10|NORMAL
+111524656|1|[FOG_INPUT] {"node":15,"seq":10,"temp":22.37,"vib":0.43,"bat":100,"coap_bytes":17}
+111524656|1|MTR|RX|15|10
+111524656|1|MTR|RF_RX|15|10|-90|3
+111606368|15|MTR|ENERGY|15|110879368|0|304232|110575136|110879368
+111686000|20|MTR|LINK|20|18|-83|152|570
+111686000|20|MTR|TX|20|14|NORMAL
+111707000|26|MTR|LINK|26|6|-71|128|552
+111707000|26|MTR|TX|26|11|NORMAL
+111755656|1|[FOG_INPUT] {"node":20,"seq":14,"temp":26.40,"vib":0.34,"bat":100,"coap_bytes":17}
+111755656|1|MTR|RX|20|14
+111755656|1|MTR|RF_RX|20|14|-91|2
+111792656|1|[FOG_INPUT] {"node":26,"seq":11,"temp":22.95,"vib":0.39,"bat":100,"coap_bytes":17}
+111792656|1|MTR|RX|26|11
+111792656|1|MTR|RF_RX|26|11|-90|3
+111868112|20|MTR|ENERGY|20|111362112|0|129976|111232136|111362112
+111951000|8|MTR|LINK|8|7|-78|140|514
+111951000|8|MTR|TX|8|15|WARNING
+112028000|21|MTR|LINK|21|3|-71|150|406
+112028000|21|MTR|TX|21|13|NORMAL
+112067280|1|[FOG_INPUT] {"node":21,"seq":13,"temp":23.00,"vib":0.47,"bat":100,"coap_bytes":17}
+112067280|1|MTR|RX|21|13
+112067280|1|MTR|RF_RX|21|13|-86|2
+112110656|1|[FOG_INPUT] {"node":8,"seq":15,"temp":44.22,"vib":3.20,"bat":100,"coap_bytes":17}
+112110656|1|MTR|RX|8|15
+112110656|1|MTR|RF_RX|8|15|-91|2
+112116112|21|MTR|ENERGY|21|111371112|0|130528|111240584|111371112
+112180112|8|MTR|ENERGY|8|111705112|0|141144|111563968|111705112
+112303000|22|MTR|LINK|22|4|-72|142|438
+112303000|22|MTR|TX|22|14|NORMAL
+112348656|1|[FOG_INPUT] {"node":22,"seq":14,"temp":22.79,"vib":0.29,"bat":100,"coap_bytes":17}
+112348656|1|MTR|RX|22|14
+112348656|1|MTR|RF_RX|22|14|-90|2
+112446112|22|MTR|ENERGY|22|111683112|0|540832|111142280|111683112
+112692000|12|MTR|LINK|12|3|-78|153|409
+112692000|12|MTR|TX|12|12|NORMAL
+112732000|19|MTR|LINK|19|18|-78|142|560
+112732000|19|MTR|TX|19|14|WARNING
+112746688|1|[FOG_INPUT] {"node":19,"seq":14,"temp":54.10,"vib":2.75,"bat":100,"coap_bytes":18}
+112746688|1|MTR|RX|19|14
+112746688|1|MTR|RF_RX|19|14|-91|2
+112754656|1|[FOG_INPUT] {"node":12,"seq":12,"temp":25.41,"vib":0.45,"bat":100,"coap_bytes":17}
+112754656|1|MTR|RX|12|12
+112754656|1|MTR|RF_RX|12|12|-86|2
+112806112|12|MTR|ENERGY|12|112391112|0|127792|112263320|112391112
+112811112|19|MTR|ENERGY|19|112306112|0|130840|112175272|112306112
+113250000|24|MTR|LINK|24|22|-82|150|587
+113250000|24|MTR|TX|24|11|NORMAL
+113308000|14|MTR|LINK|14|13|-76|145|545
+113308000|14|MTR|TX|14|12|NORMAL
+113331000|13|MTR|LINK|13|2|-88|135|391
+113331000|13|MTR|TX|13|14|NORMAL
+113341656|1|[FOG_INPUT] {"node":24,"seq":11,"temp":23.52,"vib":0.42,"bat":100,"coap_bytes":17}
+113341656|1|MTR|RX|24|11
+113341656|1|MTR|RF_RX|24|11|-90|3
+113434368|24|MTR|ENERGY|24|113383368|0|139536|113243832|113383368
+113468656|1|[FOG_INPUT] {"node":13,"seq":14,"temp":25.49,"vib":0.40,"bat":100,"coap_bytes":17}
+113468656|1|MTR|RX|13|14
+113468656|1|MTR|RF_RX|13|14|-77|2
+113555656|1|[FOG_INPUT] {"node":14,"seq":12,"temp":24.18,"vib":0.38,"bat":100,"coap_bytes":17}
+113555656|1|MTR|RX|14|12
+113555656|1|MTR|RF_RX|14|12|-77|3
+113625000|18|MTR|LINK|18|1|-91|198|326
+113625000|18|MTR|TX|18|17|CRITICAL
+113635000|9|MTR|LINK|9|7|-83|148|522
+113635000|9|MTR|TX|9|14|NORMAL
+113652400|1|[FOG_INPUT] {"node":18,"seq":17,"temp":89.02,"vib":1.58,"bat":100,"coap_bytes":18}
+113652400|1|MTR|RX|18|17
+113652400|1|MTR|RF_RX|18|17|-91|1
+113677568|18|MTR|ENERGY|18|113131568|0|746240|112385328|113131568
+113691000|27|MTR|LINK|27|26|-76|156|708
+113691000|27|MTR|TX|27|8|NORMAL
+113703624|1|[FOG_INPUT] {"node":9,"seq":14,"temp":24.78,"vib":0.16,"bat":100,"coap_bytes":16}
+113703624|1|MTR|RX|9|14
+113703624|1|MTR|RF_RX|9|14|-91|2
+113795624|1|[FOG_INPUT] {"node":27,"seq":8,"temp":23.41,"vib":0.28,"bat":100,"coap_bytes":16}
+113795624|1|MTR|RX|27|8
+113795624|1|MTR|RF_RX|27|8|-90|4
+113833112|9|MTR|ENERGY|9|113362112|0|135728|113226384|113362112
+113895624|27|MTR|ENERGY|27|113265624|0|92296|113173328|113265624
+114613000|3|MTR|LINK|3|1|-86|128|256
+114613000|3|MTR|TX|3|16|NORMAL
+114630336|1|[FOG_INPUT] {"node":3,"seq":16,"temp":22.68,"vib":0.42,"bat":100,"coap_bytes":16}
+114630336|1|MTR|RX|3|16
+114630336|1|MTR|RF_RX|3|16|-86|1
+114841000|25|MTR|LINK|25|22|-78|149|586
+114841000|25|MTR|TX|25|10|NORMAL
+114861000|5|MTR|LINK|5|3|-88|176|447
+114861000|5|MTR|TX|5|15|NORMAL
+114904816|1|[FOG_INPUT] {"node":5,"seq":15,"temp":23.44,"vib":0.46,"bat":100,"coap_bytes":16}
+114904816|1|MTR|RX|5|15
+114904816|1|MTR|RF_RX|5|15|-90|2
+114929656|1|[FOG_INPUT] {"node":25,"seq":10,"temp":24.95,"vib":0.45,"bat":100,"coap_bytes":17}
+114929656|1|MTR|RX|25|10
+114929656|1|MTR|RF_RX|25|10|-90|3
+114978000|16|MTR|LINK|16|15|-81|160|712
+114978000|16|MTR|TX|16|8|NORMAL
+115000368|25|MTR|ENERGY|25|114969368|0|118216|114851152|114969368
+115076624|1|[FOG_INPUT] {"node":16,"seq":8,"temp":22.55,"vib":0.25,"bat":100,"coap_bytes":16}
+115076624|1|MTR|RX|16|8
+115076624|1|MTR|RF_RX|16|8|-90|4
+115363000|17|MTR|LINK|17|15|-78|170|722
+115363000|17|MTR|TX|17|8|CRITICAL
+115430656|1|[FOG_INPUT] {"node":17,"seq":8,"temp":42.90,"vib":7.11,"bat":100,"coap_bytes":17}
+115430656|1|MTR|RX|17|8
+115430656|1|MTR|RF_RX|17|8|-90|4
+115770000|23|MTR|LINK|23|22|-75|156|593
+115770000|23|MTR|TX|23|11|NORMAL
+115877656|1|[FOG_INPUT] {"node":23,"seq":11,"temp":26.62,"vib":0.42,"bat":100,"coap_bytes":17}
+115877656|1|MTR|RX|23|11
+115877656|1|MTR|RF_RX|23|11|-90|3
+115888000|28|MTR|LINK|28|26|-79|156|708
+115888000|28|MTR|TX|28|9|NORMAL
+115998624|1|[FOG_INPUT] {"node":28,"seq":9,"temp":23.46,"vib":0.44,"bat":100,"coap_bytes":16}
+115998624|1|MTR|RX|28|9
+115998624|1|MTR|RF_RX|28|9|-90|4
+116052000|10|MTR|LINK|10|7|-78|137|511
+116052000|10|MTR|TX|10|17|CRITICAL
+116165688|1|[FOG_INPUT] {"node":10,"seq":17,"temp":42.86,"vib":6.32,"bat":100,"coap_bytes":18}
+116165688|1|MTR|RX|10|17
+116165688|1|MTR|RF_RX|10|17|-91|2
+116278000|7|MTR|LINK|7|1|-91|298|426
+116278000|7|MTR|TX|7|18|NORMAL
+116289336|1|[FOG_INPUT] {"node":7,"seq":18,"temp":24.46,"vib":0.37,"bat":100,"coap_bytes":16}
+116289336|1|MTR|RX|7|18
+116289336|1|MTR|RF_RX|7|18|-91|1
+116547000|6|MTR|LINK|6|4|-88|132|428
+116547000|6|MTR|TX|6|13|NORMAL
+116568624|1|[FOG_INPUT] {"node":6,"seq":13,"temp":26.65,"vib":0.45,"bat":100,"coap_bytes":16}
+116568624|1|MTR|RX|6|13
+116568624|1|MTR|RF_RX|6|13|-90|2
+116571000|4|MTR|LINK|4|1|-90|165|293
+116571000|4|MTR|TX|4|17|NORMAL
+116619336|1|[FOG_INPUT] {"node":4,"seq":17,"temp":25.70,"vib":0.39,"bat":100,"coap_bytes":16}
+116619336|1|MTR|RX|4|17
+116619336|1|MTR|RF_RX|4|17|-90|1
+116626112|6|MTR|ENERGY|6|115883112|0|857240|115025872|115883112
+117169000|2|MTR|LINK|2|1|-77|128|256
+117169000|2|MTR|TX|2|17|NORMAL
+117194336|1|[FOG_INPUT] {"node":2,"seq":17,"temp":23.70,"vib":0.28,"bat":100,"coap_bytes":16}
+117194336|1|MTR|RX|2|17
+117194336|1|MTR|RF_RX|2|17|-77|1
+117261000|11|MTR|LINK|11|3|-71|139|395
+117261000|11|MTR|TX|11|14|NORMAL
+117295656|1|[FOG_INPUT] {"node":11,"seq":14,"temp":25.83,"vib":0.40,"bat":100,"coap_bytes":17}
+117295656|1|MTR|RX|11|14
+117295656|1|MTR|RF_RX|11|14|-86|2
+117470000|22|MTR|LINK|22|4|-72|136|432
+117470000|22|MTR|TX|22|15|NORMAL
+117519000|21|MTR|LINK|21|3|-71|147|403
+117519000|21|MTR|TX|21|14|NORMAL
+117530656|1|[FOG_INPUT] {"node":22,"seq":15,"temp":24.69,"vib":0.45,"bat":100,"coap_bytes":17}
+117530656|1|MTR|RX|22|15
+117530656|1|MTR|RF_RX|22|15|-90|2
+117639656|1|[FOG_INPUT] {"node":21,"seq":14,"temp":24.02,"vib":0.34,"bat":100,"coap_bytes":17}
+117639656|1|MTR|RX|21|14
+117639656|1|MTR|RF_RX|21|14|-86|2
+117657000|15|MTR|LINK|15|6|-71|128|552
+117657000|15|MTR|TX|15|11|NORMAL
+117734656|1|[FOG_INPUT] {"node":15,"seq":11,"temp":22.87,"vib":0.44,"bat":100,"coap_bytes":17}
+117734656|1|MTR|RX|15|11
+117734656|1|MTR|RF_RX|15|11|-90|3
+117857000|19|MTR|LINK|19|18|-78|140|558
+117857000|19|MTR|TX|19|15|NORMAL
+117937656|1|[FOG_INPUT] {"node":19,"seq":15,"temp":26.29,"vib":0.22,"bat":100,"coap_bytes":17}
+117937656|1|MTR|RX|19|15
+117937656|1|MTR|RF_RX|19|15|-91|2
+118345000|20|MTR|LINK|20|18|-83|149|567
+118345000|20|MTR|TX|20|15|NORMAL
+118410656|1|[FOG_INPUT] {"node":20,"seq":15,"temp":25.65,"vib":0.27,"bat":100,"coap_bytes":17}
+118410656|1|MTR|RX|20|15
+118410656|1|MTR|RF_RX|20|15|-91|2
+118793000|26|MTR|LINK|26|6|-71|128|552
+118793000|26|MTR|TX|26|12|NORMAL
+118943000|8|MTR|LINK|8|7|-78|138|512
+118943000|8|MTR|TX|8|16|NORMAL
+118974656|1|[FOG_INPUT] {"node":26,"seq":12,"temp":23.17,"vib":0.24,"bat":100,"coap_bytes":17}
+118974656|1|MTR|RX|26|12
+118974656|1|MTR|RF_RX|26|12|-90|3
+119063000|1|[FOG_INPUT] {"node":8,"seq":16,"temp":26.40,"vib":0.34,"bat":100,"coap_bytes":16}
+119063000|1|MTR|RX|8|16
+119063000|1|MTR|RF_RX|8|16|-90|2
+119239000|24|MTR|LINK|24|22|-82|147|584
+119239000|24|MTR|TX|24|12|WARNING
+119342688|1|[FOG_INPUT] {"node":24,"seq":12,"temp":50.05,"vib":2.00,"bat":100,"coap_bytes":18}
+119342688|1|MTR|RX|24|12
+119342688|1|MTR|RF_RX|24|12|-90|3
+119548000|12|MTR|LINK|12|3|-78|150|406
+119548000|12|MTR|TX|12|13|NORMAL
+119578000|27|MTR|LINK|27|26|-76|153|705
+119578000|27|MTR|TX|27|9|NORMAL
+119591656|1|[FOG_INPUT] {"node":12,"seq":13,"temp":22.31,"vib":0.21,"bat":100,"coap_bytes":17}
+119591656|1|MTR|RX|12|13
+119591656|1|MTR|RF_RX|12|13|-86|2
+119677504|1|[FOG_INPUT] {"node":27,"seq":9,"temp":23.63,"vib":0.48,"bat":100,"coap_bytes":16}
+119677504|1|MTR|RX|27|9
+119677504|1|MTR|RF_RX|27|9|-90|4
+119771000|9|MTR|LINK|9|7|-83|146|520
+119771000|9|MTR|TX|9|15|NORMAL
+119867624|1|[FOG_INPUT] {"node":9,"seq":15,"temp":25.52,"vib":0.48,"bat":100,"coap_bytes":16}
+119867624|1|MTR|RX|9|15
+119867624|1|MTR|RF_RX|9|15|-91|2
+120029000|14|MTR|LINK|14|13|-76|143|543
+120029000|14|MTR|TX|14|13|NORMAL
+120034000|13|MTR|LINK|13|2|-88|146|402
+120034000|13|MTR|TX|13|15|WARNING
+120100688|1|[FOG_INPUT] {"node":13,"seq":15,"temp":44.96,"vib":2.13,"bat":100,"coap_bytes":18}
+120100688|1|MTR|RX|13|15
+120100688|1|MTR|RF_RX|13|15|-77|2
+120160656|1|[FOG_INPUT] {"node":14,"seq":13,"temp":22.31,"vib":0.47,"bat":100,"coap_bytes":17}
+120160656|1|MTR|RX|14|13
+120160656|1|MTR|RF_RX|14|13|-77|3
+120215000|16|MTR|LINK|16|15|-81|156|708
+120215000|16|MTR|TX|16|9|NORMAL
+120289624|1|[FOG_INPUT] {"node":16,"seq":9,"temp":23.67,"vib":0.40,"bat":100,"coap_bytes":16}
+120289624|1|MTR|RX|16|9
+120289624|1|MTR|RF_RX|16|9|-90|4
+120365000|18|MTR|LINK|18|1|-91|188|316
+120365000|18|MTR|TX|18|18|NORMAL
+120376368|1|[FOG_INPUT] {"node":18,"seq":18,"temp":26.56,"vib":0.24,"bat":100,"coap_bytes":17}
+120376368|1|MTR|RX|18|18
+120376368|1|MTR|RF_RX|18|18|-91|1
+120386000|5|MTR|LINK|5|3|-88|171|442
+120386000|5|MTR|TX|5|16|CRITICAL
+120419656|1|[FOG_INPUT] {"node":5,"seq":16,"temp":37.61,"vib":8.33,"bat":100,"coap_bytes":17}
+120419656|1|MTR|RX|5|16
+120419656|1|MTR|RF_RX|5|16|-86|2
+120540000|3|MTR|LINK|3|1|-86|128|256
+120540000|3|MTR|TX|3|17|NORMAL
+120546336|1|[FOG_INPUT] {"node":3,"seq":17,"temp":22.44,"vib":0.45,"bat":100,"coap_bytes":16}
+120546336|1|MTR|RX|3|17
+120546336|1|MTR|RF_RX|3|17|-86|1
+121473000|17|MTR|LINK|17|15|-78|165|717
+121473000|17|MTR|TX|17|9|NORMAL
+121562000|25|MTR|LINK|25|22|-78|146|583
+121562000|25|MTR|TX|25|11|NORMAL
+121595000|23|MTR|LINK|23|22|-75|153|590
+121595000|23|MTR|TX|23|12|NORMAL
+121613624|1|[FOG_INPUT] {"node":17,"seq":9,"temp":23.23,"vib":0.25,"bat":100,"coap_bytes":16}
+121613624|1|MTR|RX|17|9
+121613624|1|MTR|RF_RX|17|9|-90|4
+121692656|1|[FOG_INPUT] {"node":25,"seq":11,"temp":23.43,"vib":0.26,"bat":100,"coap_bytes":17}
+121692656|1|MTR|RX|25|11
+121692656|1|MTR|RF_RX|25|11|-90|3
+121828656|1|[FOG_INPUT] {"node":23,"seq":12,"temp":25.88,"vib":0.21,"bat":100,"coap_bytes":17}
+121828656|1|MTR|RX|23|12
+121828656|1|MTR|RF_RX|23|12|-90|3
+121842000|7|MTR|LINK|7|1|-91|371|499
+121842000|7|MTR|TX|7|19|NORMAL
+121852336|1|[FOG_INPUT] {"node":7,"seq":19,"temp":24.05,"vib":0.40,"bat":100,"coap_bytes":16}
+121852336|1|MTR|RX|7|19
+121852336|1|MTR|RF_RX|7|19|-91|1
+121916000|10|MTR|LINK|10|7|-78|136|510
+121916000|10|MTR|TX|10|18|NORMAL
+121971656|1|[FOG_INPUT] {"node":10,"seq":18,"temp":26.59,"vib":0.26,"bat":100,"coap_bytes":17}
+121971656|1|MTR|RX|10|18
+121971656|1|MTR|RF_RX|10|18|-91|2
+122321000|2|MTR|LINK|2|1|-77|128|256
+122321000|2|MTR|TX|2|18|NORMAL
+122330336|1|[FOG_INPUT] {"node":2,"seq":18,"temp":25.19,"vib":0.48,"bat":100,"coap_bytes":16}
+122330336|1|MTR|RX|2|18
+122330336|1|MTR|RF_RX|2|18|-77|1
+122827000|6|MTR|LINK|6|4|-88|128|424
+122827000|6|MTR|TX|6|14|WARNING
+122926656|1|[FOG_INPUT] {"node":6,"seq":14,"temp":55.25,"vib":2.25,"bat":100,"coap_bytes":17}
+122926656|1|MTR|RX|6|14
+122926656|1|MTR|RF_RX|6|14|-90|2
+123060000|28|MTR|LINK|28|26|-79|153|705
+123060000|28|MTR|TX|28|10|NORMAL
+123150912|4|MTR|LINK|4|1|-90|259|387
+123150912|4|MTR|TX|4|18|NORMAL
+123182656|1|[FOG_INPUT] {"node":28,"seq":10,"temp":26.19,"vib":0.19,"bat":100,"coap_bytes":17}
+123182656|1|MTR|RX|28|10
+123182656|1|MTR|RF_RX|28|10|-90|4
+123211672|1|[FOG_INPUT] {"node":4,"seq":18,"temp":26.94,"vib":0.19,"bat":100,"coap_bytes":16}
+123211672|1|MTR|RX|4|18
+123211672|1|MTR|RF_RX|4|18|-90|1
+123421000|19|MTR|LINK|19|18|-78|138|556
+123421000|19|MTR|TX|19|16|NORMAL
+123435000|21|MTR|LINK|21|3|-71|145|401
+123435000|21|MTR|TX|21|15|NORMAL
+123482000|20|MTR|LINK|20|18|-83|146|564
+123482000|20|MTR|TX|20|16|NORMAL
+123482656|1|[FOG_INPUT] {"node":21,"seq":15,"temp":25.84,"vib":0.16,"bat":100,"coap_bytes":17}
+123482656|1|MTR|RX|21|15
+123482656|1|MTR|RF_RX|21|15|-86|2
+123493656|1|[FOG_INPUT] {"node":19,"seq":16,"temp":26.86,"vib":0.47,"bat":100,"coap_bytes":17}
+123493656|1|MTR|RX|19|16
+123493656|1|MTR|RF_RX|19|16|-91|2
+123542656|1|[FOG_INPUT] {"node":20,"seq":16,"temp":25.42,"vib":0.31,"bat":100,"coap_bytes":17}
+123542656|1|MTR|RX|20|16
+123542656|1|MTR|RF_RX|20|16|-91|2
+123743000|22|MTR|LINK|22|4|-72|145|441
+123743000|22|MTR|TX|22|16|NORMAL
+123783656|1|[FOG_INPUT] {"node":22,"seq":16,"temp":24.53,"vib":0.24,"bat":100,"coap_bytes":17}
+123783656|1|MTR|RX|22|16
+123783656|1|MTR|RF_RX|22|16|-90|2
+123908000|11|MTR|LINK|11|3|-71|137|393
+123908000|11|MTR|TX|11|15|NORMAL
+123959656|1|[FOG_INPUT] {"node":11,"seq":15,"temp":24.47,"vib":0.30,"bat":100,"coap_bytes":17}
+123959656|1|MTR|RX|11|15
+123959656|1|MTR|RF_RX|11|15|-86|2
+124144000|15|MTR|LINK|15|6|-71|128|552
+124144000|15|MTR|TX|15|12|NORMAL
+124229656|1|[FOG_INPUT] {"node":15,"seq":12,"temp":26.68,"vib":0.24,"bat":100,"coap_bytes":17}
+124229656|1|MTR|RX|15|12
+124229656|1|MTR|RF_RX|15|12|-90|3
+124622000|24|MTR|LINK|24|22|-82|145|582
+124622000|24|MTR|TX|24|13|NORMAL
+124704216|1|[FOG_INPUT] {"node":24,"seq":13,"temp":23.86,"vib":0.36,"bat":100,"coap_bytes":17}
+124704216|1|MTR|RX|24|13
+124704216|1|MTR|RF_RX|24|13|-90|3
+124751000|8|MTR|LINK|8|7|-78|137|511
+124751000|8|MTR|TX|8|17|NORMAL
+124827624|1|[FOG_INPUT] {"node":8,"seq":17,"temp":26.36,"vib":0.19,"bat":100,"coap_bytes":16}
+124827624|1|MTR|RX|8|17
+124827624|1|MTR|RF_RX|8|17|-91|2
+125637000|26|MTR|LINK|26|6|-71|128|552
+125637000|26|MTR|TX|26|13|NORMAL
+125647000|14|MTR|LINK|14|13|-76|141|541
+125647000|14|MTR|TX|14|14|NORMAL
+125705656|1|[FOG_INPUT] {"node":14,"seq":14,"temp":22.24,"vib":0.24,"bat":100,"coap_bytes":17}
+125705656|1|MTR|RX|14|14
+125705656|1|MTR|RF_RX|14|14|-77|3
+125747000|27|MTR|LINK|27|26|-76|150|702
+125747000|27|MTR|TX|27|10|NORMAL
+125874656|1|[FOG_INPUT] {"node":26,"seq":13,"temp":25.64,"vib":0.25,"bat":100,"coap_bytes":17}
+125874656|1|MTR|RX|26|13
+125874656|1|MTR|RF_RX|26|13|-90|3
+125912656|1|[FOG_INPUT] {"node":27,"seq":10,"temp":26.78,"vib":0.36,"bat":100,"coap_bytes":17}
+125912656|1|MTR|RX|27|10
+125912656|1|MTR|RF_RX|27|10|-90|4
+126233000|16|MTR|LINK|16|15|-81|153|705
+126233000|16|MTR|TX|16|10|NORMAL
+126264000|13|MTR|LINK|13|2|-88|140|396
+126264000|13|MTR|TX|13|16|NORMAL
+126297656|1|[FOG_INPUT] {"node":16,"seq":10,"temp":23.42,"vib":0.31,"bat":100,"coap_bytes":17}
+126297656|1|MTR|RX|16|10
+126297656|1|MTR|RF_RX|16|10|-90|4
+126319656|1|[FOG_INPUT] {"node":13,"seq":16,"temp":26.60,"vib":0.44,"bat":100,"coap_bytes":17}
+126319656|1|MTR|RX|13|16
+126319656|1|MTR|RF_RX|13|16|-77|2
+126371000|12|MTR|LINK|12|3|-78|147|403
+126371000|12|MTR|TX|12|14|NORMAL
+126433656|1|[FOG_INPUT] {"node":12,"seq":14,"temp":25.84,"vib":0.31,"bat":100,"coap_bytes":17}
+126433656|1|MTR|RX|12|14
+126433656|1|MTR|RF_RX|12|14|-86|2
+126449000|18|MTR|LINK|18|1|-91|196|324
+126449000|18|MTR|TX|18|19|NORMAL
+126493368|1|[FOG_INPUT] {"node":18,"seq":19,"temp":22.04,"vib":0.23,"bat":100,"coap_bytes":17}
+126493368|1|MTR|RX|18|19
+126493368|1|MTR|RF_RX|18|19|-91|1
+126901000|3|MTR|LINK|3|1|-86|128|256
+126901000|3|MTR|TX|3|18|NORMAL
+126921000|9|MTR|LINK|9|7|-83|144|518
+126921000|9|MTR|TX|9|16|NORMAL
+126947336|1|[FOG_INPUT] {"node":3,"seq":18,"temp":24.47,"vib":0.27,"bat":100,"coap_bytes":16}
+126947336|1|MTR|RX|3|18
+126947336|1|MTR|RF_RX|3|18|-86|1
+126954624|1|[FOG_INPUT] {"node":9,"seq":16,"temp":23.13,"vib":0.43,"bat":100,"coap_bytes":16}
+126954624|1|MTR|RX|9|16
+126954624|1|MTR|RF_RX|9|16|-91|2
+127000000|5|MTR|LINK|5|3|-88|166|437
+127000000|5|MTR|TX|5|17|WARNING
+127082656|1|[FOG_INPUT] {"node":5,"seq":17,"temp":47.20,"vib":2.78,"bat":100,"coap_bytes":17}
+127082656|1|MTR|RX|5|17
+127082656|1|MTR|RF_RX|5|17|-86|2
+127123000|25|MTR|LINK|25|22|-78|144|581
+127123000|25|MTR|TX|25|12|NORMAL
+127215656|1|[FOG_INPUT] {"node":25,"seq":12,"temp":26.15,"vib":0.26,"bat":100,"coap_bytes":17}
+127215656|1|MTR|RX|25|12
+127215656|1|MTR|RF_RX|25|12|-90|3
+127310000|17|MTR|LINK|17|15|-78|161|713
+127310000|17|MTR|TX|17|10|NORMAL
+127429656|1|[FOG_INPUT] {"node":17,"seq":10,"temp":25.38,"vib":0.43,"bat":100,"coap_bytes":17}
+127429656|1|MTR|RX|17|10
+127429656|1|MTR|RF_RX|17|10|-90|4
+127592000|23|MTR|LINK|23|22|-75|176|613
+127592000|23|MTR|TX|23|13|NORMAL
+127699656|1|[FOG_INPUT] {"node":23,"seq":13,"temp":23.90,"vib":0.33,"bat":100,"coap_bytes":17}
+127699656|1|MTR|RX|23|13
+127699656|1|MTR|RF_RX|23|13|-90|3
+127999000|10|MTR|LINK|10|7|-78|135|509
+127999000|10|MTR|TX|10|19|NORMAL
+128078656|1|[FOG_INPUT] {"node":10,"seq":19,"temp":22.18,"vib":0.38,"bat":100,"coap_bytes":17}
+128078656|1|MTR|RX|10|19
+128078656|1|MTR|RF_RX|10|19|-91|2
+128363000|7|MTR|LINK|7|1|-91|293|421
+128363000|7|MTR|TX|7|20|NORMAL
+128405304|1|[FOG_INPUT] {"node":7,"seq":20,"temp":26.30,"vib":0.18,"bat":99,"coap_bytes":15}
+128405304|1|MTR|RX|7|20
+128405304|1|MTR|RF_RX|7|20|-91|1
+128598000|6|MTR|LINK|6|4|-88|136|432
+128598000|6|MTR|TX|6|15|NORMAL
+128663624|1|[FOG_INPUT] {"node":6,"seq":15,"temp":24.57,"vib":0.44,"bat":100,"coap_bytes":16}
+128663624|1|MTR|RX|6|15
+128663624|1|MTR|RF_RX|6|15|-90|2
+129004000|4|MTR|LINK|4|1|-90|271|399
+129004000|4|MTR|TX|4|19|NORMAL
+129010000|28|MTR|LINK|28|26|-79|150|702
+129010000|28|MTR|TX|28|11|NORMAL
+129014336|1|[FOG_INPUT] {"node":4,"seq":19,"temp":24.71,"vib":0.18,"bat":100,"coap_bytes":16}
+129014336|1|MTR|RX|4|19
+129014336|1|MTR|RF_RX|4|19|-90|1
+129086656|1|[FOG_INPUT] {"node":28,"seq":11,"temp":23.53,"vib":0.21,"bat":100,"coap_bytes":17}
+129086656|1|MTR|RX|28|11
+129086656|1|MTR|RF_RX|28|11|-90|4
+129158000|2|MTR|LINK|2|1|-77|128|256
+129158000|2|MTR|TX|2|19|WARNING
+129185368|1|[FOG_INPUT] {"node":2,"seq":19,"temp":44.35,"vib":2.35,"bat":100,"coap_bytes":17}
+129185368|1|MTR|RX|2|19
+129185368|1|MTR|RF_RX|2|19|-77|1
+129237000|21|MTR|LINK|21|3|-71|143|399
+129237000|21|MTR|TX|21|16|NORMAL
+129282656|1|[FOG_INPUT] {"node":21,"seq":16,"temp":26.17,"vib":0.23,"bat":100,"coap_bytes":17}
+129282656|1|MTR|RX|21|16
+129282656|1|MTR|RF_RX|21|16|-86|2
+129295000|19|MTR|LINK|19|18|-78|137|555
+129295000|19|MTR|TX|19|17|NORMAL
+129382656|1|[FOG_INPUT] {"node":19,"seq":17,"temp":26.49,"vib":0.32,"bat":100,"coap_bytes":17}
+129382656|1|MTR|RX|19|17
+129382656|1|MTR|RF_RX|19|17|-91|2
+129416000|20|MTR|LINK|20|18|-83|144|562
+129416000|20|MTR|TX|20|17|NORMAL
+129420000|22|MTR|LINK|22|4|-72|137|433
+129420000|22|MTR|TX|22|17|NORMAL
+129511656|1|[FOG_INPUT] {"node":22,"seq":17,"temp":22.35,"vib":0.43,"bat":100,"coap_bytes":17}
+129511656|1|MTR|RX|22|17
+129511656|1|MTR|RF_RX|22|17|-90|2
+129528656|1|[FOG_INPUT] {"node":20,"seq":17,"temp":24.49,"vib":0.45,"bat":100,"coap_bytes":17}
+129528656|1|MTR|RX|20|17
+129528656|1|MTR|RF_RX|20|17|-91|2
+129868000|11|MTR|LINK|11|3|-71|136|392
+129868000|11|MTR|TX|11|16|NORMAL
+129934656|1|[FOG_INPUT] {"node":11,"seq":16,"temp":22.97,"vib":0.20,"bat":100,"coap_bytes":17}
+129934656|1|MTR|RX|11|16
+129934656|1|MTR|RF_RX|11|16|-86|2
+131024000|15|MTR|LINK|15|6|-71|128|552
+131024000|15|MTR|TX|15|13|CRITICAL
+131088000|8|MTR|LINK|8|7|-78|136|510
+131088000|8|MTR|TX|8|18|NORMAL
+131159624|1|[FOG_INPUT] {"node":8,"seq":18,"temp":22.59,"vib":0.41,"bat":100,"coap_bytes":16}
+131159624|1|MTR|RX|8|18
+131159624|1|MTR|RF_RX|8|18|-91|2
+131163312|1|[FOG_INPUT] {"node":15,"seq":13,"temp":38.64,"vib":7.51,"bat":100,"coap_bytes":18}
+131163312|1|MTR|RX|15|13
+131163312|1|MTR|RF_RX|15|13|-90|3
+131211000|27|MTR|LINK|27|26|-76|147|699
+131211000|27|MTR|TX|27|11|WARNING
+131333688|1|[FOG_INPUT] {"node":27,"seq":11,"temp":52.51,"vib":3.35,"bat":100,"coap_bytes":18}
+131333688|1|MTR|RX|27|11
+131333688|1|MTR|RF_RX|27|11|-90|4
+131400000|24|MTR|LINK|24|22|-82|143|580
+131400000|24|MTR|TX|24|14|WARNING
+131473688|1|[FOG_INPUT] {"node":24,"seq":14,"temp":51.57,"vib":2.05,"bat":100,"coap_bytes":18}
+131473688|1|MTR|RX|24|14
+131473688|1|MTR|RF_RX|24|14|-90|3
+132029000|13|MTR|LINK|13|2|-88|138|394
+132029000|13|MTR|TX|13|17|WARNING
+132113688|1|[FOG_INPUT] {"node":13,"seq":17,"temp":44.50,"vib":2.97,"bat":100,"coap_bytes":18}
+132113688|1|MTR|RX|13|17
+132113688|1|MTR|RF_RX|13|17|-77|2
+132151000|18|MTR|LINK|18|1|-91|237|365
+132151000|18|MTR|TX|18|20|NORMAL
+132167336|1|[FOG_INPUT] {"node":18,"seq":20,"temp":23.93,"vib":0.19,"bat":99,"coap_bytes":16}
+132167336|1|MTR|RX|18|20
+132167336|1|MTR|RF_RX|18|20|-91|1
+132303000|5|MTR|LINK|5|3|-88|162|433
+132303000|5|MTR|TX|5|18|NORMAL
+132337624|1|[FOG_INPUT] {"node":5,"seq":18,"temp":26.77,"vib":0.41,"bat":100,"coap_bytes":16}
+132337624|1|MTR|RX|5|18
+132337624|1|MTR|RF_RX|5|18|-86|2
+132460000|16|MTR|LINK|16|15|-81|150|702
+132460000|16|MTR|TX|16|11|NORMAL
+132497000|14|MTR|LINK|14|13|-76|139|539
+132497000|14|MTR|TX|14|15|NORMAL
+132571656|1|[FOG_INPUT] {"node":14,"seq":15,"temp":25.89,"vib":0.47,"bat":100,"coap_bytes":17}
+132571656|1|MTR|RX|14|15
+132571656|1|MTR|RF_RX|14|15|-77|3
+132647656|1|[FOG_INPUT] {"node":16,"seq":11,"temp":25.79,"vib":0.49,"bat":100,"coap_bytes":17}
+132647656|1|MTR|RX|16|11
+132647656|1|MTR|RF_RX|16|11|-90|4
+132682000|26|MTR|LINK|26|6|-71|128|552
+132682000|26|MTR|TX|26|14|WARNING
+132739688|1|[FOG_INPUT] {"node":26,"seq":14,"temp":50.42,"vib":2.52,"bat":100,"coap_bytes":18}
+132739688|1|MTR|RX|26|14
+132739688|1|MTR|RF_RX|26|14|-90|3
+132798000|25|MTR|LINK|25|22|-78|142|579
+132798000|25|MTR|TX|25|13|CRITICAL
+132903688|1|[FOG_INPUT] {"node":25,"seq":13,"temp":96.26,"vib":1.85,"bat":100,"coap_bytes":18}
+132903688|1|MTR|RX|25|13
+132903688|1|MTR|RF_RX|25|13|-90|3
+133075000|23|MTR|LINK|23|22|-75|171|608
+133075000|23|MTR|TX|23|14|NORMAL
+133113000|3|MTR|LINK|3|1|-86|128|256
+133113000|3|MTR|TX|3|19|NORMAL
+133139656|1|[FOG_INPUT] {"node":23,"seq":14,"temp":23.70,"vib":0.40,"bat":100,"coap_bytes":17}
+133139656|1|MTR|RX|23|14
+133139656|1|MTR|RF_RX|23|14|-90|3
+133154336|1|[FOG_INPUT] {"node":3,"seq":19,"temp":23.25,"vib":0.24,"bat":100,"coap_bytes":16}
+133154336|1|MTR|RX|3|19
+133154336|1|MTR|RF_RX|3|19|-86|1
+133169000|17|MTR|LINK|17|15|-78|157|709
+133169000|17|MTR|TX|17|11|NORMAL
+133294656|1|[FOG_INPUT] {"node":17,"seq":11,"temp":26.19,"vib":0.43,"bat":100,"coap_bytes":17}
+133294656|1|MTR|RX|17|11
+133294656|1|MTR|RF_RX|17|11|-90|4
+133419000|12|MTR|LINK|12|3|-78|145|401
+133419000|12|MTR|TX|12|15|NORMAL
+133469656|1|[FOG_INPUT] {"node":12,"seq":15,"temp":23.35,"vib":0.30,"bat":100,"coap_bytes":17}
+133469656|1|MTR|RX|12|15
+133469656|1|MTR|RF_RX|12|15|-86|2
+133542000|7|MTR|LINK|7|1|-91|261|389
+133542000|7|MTR|TX|7|21|NORMAL
+133560304|1|[FOG_INPUT] {"node":7,"seq":21,"temp":26.50,"vib":0.45,"bat":99,"coap_bytes":15}
+133560304|1|MTR|RX|7|21
+133560304|1|MTR|RF_RX|7|21|-91|1
+133611000|9|MTR|LINK|9|7|-83|142|516
+133611000|9|MTR|TX|9|17|CRITICAL
+133672656|1|[FOG_INPUT] {"node":9,"seq":17,"temp":38.34,"vib":6.83,"bat":100,"coap_bytes":17}
+133672656|1|MTR|RX|9|17
+133672656|1|MTR|RF_RX|9|17|-91|2
+134196000|6|MTR|LINK|6|4|-88|186|482
+134196000|6|MTR|TX|6|16|NORMAL
+134229624|1|[FOG_INPUT] {"node":6,"seq":16,"temp":24.46,"vib":0.30,"bat":100,"coap_bytes":16}
+134229624|1|MTR|RX|6|16
+134229624|1|MTR|RF_RX|6|16|-90|2
+134543000|4|MTR|LINK|4|1|-90|199|327
+134543000|4|MTR|TX|4|20|NORMAL
+134579304|1|[FOG_INPUT] {"node":4,"seq":20,"temp":26.32,"vib":0.45,"bat":99,"coap_bytes":15}
+134579304|1|MTR|RX|4|20
+134579304|1|MTR|RF_RX|4|20|-90|1
+134667000|2|MTR|LINK|2|1|-77|128|256
+134667000|2|MTR|TX|2|20|NORMAL
+134673304|1|[FOG_INPUT] {"node":2,"seq":20,"temp":26.51,"vib":0.23,"bat":99,"coap_bytes":15}
+134673304|1|MTR|RX|2|20
+134673304|1|MTR|RF_RX|2|20|-77|1
+134851000|10|MTR|LINK|10|7|-78|134|508
+134851000|10|MTR|TX|10|20|NORMAL
+134888624|1|[FOG_INPUT] {"node":10,"seq":20,"temp":26.98,"vib":0.41,"bat":99,"coap_bytes":16}
+134888624|1|MTR|RX|10|20
+134888624|1|MTR|RF_RX|10|20|-91|2
+135073000|11|MTR|LINK|11|3|-71|135|391
+135073000|11|MTR|TX|11|17|WARNING
+135136688|1|[FOG_INPUT] {"node":11,"seq":17,"temp":46.48,"vib":2.93,"bat":100,"coap_bytes":18}
+135136688|1|MTR|RX|11|17
+135136688|1|MTR|RF_RX|11|17|-86|2
+135356000|19|MTR|LINK|19|18|-78|136|515
+135356000|19|MTR|TX|19|18|NORMAL
+135408656|1|[FOG_INPUT] {"node":19,"seq":18,"temp":26.89,"vib":0.28,"bat":100,"coap_bytes":17}
+135408656|1|MTR|RX|19|18
+135408656|1|MTR|RF_RX|19|18|-91|2
+135594000|20|MTR|LINK|20|18|-83|142|521
+135594000|20|MTR|TX|20|18|NORMAL
+135652000|22|MTR|LINK|22|4|-72|133|468
+135652000|22|MTR|TX|22|18|NORMAL
+135699656|1|[FOG_INPUT] {"node":22,"seq":18,"temp":22.55,"vib":0.25,"bat":100,"coap_bytes":17}
+135699656|1|MTR|RX|22|18
+135699656|1|MTR|RF_RX|22|18|-90|2
+135713656|1|[FOG_INPUT] {"node":20,"seq":18,"temp":25.77,"vib":0.44,"bat":100,"coap_bytes":17}
+135713656|1|MTR|RX|20|18
+135713656|1|MTR|RF_RX|20|18|-91|2
+135721000|28|MTR|LINK|28|26|-79|147|699
+135721000|28|MTR|TX|28|12|NORMAL
+135792656|1|[FOG_INPUT] {"node":28,"seq":12,"temp":23.21,"vib":0.22,"bat":100,"coap_bytes":17}
+135792656|1|MTR|RX|28|12
+135792656|1|MTR|RF_RX|28|12|-90|4
+136327000|21|MTR|LINK|21|3|-71|141|397
+136327000|21|MTR|TX|21|17|WARNING
+136380688|1|[FOG_INPUT] {"node":21,"seq":17,"temp":47.88,"vib":2.54,"bat":100,"coap_bytes":18}
+136380688|1|MTR|RX|21|17
+136380688|1|MTR|RF_RX|21|17|-86|2
+137342000|15|MTR|LINK|15|6|-71|128|552
+137342000|15|MTR|TX|15|14|NORMAL
+137438656|1|[FOG_INPUT] {"node":15,"seq":14,"temp":26.19,"vib":0.21,"bat":100,"coap_bytes":17}
+137438656|1|MTR|RX|15|14
+137438656|1|MTR|RF_RX|15|14|-90|3
+137590000|8|MTR|LINK|8|7|-78|135|509
+137590000|8|MTR|TX|8|19|NORMAL
+137672624|1|[FOG_INPUT] {"node":8,"seq":19,"temp":26.06,"vib":0.39,"bat":100,"coap_bytes":16}
+137672624|1|MTR|RX|8|19
+137672624|1|MTR|RF_RX|8|19|-91|2
+137850000|24|MTR|LINK|24|22|-82|141|578
+137850000|24|MTR|TX|24|15|NORMAL
+137983656|1|[FOG_INPUT] {"node":24,"seq":15,"temp":22.10,"vib":0.39,"bat":100,"coap_bytes":17}
+137983656|1|MTR|RX|24|15
+137983656|1|MTR|RF_RX|24|15|-90|3
+138130000|26|MTR|LINK|26|6|-71|128|552
+138130000|26|MTR|TX|26|15|NORMAL
+138243656|1|[FOG_INPUT] {"node":26,"seq":15,"temp":25.91,"vib":0.19,"bat":100,"coap_bytes":17}
+138243656|1|MTR|RX|26|15
+138243656|1|MTR|RF_RX|26|15|-90|3
+138403000|27|MTR|LINK|27|26|-76|145|697
+138403000|27|MTR|TX|27|12|NORMAL
+138523656|1|[FOG_INPUT] {"node":27,"seq":12,"temp":26.17,"vib":0.40,"bat":100,"coap_bytes":17}
+138523656|1|MTR|RX|27|12
+138523656|1|MTR|RF_RX|27|12|-90|4
+138526000|25|MTR|LINK|25|22|-78|140|577
+138526000|25|MTR|TX|25|14|NORMAL
+138639656|1|[FOG_INPUT] {"node":25,"seq":14,"temp":25.43,"vib":0.49,"bat":100,"coap_bytes":17}
+138639656|1|MTR|RX|25|14
+138639656|1|MTR|RF_RX|25|14|-90|3
+138721000|18|MTR|LINK|18|1|-91|239|367
+138721000|18|MTR|TX|18|21|NORMAL
+138787336|1|[FOG_INPUT] {"node":18,"seq":21,"temp":24.97,"vib":0.40,"bat":99,"coap_bytes":16}
+138787336|1|MTR|RX|18|21
+138787336|1|MTR|RF_RX|18|21|-91|1
+138904000|23|MTR|LINK|23|22|-75|166|603
+138904000|23|MTR|TX|23|15|CRITICAL
+139026000|14|MTR|LINK|14|13|-76|137|537
+139026000|14|MTR|TX|14|16|NORMAL
+139071624|13|MTR|LINK|13|2|-88|136|392
+139071624|13|MTR|TX|13|18|NORMAL
+139078688|1|[FOG_INPUT] {"node":23,"seq":15,"temp":92.24,"vib":1.88,"bat":100,"coap_bytes":18}
+139078688|1|MTR|RX|23|15
+139078688|1|MTR|RF_RX|23|15|-90|3
+139094000|17|MTR|LINK|17|15|-78|154|706
+139094000|17|MTR|TX|17|12|NORMAL
+139123656|1|[FOG_INPUT] {"node":14,"seq":16,"temp":26.77,"vib":0.44,"bat":100,"coap_bytes":17}
+139123656|1|MTR|RX|14|16
+139123656|1|MTR|RF_RX|14|16|-77|3
+139181656|1|[FOG_INPUT] {"node":17,"seq":12,"temp":25.40,"vib":0.46,"bat":100,"coap_bytes":17}
+139181656|1|MTR|RX|17|12
+139181656|1|MTR|RF_RX|17|12|-90|4
+139225000|5|MTR|LINK|5|3|-88|158|429
+139225000|5|MTR|TX|5|19|NORMAL
+139247656|1|[FOG_INPUT] {"node":13,"seq":18,"temp":26.86,"vib":0.43,"bat":100,"coap_bytes":17}
+139247656|1|MTR|RX|13|18
+139247656|1|MTR|RF_RX|13|18|-77|2
+139296624|1|[FOG_INPUT] {"node":5,"seq":19,"temp":22.08,"vib":0.19,"bat":100,"coap_bytes":16}
+139296624|1|MTR|RX|5|19
+139296624|1|MTR|RF_RX|5|19|-86|2
+139334000|3|MTR|LINK|3|1|-86|128|256
+139334000|3|MTR|TX|3|20|CRITICAL
+139371336|1|[FOG_INPUT] {"node":3,"seq":20,"temp":41.73,"vib":7.64,"bat":99,"coap_bytes":16}
+139371336|1|MTR|RX|3|20
+139371336|1|MTR|RF_RX|3|20|-86|1
+139736000|16|MTR|LINK|16|15|-81|147|699
+139736000|16|MTR|TX|16|12|WARNING
+139837688|1|[FOG_INPUT] {"node":16,"seq":12,"temp":47.48,"vib":3.07,"bat":100,"coap_bytes":18}
+139837688|1|MTR|RX|16|12
+139837688|1|MTR|RF_RX|16|12|-90|4
+139909000|12|MTR|LINK|12|3|-78|143|399
+139909000|12|MTR|TX|12|16|NORMAL
+139934656|1|[FOG_INPUT] {"node":12,"seq":16,"temp":25.32,"vib":0.34,"bat":100,"coap_bytes":17}
+139934656|1|MTR|RX|12|16
+139934656|1|MTR|RF_RX|12|16|-86|2
+140148000|7|MTR|LINK|7|1|-91|247|375
+140148000|7|MTR|TX|7|22|NORMAL
+140149000|6|MTR|LINK|6|4|-88|153|488
+140149000|6|MTR|TX|6|17|NORMAL
+140158304|1|[FOG_INPUT] {"node":7,"seq":22,"temp":25.81,"vib":0.19,"bat":99,"coap_bytes":15}
+140158304|1|MTR|RX|7|22
+140158304|1|MTR|RF_RX|7|22|-91|1
+140176000|4|MTR|LINK|4|1|-90|226|354
+140176000|4|MTR|TX|4|21|NORMAL
+140198624|1|[FOG_INPUT] {"node":6,"seq":17,"temp":24.45,"vib":0.27,"bat":100,"coap_bytes":16}
+140198624|1|MTR|RX|6|17
+140198624|1|MTR|RF_RX|6|17|-90|2
+140228000|2|MTR|LINK|2|1|-77|128|256
+140228000|2|MTR|TX|2|21|NORMAL
+140243304|1|[FOG_INPUT] {"node":4,"seq":21,"temp":25.69,"vib":0.39,"bat":99,"coap_bytes":15}
+140243304|1|MTR|RX|4|21
+140243304|1|MTR|RF_RX|4|21|-90|1
+140268304|1|[FOG_INPUT] {"node":2,"seq":21,"temp":23.20,"vib":0.32,"bat":99,"coap_bytes":15}
+140268304|1|MTR|RX|2|21
+140268304|1|MTR|RF_RX|2|21|-77|1
+140381000|10|MTR|LINK|10|7|-78|133|507
+140381000|10|MTR|TX|10|21|NORMAL
+140453624|1|[FOG_INPUT] {"node":10,"seq":21,"temp":23.98,"vib":0.39,"bat":99,"coap_bytes":16}
+140453624|1|MTR|RX|10|21
+140453624|1|MTR|RF_RX|10|21|-91|2
+140483000|9|MTR|LINK|9|7|-83|140|514
+140483000|9|MTR|TX|9|18|NORMAL
+140487000|19|MTR|LINK|19|18|-78|135|514
+140487000|19|MTR|TX|19|19|NORMAL
+140544656|1|[FOG_INPUT] {"node":19,"seq":19,"temp":25.99,"vib":0.35,"bat":100,"coap_bytes":17}
+140544656|1|MTR|RX|19|19
+140544656|1|MTR|RF_RX|19|19|-91|2
+140570624|1|[FOG_INPUT] {"node":9,"seq":18,"temp":25.22,"vib":0.46,"bat":100,"coap_bytes":16}
+140570624|1|MTR|RX|9|18
+140570624|1|MTR|RF_RX|9|18|-91|2
+141478000|11|MTR|LINK|11|3|-71|134|390
+141478000|11|MTR|TX|11|18|NORMAL
+141488000|28|MTR|LINK|28|26|-79|145|697
+141488000|28|MTR|TX|28|13|NORMAL
+141524656|1|[FOG_INPUT] {"node":11,"seq":18,"temp":24.82,"vib":0.46,"bat":100,"coap_bytes":17}
+141524656|1|MTR|RX|11|18
+141524656|1|MTR|RF_RX|11|18|-86|2
+141610656|1|[FOG_INPUT] {"node":28,"seq":13,"temp":23.10,"vib":0.21,"bat":100,"coap_bytes":17}
+141610656|1|MTR|RX|28|13
+141610656|1|MTR|RF_RX|28|13|-90|4
+141939000|20|MTR|LINK|20|18|-83|140|519
+141939000|20|MTR|TX|20|19|CRITICAL
+141973688|1|[FOG_INPUT] {"node":20,"seq":19,"temp":36.80,"vib":7.84,"bat":100,"coap_bytes":18}
+141973688|1|MTR|RX|20|19
+141973688|1|MTR|RF_RX|20|19|-91|2
+142065000|22|MTR|LINK|22|4|-72|129|464
+142065000|22|MTR|TX|22|19|NORMAL
+142120656|1|[FOG_INPUT] {"node":22,"seq":19,"temp":25.00,"vib":0.45,"bat":100,"coap_bytes":17}
+142120656|1|MTR|RX|22|19
+142120656|1|MTR|RF_RX|22|19|-90|2
+142746000|15|MTR|LINK|15|6|-71|128|552
+142746000|15|MTR|TX|15|15|NORMAL
+142825656|1|[FOG_INPUT] {"node":15,"seq":15,"temp":25.99,"vib":0.24,"bat":100,"coap_bytes":17}
+142825656|1|MTR|RX|15|15
+142825656|1|MTR|RF_RX|15|15|-90|3
+142895000|21|MTR|LINK|21|3|-71|139|395
+142895000|21|MTR|TX|21|18|NORMAL
+142952656|1|[FOG_INPUT] {"node":21,"seq":18,"temp":22.50,"vib":0.34,"bat":100,"coap_bytes":17}
+142952656|1|MTR|RX|21|18
+142952656|1|MTR|RF_RX|21|18|-86|2
+143751000|25|MTR|LINK|25|22|-78|138|575
+143751000|25|MTR|TX|25|15|WARNING
+143839688|1|[FOG_INPUT] {"node":25,"seq":15,"temp":53.15,"vib":2.33,"bat":100,"coap_bytes":18}
+143839688|1|MTR|RX|25|15
+143839688|1|MTR|RF_RX|25|15|-90|3
+143951000|18|MTR|LINK|18|1|-91|241|369
+143951000|18|MTR|TX|18|22|NORMAL
+143984336|1|[FOG_INPUT] {"node":18,"seq":22,"temp":22.68,"vib":0.43,"bat":99,"coap_bytes":16}
+143984336|1|MTR|RX|18|22
+143984336|1|MTR|RF_RX|18|22|-91|1
+144184000|24|MTR|LINK|24|22|-82|139|576
+144184000|24|MTR|TX|24|16|NORMAL
+144235000|27|MTR|LINK|27|26|-76|143|695
+144235000|27|MTR|TX|27|13|NORMAL
+144289656|1|[FOG_INPUT] {"node":24,"seq":16,"temp":23.17,"vib":0.20,"bat":100,"coap_bytes":17}
+144289656|1|MTR|RX|24|16
+144289656|1|MTR|RF_RX|24|16|-90|3
+144311000|26|MTR|LINK|26|6|-71|128|552
+144311000|26|MTR|TX|26|16|NORMAL
+144401656|1|[FOG_INPUT] {"node":27,"seq":13,"temp":22.90,"vib":0.37,"bat":100,"coap_bytes":17}
+144401656|1|MTR|RX|27|13
+144401656|1|MTR|RF_RX|27|13|-90|4
+144443000|8|MTR|LINK|8|7|-78|134|508
+144443000|8|MTR|TX|8|20|NORMAL
+144576592|1|[FOG_INPUT] {"node":8,"seq":20,"temp":22.48,"vib":0.21,"bat":99,"coap_bytes":15}
+144576592|1|MTR|RX|8|20
+144576592|1|MTR|RF_RX|8|20|-91|2
+144595656|1|[FOG_INPUT] {"node":26,"seq":16,"temp":22.84,"vib":0.37,"bat":100,"coap_bytes":17}
+144595656|1|MTR|RX|26|16
+144595656|1|MTR|RF_RX|26|16|-90|3
+144607000|1|MTR|ENERGY|1|144295000|0|3500104|140794896|144295000
+144645736|26|MTR|ENERGY|26|144204736|0|482576|143722160|144204736
+144786000|23|MTR|LINK|23|22|-75|162|599
+144786000|23|MTR|TX|23|16|NORMAL
+144828656|1|[FOG_INPUT] {"node":23,"seq":16,"temp":23.38,"vib":0.43,"bat":100,"coap_bytes":17}
+144828656|1|MTR|RX|23|16
+144828656|1|MTR|RF_RX|23|16|-90|3
+144911368|23|MTR|ENERGY|23|144783368|0|194712|144588656|144783368
+145030000|13|MTR|LINK|13|2|-88|172|428
+145030000|13|MTR|TX|13|19|NORMAL
+145070656|1|[FOG_INPUT] {"node":13,"seq":19,"temp":23.03,"vib":0.46,"bat":100,"coap_bytes":17}
+145070656|1|MTR|RX|13|19
+145070656|1|MTR|RF_RX|13|19|-77|2
+145123112|13|MTR|ENERGY|13|144349112|0|389632|143959480|144349112
+145371000|12|MTR|LINK|12|3|-78|141|397
+145371000|12|MTR|TX|12|17|NORMAL
+145413656|1|[FOG_INPUT] {"node":12,"seq":17,"temp":26.51,"vib":0.21,"bat":100,"coap_bytes":17}
+145413656|1|MTR|RX|12|17
+145413656|1|MTR|RF_RX|12|17|-86|2
+145449000|14|MTR|LINK|14|13|-76|148|548
+145449000|14|MTR|TX|14|17|CRITICAL
+145496688|1|[FOG_INPUT] {"node":14,"seq":17,"temp":36.14,"vib":8.41,"bat":100,"coap_bytes":18}
+145496688|1|MTR|RX|14|17
+145496688|1|MTR|RF_RX|14|17|-77|3
+145524000|7|MTR|LINK|7|1|-91|227|355
+145524000|7|MTR|TX|7|23|WARNING
+145539336|1|[FOG_INPUT] {"node":7,"seq":23,"temp":47.87,"vib":2.86,"bat":99,"coap_bytes":16}
+145539336|1|MTR|RX|7|23
+145539336|1|MTR|RF_RX|7|23|-91|1
+145575368|14|MTR|ENERGY|14|144935368|0|154720|144780648|144935368
+145578568|7|MTR|ENERGY|7|145439568|0|1313480|144126088|145439568
+145630000|2|MTR|LINK|2|1|-77|128|256
+145630000|2|MTR|TX|2|22|NORMAL
+145636000|9|MTR|LINK|9|7|-83|138|512
+145636000|9|MTR|TX|9|19|NORMAL
+145670304|1|[FOG_INPUT] {"node":2,"seq":22,"temp":22.77,"vib":0.29,"bat":99,"coap_bytes":15}
+145670304|1|MTR|RX|2|22
+145670304|1|MTR|RF_RX|2|22|-77|1
+145679624|1|[FOG_INPUT] {"node":9,"seq":19,"temp":24.50,"vib":0.45,"bat":100,"coap_bytes":16}
+145679624|1|MTR|RX|9|19
+145679624|1|MTR|RF_RX|9|19|-91|2
+145692568|2|MTR|ENERGY|2|144757568|0|709960|144047608|144757568
+145852000|17|MTR|LINK|17|15|-78|151|703
+145852000|17|MTR|TX|17|13|NORMAL
+145906656|1|[FOG_INPUT] {"node":17,"seq":13,"temp":26.81,"vib":0.21,"bat":100,"coap_bytes":17}
+145906656|1|MTR|RX|17|13
+145906656|1|MTR|RF_RX|17|13|-90|4
+145985624|17|MTR|ENERGY|17|145734624|0|128216|145606408|145734624
+146079000|5|MTR|LINK|5|3|-88|155|411
+146079000|5|MTR|TX|5|20|NORMAL
+146136592|1|[FOG_INPUT] {"node":5,"seq":20,"temp":22.14,"vib":0.18,"bat":99,"coap_bytes":15}
+146136592|1|MTR|RX|5|20
+146136592|1|MTR|RF_RX|5|20|-86|2
+146174112|5|MTR|ENERGY|5|145238112|0|334664|144903448|145238112
+146193000|10|MTR|LINK|10|7|-78|132|506
+146193000|10|MTR|TX|10|22|NORMAL
+146260000|19|MTR|LINK|19|18|-78|134|513
+146260000|19|MTR|TX|19|20|NORMAL
+146261624|1|[FOG_INPUT] {"node":10,"seq":22,"temp":26.52,"vib":0.28,"bat":99,"coap_bytes":16}
+146261624|1|MTR|RX|10|22
+146261624|1|MTR|RF_RX|10|22|-91|2
+146314000|16|MTR|LINK|16|15|-81|145|697
+146314000|16|MTR|TX|16|13|NORMAL
+146316112|10|MTR|ENERGY|10|145739112|0|187912|145551200|145739112
+146379000|4|MTR|LINK|4|1|-90|224|352
+146379000|4|MTR|TX|4|22|WARNING
+146381624|1|[FOG_INPUT] {"node":19,"seq":20,"temp":26.36,"vib":0.25,"bat":99,"coap_bytes":16}
+146381624|1|MTR|RX|19|20
+146381624|1|MTR|RF_RX|19|20|-91|2
+146382000|3|MTR|LINK|3|1|-86|128|256
+146382000|3|MTR|TX|3|21|NORMAL
+146439112|19|MTR|ENERGY|19|145934112|0|164552|145769560|145934112
+146451304|1|[FOG_INPUT] {"node":3,"seq":21,"temp":26.74,"vib":0.18,"bat":99,"coap_bytes":15}
+146451304|1|MTR|RX|3|21
+146451304|1|MTR|RF_RX|3|21|-86|1
+146467568|3|MTR|ENERGY|3|145665568|0|1037640|144627928|145665568
+146655656|1|[FOG_INPUT] {"node":16,"seq":13,"temp":23.66,"vib":0.43,"bat":100,"coap_bytes":17}
+146655656|1|MTR|RX|16|13
+146655656|1|MTR|RF_RX|16|13|-90|4
+146675336|1|[FOG_INPUT] {"node":4,"seq":22,"temp":50.09,"vib":2.31,"bat":99,"coap_bytes":16}
+146675336|1|MTR|RX|4|22
+146675336|1|MTR|RF_RX|4|22|-90|1
+146706568|4|MTR|ENERGY|4|146676568|0|2737024|143939544|146676568
+146820624|16|MTR|ENERGY|16|145922624|0|172256|145750368|145922624
+146927000|6|MTR|LINK|6|4|-88|137|472
+146927000|6|MTR|TX|6|18|NORMAL
+146989624|1|[FOG_INPUT] {"node":6,"seq":18,"temp":23.48,"vib":0.42,"bat":100,"coap_bytes":16}
+146989624|1|MTR|RX|6|18
+146989624|1|MTR|RF_RX|6|18|-90|2
+147849000|11|MTR|LINK|11|3|-71|133|389
+147849000|11|MTR|TX|11|19|NORMAL
+147919656|1|[FOG_INPUT] {"node":11,"seq":19,"temp":24.04,"vib":0.22,"bat":100,"coap_bytes":17}
+147919656|1|MTR|RX|11|19
+147919656|1|MTR|RF_RX|11|19|-86|2
+147973112|11|MTR|ENERGY|11|147326112|0|163792|147162320|147326112
+148285000|28|MTR|LINK|28|26|-79|143|695
+148285000|28|MTR|TX|28|14|NORMAL
+148361000|15|MTR|LINK|15|6|-71|128|552
+148361000|15|MTR|TX|15|16|NORMAL
+148375656|1|[FOG_INPUT] {"node":28,"seq":14,"temp":25.17,"vib":0.21,"bat":100,"coap_bytes":17}
+148375656|1|MTR|RX|28|14
+148375656|1|MTR|RF_RX|28|14|-90|4
+148477624|28|MTR|ENERGY|28|147907624|0|137344|147770280|147907624
+148508656|1|[FOG_INPUT] {"node":15,"seq":16,"temp":26.74,"vib":0.19,"bat":100,"coap_bytes":17}
+148508656|1|MTR|RX|15|16
+148508656|1|MTR|RF_RX|15|16|-90|3
+148586368|15|MTR|ENERGY|15|147859368|0|488808|147370560|147859368
+148747000|22|MTR|LINK|22|4|-72|128|463
+148747000|22|MTR|TX|22|20|NORMAL
+148818624|1|[FOG_INPUT] {"node":22,"seq":20,"temp":24.16,"vib":0.21,"bat":99,"coap_bytes":16}
+148818624|1|MTR|RX|22|20
+148818624|1|MTR|RF_RX|22|20|-90|2
+148843000|20|MTR|LINK|20|18|-83|138|517
+148843000|20|MTR|TX|20|20|WARNING
+148858112|22|MTR|ENERGY|22|148095112|0|784824|147310288|148095112
+148865280|1|[FOG_INPUT] {"node":20,"seq":20,"temp":48.21,"vib":2.83,"bat":99,"coap_bytes":17}
+148865280|1|MTR|RX|20|20
+148865280|1|MTR|RF_RX|20|20|-91|2
+148931112|20|MTR|ENERGY|20|148425112|0|173992|148251120|148425112
+149074000|21|MTR|LINK|21|3|-71|137|393
+149074000|21|MTR|TX|21|19|NORMAL
+149113656|1|[FOG_INPUT] {"node":21,"seq":19,"temp":26.40,"vib":0.29,"bat":100,"coap_bytes":17}
+149113656|1|MTR|RX|21|19
+149113656|1|MTR|RF_RX|21|19|-86|2
+149167112|21|MTR|ENERGY|21|148422112|0|167592|148254520|148422112
+149936000|27|MTR|LINK|27|26|-76|141|693
+149936000|27|MTR|TX|27|14|CRITICAL
+150046688|1|[FOG_INPUT] {"node":27,"seq":14,"temp":90.81,"vib":2.32,"bat":100,"coap_bytes":18}
+150046688|1|MTR|RX|27|14
+150046688|1|MTR|RF_RX|27|14|-90|4
+150155624|27|MTR|ENERGY|27|149525624|0|137408|149388216|149525624
+150301000|26|MTR|LINK|26|6|-71|128|552
+150301000|26|MTR|TX|26|17|NORMAL
+150381000|18|MTR|LINK|18|1|-91|258|386
+150381000|18|MTR|TX|18|23|NORMAL
+150396336|1|[FOG_INPUT] {"node":18,"seq":23,"temp":25.28,"vib":0.31,"bat":99,"coap_bytes":16}
+150396336|1|MTR|RX|18|23
+150396336|1|MTR|RF_RX|18|23|-91|1
+150425568|18|MTR|ENERGY|18|149879568|0|992440|148887128|149879568
+150453656|1|[FOG_INPUT] {"node":26,"seq":17,"temp":25.72,"vib":0.37,"bat":100,"coap_bytes":17}
+150453656|1|MTR|RX|26|17
+150453656|1|MTR|RF_RX|26|17|-90|3
+150581000|25|MTR|LINK|25|22|-78|137|574
+150581000|25|MTR|TX|25|16|NORMAL
+150633656|1|[FOG_INPUT] {"node":25,"seq":16,"temp":23.76,"vib":0.41,"bat":100,"coap_bytes":17}
+150633656|1|MTR|RX|25|16
+150633656|1|MTR|RF_RX|25|16|-90|3
+150725368|25|MTR|ENERGY|25|150694368|0|152024|150542344|150694368
+151092000|13|MTR|LINK|13|2|-88|163|419
+151092000|13|MTR|TX|13|20|NORMAL
+151118000|8|MTR|LINK|8|7|-78|146|520
+151118000|8|MTR|TX|8|21|NORMAL
+151142624|1|[FOG_INPUT] {"node":13,"seq":20,"temp":24.21,"vib":0.36,"bat":99,"coap_bytes":16}
+151142624|1|MTR|RX|13|20
+151142624|1|MTR|RF_RX|13|20|-77|2
+151194592|1|[FOG_INPUT] {"node":8,"seq":21,"temp":23.09,"vib":0.29,"bat":99,"coap_bytes":15}
+151194592|1|MTR|RX|8|21
+151194592|1|MTR|RF_RX|8|21|-91|2
+151243000|24|MTR|LINK|24|22|-82|137|574
+151243000|24|MTR|TX|24|17|NORMAL
+151295112|8|MTR|ENERGY|8|150820112|0|184136|150635976|150820112
+151333656|1|[FOG_INPUT] {"node":24,"seq":17,"temp":24.05,"vib":0.38,"bat":100,"coap_bytes":17}
+151333656|1|MTR|RX|24|17
+151333656|1|MTR|RF_RX|24|17|-90|3
+151395368|24|MTR|ENERGY|24|151344368|0|173344|151171024|151344368
+151622000|14|MTR|LINK|14|13|-76|146|546
+151622000|14|MTR|TX|14|18|NORMAL
+151706656|1|[FOG_INPUT] {"node":14,"seq":18,"temp":24.14,"vib":0.39,"bat":100,"coap_bytes":17}
+151706656|1|MTR|RX|14|18
+151706656|1|MTR|RF_RX|14|18|-77|3
+151752000|9|MTR|LINK|9|7|-83|137|511
+151752000|9|MTR|TX|9|20|NORMAL
+151817000|23|MTR|LINK|23|22|-75|158|595
+151817000|23|MTR|TX|23|17|NORMAL
+151839000|10|MTR|LINK|10|7|-78|131|505
+151839000|10|MTR|TX|10|23|NORMAL
+151846000|5|MTR|LINK|5|3|-88|152|408
+151846000|5|MTR|TX|5|21|NORMAL
+151848000|12|MTR|LINK|12|3|-78|139|395
+151848000|12|MTR|TX|12|18|NORMAL
+151858592|1|[FOG_INPUT] {"node":9,"seq":20,"temp":26.22,"vib":0.47,"bat":99,"coap_bytes":15}
+151858592|1|MTR|RX|9|20
+151858592|1|MTR|RF_RX|9|20|-91|2
+151875656|1|[FOG_INPUT] {"node":23,"seq":17,"temp":22.24,"vib":0.17,"bat":100,"coap_bytes":17}
+151875656|1|MTR|RX|23|17
+151875656|1|MTR|RF_RX|23|17|-90|3
+151900112|9|MTR|ENERGY|9|151429112|0|174320|151254792|151429112
+151901592|1|[FOG_INPUT] {"node":5,"seq":21,"temp":23.44,"vib":0.35,"bat":99,"coap_bytes":15}
+151901592|1|MTR|RX|5|21
+151901592|1|MTR|RF_RX|5|21|-86|2
+151929656|1|[FOG_INPUT] {"node":12,"seq":18,"temp":25.67,"vib":0.34,"bat":100,"coap_bytes":17}
+151929656|1|MTR|RX|12|18
+151929656|1|MTR|RF_RX|12|18|-86|2
+152001624|1|[FOG_INPUT] {"node":10,"seq":23,"temp":23.32,"vib":0.33,"bat":99,"coap_bytes":16}
+152001624|1|MTR|RX|10|23
+152001624|1|MTR|RF_RX|10|23|-91|2
+152048112|12|MTR|ENERGY|12|151633112|0|166576|151466536|151633112
+152216000|17|MTR|LINK|17|15|-78|148|700
+152216000|17|MTR|TX|17|14|NORMAL
+152331656|1|[FOG_INPUT] {"node":17,"seq":14,"temp":22.29,"vib":0.21,"bat":100,"coap_bytes":17}
+152331656|1|MTR|RX|17|14
+152331656|1|MTR|RF_RX|17|14|-90|4
+152443000|2|MTR|LINK|2|1|-77|128|256
+152443000|2|MTR|TX|2|23|NORMAL
+152462304|1|[FOG_INPUT] {"node":2,"seq":23,"temp":26.12,"vib":0.21,"bat":99,"coap_bytes":15}
+152462304|1|MTR|RX|2|23
+152462304|1|MTR|RF_RX|2|23|-77|1
+152471000|7|MTR|LINK|7|1|-91|243|371
+152471000|7|MTR|TX|7|24|NORMAL
+152480304|1|[FOG_INPUT] {"node":7,"seq":24,"temp":26.38,"vib":0.21,"bat":99,"coap_bytes":15}
+152480304|1|MTR|RX|7|24
+152480304|1|MTR|RF_RX|7|24|-91|1
+152666000|19|MTR|LINK|19|18|-78|133|512
+152666000|19|MTR|TX|19|21|NORMAL
+152685624|1|[FOG_INPUT] {"node":19,"seq":21,"temp":25.91,"vib":0.28,"bat":99,"coap_bytes":16}
+152685624|1|MTR|RX|19|21
+152685624|1|MTR|RF_RX|19|21|-91|2
+152886000|4|MTR|LINK|4|1|-90|227|355
+152886000|4|MTR|TX|4|23|NORMAL
+152909304|1|[FOG_INPUT] {"node":4,"seq":23,"temp":25.10,"vib":0.31,"bat":99,"coap_bytes":15}
+152909304|1|MTR|RX|4|23
+152909304|1|MTR|RF_RX|4|23|-90|1
+153035000|11|MTR|LINK|11|3|-71|132|388
+153035000|11|MTR|TX|11|20|WARNING
+153080656|1|[FOG_INPUT] {"node":11,"seq":20,"temp":44.77,"vib":3.33,"bat":99,"coap_bytes":17}
+153080656|1|MTR|RX|11|20
+153080656|1|MTR|RF_RX|11|20|-86|2
+153093000|6|MTR|LINK|6|4|-88|131|466
+153093000|6|MTR|TX|6|19|NORMAL
+153164624|1|[FOG_INPUT] {"node":6,"seq":19,"temp":24.24,"vib":0.21,"bat":100,"coap_bytes":16}
+153164624|1|MTR|RX|6|19
+153164624|1|MTR|RF_RX|6|19|-90|2
+153237000|3|MTR|LINK|3|1|-86|128|256
+153237000|3|MTR|TX|3|22|CRITICAL
+153246112|6|MTR|ENERGY|6|152503112|0|1322232|151180880|152503112
+153249448|1|[FOG_INPUT] {"node":3,"seq":22,"temp":38.56,"vib":7.45,"bat":99,"coap_bytes":16}
+153249448|1|MTR|RX|3|22
+153249448|1|MTR|RF_RX|3|22|-86|1
+153483000|16|MTR|LINK|16|15|-81|143|695
+153483000|16|MTR|TX|16|14|NORMAL
+153574656|1|[FOG_INPUT] {"node":16,"seq":14,"temp":25.48,"vib":0.42,"bat":100,"coap_bytes":17}
+153574656|1|MTR|RX|16|14
+153574656|1|MTR|RF_RX|16|14|-90|4
+154603000|20|MTR|LINK|20|18|-83|137|516
+154603000|20|MTR|TX|20|21|NORMAL
+154641624|1|[FOG_INPUT] {"node":20,"seq":21,"temp":25.23,"vib":0.23,"bat":99,"coap_bytes":16}
+154641624|1|MTR|RX|20|21
+154641624|1|MTR|RF_RX|20|21|-91|2
+154821000|21|MTR|LINK|21|3|-71|136|392
+154821000|21|MTR|TX|21|20|WARNING
+154883656|1|[FOG_INPUT] {"node":21,"seq":20,"temp":51.86,"vib":2.37,"bat":99,"coap_bytes":17}
+154883656|1|MTR|RX|21|20
+154883656|1|MTR|RF_RX|21|20|-86|2
+155066000|15|MTR|LINK|15|6|-71|128|552
+155066000|15|MTR|TX|15|17|WARNING
+155097688|1|[FOG_INPUT] {"node":15,"seq":17,"temp":49.25,"vib":2.39,"bat":100,"coap_bytes":18}
+155097688|1|MTR|RX|15|17
+155097688|1|MTR|RF_RX|15|17|-90|3
+155396000|28|MTR|LINK|28|26|-79|141|693
+155396000|28|MTR|TX|28|15|NORMAL
+155449000|22|MTR|LINK|22|4|-72|128|463
+155449000|22|MTR|TX|22|21|NORMAL
+155474656|1|[FOG_INPUT] {"node":28,"seq":15,"temp":25.76,"vib":0.30,"bat":100,"coap_bytes":17}
+155474656|1|MTR|RX|28|15
+155474656|1|MTR|RF_RX|28|15|-90|4
+155527624|1|[FOG_INPUT] {"node":22,"seq":21,"temp":25.96,"vib":0.19,"bat":99,"coap_bytes":16}
+155527624|1|MTR|RX|22|21
+155527624|1|MTR|RF_RX|22|21|-90|2
+155818000|18|MTR|LINK|18|1|-91|222|350
+155818000|18|MTR|TX|18|24|CRITICAL
+155871368|1|[FOG_INPUT] {"node":18,"seq":24,"temp":95.17,"vib":2.22,"bat":99,"coap_bytes":17}
+155871368|1|MTR|RX|18|24
+155871368|1|MTR|RF_RX|18|24|-91|1
+155904000|25|MTR|LINK|25|22|-78|136|599
+155904000|25|MTR|TX|25|17|NORMAL
+156021656|1|[FOG_INPUT] {"node":25,"seq":17,"temp":23.58,"vib":0.36,"bat":100,"coap_bytes":17}
+156021656|1|MTR|RX|25|17
+156021656|1|MTR|RF_RX|25|17|-90|3
+156227000|27|MTR|LINK|27|26|-76|139|691
+156227000|27|MTR|TX|27|15|WARNING
+156332000|8|MTR|LINK|8|7|-78|144|518
+156332000|8|MTR|TX|8|22|NORMAL
+156342688|1|[FOG_INPUT] {"node":27,"seq":15,"temp":53.12,"vib":2.83,"bat":100,"coap_bytes":18}
+156342688|1|MTR|RX|27|15
+156342688|1|MTR|RF_RX|27|15|-90|4
+156388592|1|[FOG_INPUT] {"node":8,"seq":22,"temp":24.30,"vib":0.43,"bat":99,"coap_bytes":15}
+156388592|1|MTR|RX|8|22
+156388592|1|MTR|RF_RX|8|22|-91|2
+156746000|13|MTR|LINK|13|2|-88|155|411
+156746000|13|MTR|TX|13|21|NORMAL
+156800624|1|[FOG_INPUT] {"node":13,"seq":21,"temp":22.65,"vib":0.49,"bat":99,"coap_bytes":16}
+156800624|1|MTR|RX|13|21
+156800624|1|MTR|RF_RX|13|21|-77|2
+156899000|24|MTR|LINK|24|22|-82|136|599
+156899000|24|MTR|TX|24|18|NORMAL
+156963656|1|[FOG_INPUT] {"node":24,"seq":18,"temp":26.14,"vib":0.38,"bat":100,"coap_bytes":17}
+156963656|1|MTR|RX|24|18
+156963656|1|MTR|RF_RX|24|18|-90|3
+157370000|12|MTR|LINK|12|3|-78|137|393
+157370000|12|MTR|TX|12|19|NORMAL
+157413656|1|[FOG_INPUT] {"node":12,"seq":19,"temp":25.93,"vib":0.38,"bat":100,"coap_bytes":17}
+157413656|1|MTR|RX|12|19
+157413656|1|MTR|RF_RX|12|19|-86|2
+157429000|26|MTR|LINK|26|6|-71|128|552
+157429000|26|MTR|TX|26|18|WARNING
+157549000|23|MTR|LINK|23|22|-75|155|618
+157549000|23|MTR|TX|23|18|NORMAL
+157604656|1|[FOG_INPUT] {"node":23,"seq":18,"temp":26.10,"vib":0.42,"bat":100,"coap_bytes":17}
+157604656|1|MTR|RX|23|18
+157604656|1|MTR|RF_RX|23|18|-90|3
+157643688|1|[FOG_INPUT] {"node":26,"seq":18,"temp":52.45,"vib":3.21,"bat":100,"coap_bytes":18}
+157643688|1|MTR|RX|26|18
+157643688|1|MTR|RF_RX|26|18|-90|3
+157707000|9|MTR|LINK|9|7|-83|136|510
+157707000|9|MTR|TX|9|21|NORMAL
+157765592|1|[FOG_INPUT] {"node":9,"seq":21,"temp":25.51,"vib":0.37,"bat":99,"coap_bytes":15}
+157765592|1|MTR|RX|9|21
+157765592|1|MTR|RF_RX|9|21|-91|2
+157940000|5|MTR|LINK|5|3|-88|175|431
+157940000|5|MTR|TX|5|22|NORMAL
+157943000|14|MTR|LINK|14|13|-76|144|555
+157943000|14|MTR|TX|14|19|NORMAL
+157997656|1|[FOG_INPUT] {"node":14,"seq":19,"temp":26.22,"vib":0.34,"bat":100,"coap_bytes":17}
+157997656|1|MTR|RX|14|19
+157997656|1|MTR|RF_RX|14|19|-77|3
+158011592|1|[FOG_INPUT] {"node":5,"seq":22,"temp":23.75,"vib":0.15,"bat":99,"coap_bytes":15}
+158011592|1|MTR|RX|5|22
+158011592|1|MTR|RF_RX|5|22|-86|2
+158059000|4|MTR|LINK|4|1|-90|173|301
+158059000|4|MTR|TX|4|24|NORMAL
+158099304|1|[FOG_INPUT] {"node":4,"seq":24,"temp":24.73,"vib":0.41,"bat":99,"coap_bytes":15}
+158099304|1|MTR|RX|4|24
+158099304|1|MTR|RF_RX|4|24|-90|1
+158142000|2|MTR|LINK|2|1|-77|128|256
+158142000|2|MTR|TX|2|24|NORMAL
+158184304|1|[FOG_INPUT] {"node":2,"seq":24,"temp":26.11,"vib":0.35,"bat":99,"coap_bytes":15}
+158184304|1|MTR|RX|2|24
+158184304|1|MTR|RF_RX|2|24|-77|1
+158580000|10|MTR|LINK|10|7|-78|130|504
+158580000|10|MTR|TX|10|24|NORMAL
+158612624|1|[FOG_INPUT] {"node":10,"seq":24,"temp":26.14,"vib":0.16,"bat":99,"coap_bytes":16}
+158612624|1|MTR|RX|10|24
+158612624|1|MTR|RF_RX|10|24|-91|2
+158665000|17|MTR|LINK|17|15|-78|146|698
+158665000|17|MTR|TX|17|15|NORMAL
+158670000|7|MTR|LINK|7|1|-91|201|329
+158670000|7|MTR|TX|7|25|CRITICAL
+158708336|1|[FOG_INPUT] {"node":7,"seq":25,"temp":40.10,"vib":7.69,"bat":99,"coap_bytes":16}
+158708336|1|MTR|RX|7|25
+158708336|1|MTR|RF_RX|7|25|-91|1
+158799656|1|[FOG_INPUT] {"node":17,"seq":15,"temp":26.39,"vib":0.17,"bat":100,"coap_bytes":17}
+158799656|1|MTR|RX|17|15
+158799656|1|MTR|RF_RX|17|15|-90|4
+159095000|11|MTR|LINK|11|3|-71|131|387
+159095000|11|MTR|TX|11|21|WARNING
+159150656|1|[FOG_INPUT] {"node":11,"seq":21,"temp":53.51,"vib":3.22,"bat":99,"coap_bytes":17}
+159150656|1|MTR|RX|11|21
+159150656|1|MTR|RF_RX|11|21|-86|2
+159234000|3|MTR|LINK|3|1|-86|128|256
+159234000|3|MTR|TX|3|23|NORMAL
+159240304|1|[FOG_INPUT] {"node":3,"seq":23,"temp":25.82,"vib":0.16,"bat":99,"coap_bytes":15}
+159240304|1|MTR|RX|3|23
+159240304|1|MTR|RF_RX|3|23|-86|1
+159263000|19|MTR|LINK|19|18|-78|132|511
+159263000|19|MTR|TX|19|22|NORMAL
+159327624|1|[FOG_INPUT] {"node":19,"seq":22,"temp":25.48,"vib":0.24,"bat":99,"coap_bytes":16}
+159327624|1|MTR|RX|19|22
+159327624|1|MTR|RF_RX|19|22|-91|2
+159422000|16|MTR|LINK|16|15|-81|141|693
+159422000|16|MTR|TX|16|15|NORMAL
+159510656|1|[FOG_INPUT] {"node":16,"seq":15,"temp":23.18,"vib":0.18,"bat":100,"coap_bytes":17}
+159510656|1|MTR|RX|16|15
+159510656|1|MTR|RF_RX|16|15|-90|4
+159520000|6|MTR|LINK|6|4|-88|138|473
+159520000|6|MTR|TX|6|20|WARNING
+159608624|1|[FOG_INPUT] {"node":6,"seq":20,"temp":44.47,"vib":3.18,"bat":99,"coap_bytes":16}
+159608624|1|MTR|RX|6|20
+159608624|1|MTR|RF_RX|6|20|-90|2
+160292000|21|MTR|LINK|21|3|-71|135|391
+160292000|21|MTR|TX|21|21|NORMAL
+160340624|1|[FOG_INPUT] {"node":21,"seq":21,"temp":25.28,"vib":0.17,"bat":99,"coap_bytes":16}
+160340624|1|MTR|RX|21|21
+160340624|1|MTR|RF_RX|21|21|-86|2
+160929000|22|MTR|LINK|22|4|-72|128|463
+160929000|22|MTR|TX|22|22|NORMAL
+160969624|1|[FOG_INPUT] {"node":22,"seq":22,"temp":23.75,"vib":0.33,"bat":99,"coap_bytes":16}
+160969624|1|MTR|RX|22|22
+160969624|1|MTR|RF_RX|22|22|-90|2
+161547000|28|MTR|LINK|28|26|-79|139|691
+161547000|28|MTR|TX|28|16|WARNING
+161579000|20|MTR|LINK|20|18|-83|136|515
+161579000|20|MTR|TX|20|22|NORMAL
+161621624|1|[FOG_INPUT] {"node":20,"seq":22,"temp":22.51,"vib":0.16,"bat":99,"coap_bytes":16}
+161621624|1|MTR|RX|20|22
+161621624|1|MTR|RF_RX|20|22|-91|2
+161735688|1|[FOG_INPUT] {"node":28,"seq":16,"temp":54.35,"vib":2.67,"bat":100,"coap_bytes":18}
+161735688|1|MTR|RX|28|16
+161735688|1|MTR|RF_RX|28|16|-90|4
+161787000|15|MTR|LINK|15|6|-71|128|600
+161787000|15|MTR|TX|15|18|NORMAL
+161795000|18|MTR|LINK|18|1|-91|229|357
+161795000|18|MTR|TX|18|25|WARNING
+161834368|1|[FOG_INPUT] {"node":18,"seq":25,"temp":49.27,"vib":2.28,"bat":99,"coap_bytes":17}
+161834368|1|MTR|RX|18|25
+161834368|1|MTR|RF_RX|18|25|-91|1
+161914656|1|[FOG_INPUT] {"node":15,"seq":18,"temp":25.91,"vib":0.42,"bat":100,"coap_bytes":17}
+161914656|1|MTR|RX|15|18
+161914656|1|MTR|RF_RX|15|18|-90|3
+162033000|25|MTR|LINK|25|22|-78|135|598
+162033000|25|MTR|TX|25|18|NORMAL
+162101656|1|[FOG_INPUT] {"node":25,"seq":18,"temp":24.32,"vib":0.43,"bat":100,"coap_bytes":17}
+162101656|1|MTR|RX|25|18
+162101656|1|MTR|RF_RX|25|18|-90|3
+162268000|13|MTR|LINK|13|2|-88|149|405
+162268000|13|MTR|TX|13|22|NORMAL
+162308624|1|[FOG_INPUT] {"node":13,"seq":22,"temp":26.36,"vib":0.17,"bat":99,"coap_bytes":16}
+162308624|1|MTR|RX|13|22
+162308624|1|MTR|RF_RX|13|22|-77|2
+162607000|24|MTR|LINK|24|22|-82|135|598
+162607000|24|MTR|TX|24|19|NORMAL
+162676656|1|[FOG_INPUT] {"node":24,"seq":19,"temp":25.15,"vib":0.30,"bat":100,"coap_bytes":17}
+162676656|1|MTR|RX|24|19
+162676656|1|MTR|RF_RX|24|19|-90|3
+162720000|27|MTR|LINK|27|26|-76|137|689
+162720000|27|MTR|TX|27|16|NORMAL
+162777656|1|[FOG_INPUT] {"node":27,"seq":16,"temp":23.27,"vib":0.29,"bat":100,"coap_bytes":17}
+162777656|1|MTR|RX|27|16
+162777656|1|MTR|RF_RX|27|16|-90|4
+162880000|12|MTR|LINK|12|3|-78|136|392
+162880000|12|MTR|TX|12|20|NORMAL
+162950624|1|[FOG_INPUT] {"node":12,"seq":20,"temp":25.61,"vib":0.21,"bat":99,"coap_bytes":16}
+162950624|1|MTR|RX|12|20
+162950624|1|MTR|RF_RX|12|20|-86|2
+163078000|8|MTR|LINK|8|7|-78|142|516
+163078000|8|MTR|TX|8|23|NORMAL
+163135592|1|[FOG_INPUT] {"node":8,"seq":23,"temp":26.29,"vib":0.26,"bat":99,"coap_bytes":15}
+163135592|1|MTR|RX|8|23
+163135592|1|MTR|RF_RX|8|23|-91|2
+163346000|26|MTR|LINK|26|6|-71|137|609
+163346000|26|MTR|TX|26|19|NORMAL
+163412568|1|[FOG_INPUT] {"node":26,"seq":19,"temp":23.41,"vib":0.46,"bat":100,"coap_bytes":17}
+163412568|1|MTR|RX|26|19
+163412568|1|MTR|RF_RX|26|19|-90|3
+163870000|5|MTR|LINK|5|3|-88|170|426
+163870000|5|MTR|TX|5|23|NORMAL
+163943592|1|[FOG_INPUT] {"node":5,"seq":23,"temp":25.76,"vib":0.19,"bat":99,"coap_bytes":15}
+163943592|1|MTR|RX|5|23
+163943592|1|MTR|RF_RX|5|23|-86|2
+164105000|14|MTR|LINK|14|13|-76|142|553
+164105000|14|MTR|TX|14|20|NORMAL
+164136624|1|[FOG_INPUT] {"node":14,"seq":20,"temp":26.85,"vib":0.35,"bat":99,"coap_bytes":16}
+164136624|1|MTR|RX|14|20
+164136624|1|MTR|RF_RX|14|20|-77|3
+164551000|23|MTR|LINK|23|22|-75|152|615
+164551000|23|MTR|TX|23|19|NORMAL
+164571000|19|MTR|LINK|19|18|-78|131|510
+164571000|19|MTR|TX|19|23|WARNING
+164604656|1|[FOG_INPUT] {"node":23,"seq":19,"temp":24.64,"vib":0.15,"bat":100,"coap_bytes":17}
+164604656|1|MTR|RX|23|19
+164604656|1|MTR|RF_RX|23|19|-90|3
+164643000|9|MTR|LINK|9|7|-83|135|509
+164643000|9|MTR|TX|9|22|NORMAL
+164649656|1|[FOG_INPUT] {"node":19,"seq":23,"temp":52.81,"vib":3.49,"bat":99,"coap_bytes":17}
+164649656|1|MTR|RX|19|23
+164649656|1|MTR|RF_RX|19|23|-91|2
+164701592|1|[FOG_INPUT] {"node":9,"seq":22,"temp":22.03,"vib":0.35,"bat":99,"coap_bytes":15}
+164701592|1|MTR|RX|9|22
+164701592|1|MTR|RF_RX|9|22|-91|2
+164712000|17|MTR|LINK|17|15|-78|144|696
+164712000|17|MTR|TX|17|16|NORMAL
+164807000|10|MTR|LINK|10|7|-78|129|503
+164807000|10|MTR|TX|10|25|NORMAL
+164810656|1|[FOG_INPUT] {"node":17,"seq":16,"temp":25.71,"vib":0.44,"bat":100,"coap_bytes":17}
+164810656|1|MTR|RX|17|16
+164810656|1|MTR|RF_RX|17|16|-90|4
+164854624|1|[FOG_INPUT] {"node":10,"seq":25,"temp":24.05,"vib":0.15,"bat":99,"coap_bytes":16}
+164854624|1|MTR|RX|10|25
+164854624|1|MTR|RF_RX|10|25|-91|2
+164948000|2|MTR|LINK|2|1|-77|128|256
+164948000|2|MTR|TX|2|25|NORMAL
+164956304|1|[FOG_INPUT] {"node":2,"seq":25,"temp":23.79,"vib":0.32,"bat":99,"coap_bytes":15}
+164956304|1|MTR|RX|2|25
+164956304|1|MTR|RF_RX|2|25|-77|1
+164992000|4|MTR|LINK|4|1|-90|153|281
+164992000|4|MTR|TX|4|25|NORMAL
+165031304|1|[FOG_INPUT] {"node":4,"seq":25,"temp":26.38,"vib":0.49,"bat":99,"coap_bytes":15}
+165031304|1|MTR|RX|4|25
+165031304|1|MTR|RF_RX|4|25|-90|1
+165072000|7|MTR|LINK|7|1|-91|240|368
+165072000|7|MTR|TX|7|26|NORMAL
+165081304|1|[FOG_INPUT] {"node":7,"seq":26,"temp":24.94,"vib":0.30,"bat":99,"coap_bytes":15}
+165081304|1|MTR|RX|7|26
+165081304|1|MTR|RF_RX|7|26|-91|1
+165401000|16|MTR|LINK|16|15|-81|139|691
+165401000|16|MTR|TX|16|16|NORMAL
+165497656|1|[FOG_INPUT] {"node":16,"seq":16,"temp":24.60,"vib":0.30,"bat":100,"coap_bytes":17}
+165497656|1|MTR|RX|16|16
+165497656|1|MTR|RF_RX|16|16|-90|4
+165714000|3|MTR|LINK|3|1|-86|128|256
+165714000|3|MTR|TX|3|24|NORMAL
+165750304|1|[FOG_INPUT] {"node":3,"seq":24,"temp":24.61,"vib":0.30,"bat":99,"coap_bytes":15}
+165750304|1|MTR|RX|3|24
+165750304|1|MTR|RF_RX|3|24|-86|1
+165873000|11|MTR|LINK|11|3|-71|130|386
+165873000|11|MTR|TX|11|22|NORMAL
+165903624|1|[FOG_INPUT] {"node":11,"seq":22,"temp":23.78,"vib":0.41,"bat":99,"coap_bytes":16}
+165903624|1|MTR|RX|11|22
+165903624|1|MTR|RF_RX|11|22|-86|2
+166166000|21|MTR|LINK|21|3|-71|134|390
+166166000|21|MTR|TX|21|22|NORMAL
+166206624|1|[FOG_INPUT] {"node":21,"seq":22,"temp":26.77,"vib":0.17,"bat":99,"coap_bytes":16}
+166206624|1|MTR|RX|21|22
+166206624|1|MTR|RF_RX|21|22|-86|2
+166636000|6|MTR|LINK|6|4|-88|164|499
+166636000|6|MTR|TX|6|21|NORMAL
+166676000|22|MTR|LINK|22|4|-72|128|463
+166676000|22|MTR|TX|22|23|NORMAL
+166722592|1|[FOG_INPUT] {"node":6,"seq":21,"temp":22.80,"vib":0.34,"bat":99,"coap_bytes":15}
+166722592|1|MTR|RX|6|21
+166722592|1|MTR|RF_RX|6|21|-90|2
+166750736|1|[FOG_INPUT] {"node":22,"seq":23,"temp":24.98,"vib":0.33,"bat":99,"coap_bytes":16}
+166750736|1|MTR|RX|22|23
+166750736|1|MTR|RF_RX|22|23|-90|2
+167351000|18|MTR|LINK|18|1|-91|221|349
+167351000|18|MTR|TX|18|26|NORMAL
+167372336|1|[FOG_INPUT] {"node":18,"seq":26,"temp":24.50,"vib":0.31,"bat":99,"coap_bytes":16}
+167372336|1|MTR|RX|18|26
+167372336|1|MTR|RF_RX|18|26|-91|1
+167978000|27|MTR|LINK|27|26|-76|136|688
+167978000|27|MTR|TX|27|17|NORMAL
+168014000|12|MTR|LINK|12|3|-78|148|404
+168014000|12|MTR|TX|12|21|NORMAL
+168076624|1|[FOG_INPUT] {"node":12,"seq":21,"temp":22.43,"vib":0.39,"bat":99,"coap_bytes":16}
+168076624|1|MTR|RX|12|21
+168076624|1|MTR|RF_RX|12|21|-86|2
+168123656|1|[FOG_INPUT] {"node":27,"seq":17,"temp":25.81,"vib":0.38,"bat":100,"coap_bytes":17}
+168123656|1|MTR|RX|27|17
+168123656|1|MTR|RF_RX|27|17|-90|4
+168286000|28|MTR|LINK|28|26|-79|137|689
+168286000|28|MTR|TX|28|17|NORMAL
+168404656|1|[FOG_INPUT] {"node":28,"seq":17,"temp":24.61,"vib":0.33,"bat":100,"coap_bytes":17}
+168404656|1|MTR|RX|28|17
+168404656|1|MTR|RF_RX|28|17|-90|4
+168438000|25|MTR|LINK|25|22|-78|134|597
+168438000|25|MTR|TX|25|19|NORMAL
+168526000|15|MTR|LINK|15|6|-71|128|600
+168526000|15|MTR|TX|15|19|NORMAL
+168550000|20|MTR|LINK|20|18|-83|135|514
+168550000|20|MTR|TX|20|23|NORMAL
+168563656|1|[FOG_INPUT] {"node":25,"seq":19,"temp":26.10,"vib":0.44,"bat":100,"coap_bytes":17}
+168563656|1|MTR|RX|25|19
+168563656|1|MTR|RF_RX|25|19|-90|3
+168605656|1|[FOG_INPUT] {"node":15,"seq":19,"temp":24.75,"vib":0.37,"bat":100,"coap_bytes":17}
+168605656|1|MTR|RX|15|19
+168605656|1|MTR|RF_RX|15|19|-90|3
+168640624|1|[FOG_INPUT] {"node":20,"seq":23,"temp":25.46,"vib":0.26,"bat":99,"coap_bytes":16}
+168640624|1|MTR|RX|20|23
+168640624|1|MTR|RF_RX|20|23|-91|2
+168855000|13|MTR|LINK|13|2|-88|144|400
+168855000|13|MTR|TX|13|23|NORMAL
+168902624|1|[FOG_INPUT] {"node":13,"seq":23,"temp":26.15,"vib":0.40,"bat":99,"coap_bytes":16}
+168902624|1|MTR|RX|13|23
+168902624|1|MTR|RF_RX|13|23|-77|2
+169129000|26|MTR|LINK|26|6|-71|134|606
+169129000|26|MTR|TX|26|20|WARNING
+169144000|24|MTR|LINK|24|22|-82|134|597
+169144000|24|MTR|TX|24|20|NORMAL
+169200656|1|[FOG_INPUT] {"node":26,"seq":20,"temp":44.65,"vib":2.26,"bat":99,"coap_bytes":17}
+169200656|1|MTR|RX|26|20
+169200656|1|MTR|RF_RX|26|20|-90|3
+169218624|1|[FOG_INPUT] {"node":24,"seq":20,"temp":23.59,"vib":0.36,"bat":99,"coap_bytes":16}
+169218624|1|MTR|RX|24|20
+169218624|1|MTR|RF_RX|24|20|-90|3
+169691000|19|MTR|LINK|19|18|-78|130|509
+169691000|19|MTR|TX|19|24|NORMAL
+169703000|14|MTR|LINK|14|13|-76|140|551
+169703000|14|MTR|TX|14|21|NORMAL
+169776624|1|[FOG_INPUT] {"node":14,"seq":21,"temp":26.54,"vib":0.15,"bat":99,"coap_bytes":16}
+169776624|1|MTR|RX|14|21
+169776624|1|MTR|RF_RX|14|21|-77|3
+169780248|1|[FOG_INPUT] {"node":19,"seq":24,"temp":23.70,"vib":0.29,"bat":99,"coap_bytes":16}
+169780248|1|MTR|RX|19|24
+169780248|1|MTR|RF_RX|19|24|-91|2
+169822000|23|MTR|LINK|23|22|-75|149|612
+169822000|23|MTR|TX|23|20|NORMAL
+169881624|1|[FOG_INPUT] {"node":23,"seq":20,"temp":24.53,"vib":0.40,"bat":99,"coap_bytes":16}
+169881624|1|MTR|RX|23|20
+169881624|1|MTR|RF_RX|23|20|-90|3
+169952000|8|MTR|LINK|8|7|-78|140|514
+169952000|8|MTR|TX|8|24|NORMAL
+170010592|1|[FOG_INPUT] {"node":8,"seq":24,"temp":23.88,"vib":0.38,"bat":99,"coap_bytes":15}
+170010592|1|MTR|RX|8|24
+170010592|1|MTR|RF_RX|8|24|-91|2
+170070000|2|MTR|LINK|2|1|-77|128|256
+170070000|2|MTR|TX|2|26|CRITICAL
+170080336|1|[FOG_INPUT] {"node":2,"seq":26,"temp":96.06,"vib":2.34,"bat":99,"coap_bytes":16}
+170080336|1|MTR|RX|2|26
+170080336|1|MTR|RF_RX|2|26|-77|1
+170790000|10|MTR|LINK|10|7|-78|128|502
+170790000|10|MTR|TX|10|26|NORMAL
+170841624|1|[FOG_INPUT] {"node":10,"seq":26,"temp":26.08,"vib":0.22,"bat":99,"coap_bytes":16}
+170841624|1|MTR|RX|10|26
+170841624|1|MTR|RF_RX|10|26|-91|2
+170850000|9|MTR|LINK|9|7|-83|134|508
+170850000|9|MTR|TX|9|23|NORMAL
+170909000|7|MTR|LINK|7|1|-91|219|347
+170909000|7|MTR|TX|7|27|NORMAL
+170940592|1|[FOG_INPUT] {"node":9,"seq":23,"temp":24.38,"vib":0.33,"bat":99,"coap_bytes":15}
+170940592|1|MTR|RX|9|23
+170940592|1|MTR|RF_RX|9|23|-91|2
+170950304|1|[FOG_INPUT] {"node":7,"seq":27,"temp":23.16,"vib":0.18,"bat":99,"coap_bytes":15}
+170950304|1|MTR|RX|7|27
+170950304|1|MTR|RF_RX|7|27|-91|1
+170975000|4|MTR|LINK|4|1|-90|158|286
+170975000|4|MTR|TX|4|26|NORMAL
+170986000|5|MTR|LINK|5|3|-88|165|421
+170986000|5|MTR|TX|5|24|WARNING
+170991304|1|[FOG_INPUT] {"node":4,"seq":26,"temp":22.67,"vib":0.28,"bat":99,"coap_bytes":15}
+170991304|1|MTR|RX|4|26
+170991304|1|MTR|RF_RX|4|26|-90|1
+171252624|1|[FOG_INPUT] {"node":5,"seq":24,"temp":52.14,"vib":3.06,"bat":99,"coap_bytes":16}
+171252624|1|MTR|RX|5|24
+171252624|1|MTR|RF_RX|5|24|-86|2
+171466000|11|MTR|LINK|11|3|-71|129|385
+171466000|11|MTR|TX|11|23|NORMAL
+171515000|3|MTR|LINK|3|1|-86|128|256
+171515000|3|MTR|TX|3|25|NORMAL
+171530624|1|[FOG_INPUT] {"node":11,"seq":23,"temp":22.50,"vib":0.29,"bat":99,"coap_bytes":16}
+171530624|1|MTR|RX|11|23
+171530624|1|MTR|RF_RX|11|23|-86|2
+171538304|1|[FOG_INPUT] {"node":3,"seq":25,"temp":25.65,"vib":0.28,"bat":99,"coap_bytes":15}
+171538304|1|MTR|RX|3|25
+171538304|1|MTR|RF_RX|3|25|-86|1
+171745000|21|MTR|LINK|21|3|-71|133|389
+171745000|21|MTR|TX|21|23|NORMAL
+171811624|1|[FOG_INPUT] {"node":21,"seq":23,"temp":23.08,"vib":0.28,"bat":99,"coap_bytes":16}
+171811624|1|MTR|RX|21|23
+171811624|1|MTR|RF_RX|21|23|-86|2
+171849000|17|MTR|LINK|17|15|-78|142|694
+171849000|17|MTR|TX|17|17|NORMAL
+171934656|1|[FOG_INPUT] {"node":17,"seq":17,"temp":24.26,"vib":0.37,"bat":100,"coap_bytes":17}
+171934656|1|MTR|RX|17|17
+171934656|1|MTR|RF_RX|17|17|-90|4
+172155000|22|MTR|LINK|22|4|-72|128|463
+172155000|22|MTR|TX|22|24|WARNING
+172204656|1|[FOG_INPUT] {"node":22,"seq":24,"temp":44.00,"vib":2.34,"bat":99,"coap_bytes":17}
+172204656|1|MTR|RX|22|24
+172204656|1|MTR|RF_RX|22|24|-90|2
+172260000|16|MTR|LINK|16|15|-81|137|689
+172260000|16|MTR|TX|16|17|NORMAL
+172393656|1|[FOG_INPUT] {"node":16,"seq":17,"temp":22.52,"vib":0.41,"bat":100,"coap_bytes":17}
+172393656|1|MTR|RX|16|17
+172393656|1|MTR|RF_RX|16|17|-90|4
+173627000|6|MTR|LINK|6|4|-88|143|478
+173627000|6|MTR|TX|6|22|NORMAL
+173677592|1|[FOG_INPUT] {"node":6,"seq":22,"temp":24.49,"vib":0.40,"bat":99,"coap_bytes":15}
+173677592|1|MTR|RX|6|22
+173677592|1|MTR|RF_RX|6|22|-90|2
+173980000|25|MTR|LINK|25|22|-78|133|596
+173980000|25|MTR|TX|25|20|NORMAL
+174071624|1|[FOG_INPUT] {"node":25,"seq":20,"temp":24.12,"vib":0.23,"bat":99,"coap_bytes":16}
+174071624|1|MTR|RX|25|20
+174071624|1|MTR|RF_RX|25|20|-90|3
+174115000|18|MTR|LINK|18|1|-91|220|348
+174115000|18|MTR|TX|18|27|NORMAL
+174141000|12|MTR|LINK|12|3|-78|146|402
+174141000|12|MTR|TX|12|22|NORMAL
+174143336|1|[FOG_INPUT] {"node":18,"seq":27,"temp":24.44,"vib":0.45,"bat":99,"coap_bytes":16}
+174143336|1|MTR|RX|18|27
+174143336|1|MTR|RF_RX|18|27|-91|1
+174178624|1|[FOG_INPUT] {"node":12,"seq":22,"temp":22.62,"vib":0.32,"bat":99,"coap_bytes":16}
+174178624|1|MTR|RX|12|22
+174178624|1|MTR|RF_RX|12|22|-86|2
+174262000|20|MTR|LINK|20|18|-83|134|513
+174262000|20|MTR|TX|20|24|NORMAL
+174315624|1|[FOG_INPUT] {"node":20,"seq":24,"temp":22.11,"vib":0.23,"bat":99,"coap_bytes":16}
+174315624|1|MTR|RX|20|24
+174315624|1|MTR|RF_RX|20|24|-91|2
+174592000|15|MTR|LINK|15|6|-71|128|600
+174592000|15|MTR|TX|15|20|NORMAL
+174679624|1|[FOG_INPUT] {"node":15,"seq":20,"temp":24.37,"vib":0.39,"bat":99,"coap_bytes":16}
+174679624|1|MTR|RX|15|20
+174679624|1|MTR|RF_RX|15|20|-90|3
+174984000|13|MTR|LINK|13|2|-88|140|396
+174984000|13|MTR|TX|13|24|NORMAL
+175037624|1|[FOG_INPUT] {"node":13,"seq":24,"temp":24.13,"vib":0.17,"bat":99,"coap_bytes":16}
+175037624|1|MTR|RX|13|24
+175037624|1|MTR|RF_RX|13|24|-77|2
+175077000|24|MTR|LINK|24|22|-82|133|596
+175077000|24|MTR|TX|24|21|NORMAL
+175091000|27|MTR|LINK|27|26|-76|135|740
+175091000|27|MTR|TX|27|18|NORMAL
+175178624|1|[FOG_INPUT] {"node":24,"seq":21,"temp":24.05,"vib":0.28,"bat":99,"coap_bytes":16}
+175178624|1|MTR|RX|24|21
+175178624|1|MTR|RF_RX|24|21|-90|3
+175208656|1|[FOG_INPUT] {"node":27,"seq":18,"temp":23.24,"vib":0.38,"bat":100,"coap_bytes":17}
+175208656|1|MTR|RX|27|18
+175208656|1|MTR|RF_RX|27|18|-90|4
+175250000|14|MTR|LINK|14|13|-76|138|549
+175250000|14|MTR|TX|14|22|NORMAL
+175331624|1|[FOG_INPUT] {"node":14,"seq":22,"temp":24.14,"vib":0.15,"bat":99,"coap_bytes":16}
+175331624|1|MTR|RX|14|22
+175331624|1|MTR|RF_RX|14|22|-77|3
+175391000|28|MTR|LINK|28|26|-79|136|741
+175391000|28|MTR|TX|28|18|NORMAL
+175524656|1|[FOG_INPUT] {"node":28,"seq":18,"temp":26.35,"vib":0.40,"bat":100,"coap_bytes":17}
+175524656|1|MTR|RX|28|18
+175524656|1|MTR|RF_RX|28|18|-90|4
+175885000|19|MTR|LINK|19|18|-78|129|508
+175885000|19|MTR|TX|19|25|NORMAL
+175925624|1|[FOG_INPUT] {"node":19,"seq":25,"temp":24.71,"vib":0.33,"bat":99,"coap_bytes":16}
+175925624|1|MTR|RX|19|25
+175925624|1|MTR|RF_RX|19|25|-91|2
+176199000|23|MTR|LINK|23|22|-75|146|609
+176199000|23|MTR|TX|23|21|NORMAL
+176252000|8|MTR|LINK|8|7|-78|138|512
+176252000|8|MTR|TX|8|25|NORMAL
+176295000|26|MTR|LINK|26|6|-71|131|603
+176295000|26|MTR|TX|26|21|WARNING
+176297624|1|[FOG_INPUT] {"node":23,"seq":21,"temp":23.88,"vib":0.20,"bat":99,"coap_bytes":16}
+176297624|1|MTR|RX|23|21
+176297624|1|MTR|RF_RX|23|21|-90|3
+176322592|1|[FOG_INPUT] {"node":8,"seq":25,"temp":23.64,"vib":0.19,"bat":99,"coap_bytes":15}
+176322592|1|MTR|RX|8|25
+176322592|1|MTR|RF_RX|8|25|-91|2
+176337568|1|[FOG_INPUT] {"node":26,"seq":21,"temp":52.10,"vib":3.37,"bat":99,"coap_bytes":17}
+176337568|1|MTR|RX|26|21
+176337568|1|MTR|RF_RX|26|21|-90|3
+176614000|2|MTR|LINK|2|1|-77|128|256
+176614000|2|MTR|TX|2|27|NORMAL
+176641304|1|[FOG_INPUT] {"node":2,"seq":27,"temp":25.60,"vib":0.28,"bat":99,"coap_bytes":15}
+176641304|1|MTR|RX|2|27
+176641304|1|MTR|RF_RX|2|27|-77|1
+176862000|9|MTR|LINK|9|7|-83|133|507
+176862000|9|MTR|TX|9|24|NORMAL
+176894000|4|MTR|LINK|4|1|-90|157|285
+176894000|4|MTR|TX|4|27|NORMAL
+176922304|1|[FOG_INPUT] {"node":4,"seq":27,"temp":24.60,"vib":0.44,"bat":99,"coap_bytes":15}
+176922304|1|MTR|RX|4|27
+176922304|1|MTR|RF_RX|4|27|-90|1
+176968592|1|[FOG_INPUT] {"node":9,"seq":24,"temp":22.21,"vib":0.40,"bat":99,"coap_bytes":15}
+176968592|1|MTR|RX|9|24
+176968592|1|MTR|RF_RX|9|24|-91|2
+176990000|21|MTR|LINK|21|3|-71|132|388
+176990000|21|MTR|TX|21|24|NORMAL
+177093624|1|[FOG_INPUT] {"node":21,"seq":24,"temp":23.31,"vib":0.22,"bat":99,"coap_bytes":16}
+177093624|1|MTR|RX|21|24
+177093624|1|MTR|RF_RX|21|24|-86|2
+177173000|11|MTR|LINK|11|3|-71|128|384
+177173000|11|MTR|TX|11|24|NORMAL
+177191624|1|[FOG_INPUT] {"node":11,"seq":24,"temp":25.31,"vib":0.43,"bat":99,"coap_bytes":16}
+177191624|1|MTR|RX|11|24
+177191624|1|MTR|RF_RX|11|24|-86|2
+177225000|3|MTR|LINK|3|1|-86|150|278
+177225000|3|MTR|TX|3|26|NORMAL
+177258304|1|[FOG_INPUT] {"node":3,"seq":26,"temp":23.88,"vib":0.34,"bat":99,"coap_bytes":15}
+177258304|1|MTR|RX|3|26
+177258304|1|MTR|RF_RX|3|26|-86|1
+177446000|10|MTR|LINK|10|7|-78|128|502
+177446000|10|MTR|TX|10|27|NORMAL
+177483624|1|[FOG_INPUT] {"node":10,"seq":27,"temp":25.26,"vib":0.33,"bat":99,"coap_bytes":16}
+177483624|1|MTR|RX|10|27
+177483624|1|MTR|RF_RX|10|27|-91|2
+177502000|7|MTR|LINK|7|1|-91|278|406
+177502000|7|MTR|TX|7|28|NORMAL
+177512304|1|[FOG_INPUT] {"node":7,"seq":28,"temp":24.40,"vib":0.38,"bat":99,"coap_bytes":15}
+177512304|1|MTR|RX|7|28
+177512304|1|MTR|RF_RX|7|28|-91|1
+177623624|1|[FOG_INPUT] {"node":12,"seq":22,"temp":22.62,"vib":0.32,"bat":99,"coap_bytes":16}
+177623624|1|MTR|RX|12|22
+177623624|1|MTR|RF_RX|12|22|-86|2
+177968000|5|MTR|LINK|5|3|-88|161|417
+177968000|5|MTR|TX|5|25|NORMAL
+178012592|1|[FOG_INPUT] {"node":5,"seq":25,"temp":24.55,"vib":0.21,"bat":99,"coap_bytes":15}
+178012592|1|MTR|RX|5|25
+178012592|1|MTR|RF_RX|5|25|-86|2
+178120000|22|MTR|LINK|22|4|-72|128|463
+178120000|22|MTR|TX|22|25|NORMAL
+178186624|1|[FOG_INPUT] {"node":22,"seq":25,"temp":25.13,"vib":0.49,"bat":99,"coap_bytes":16}
+178186624|1|MTR|RX|22|25
+178186624|1|MTR|RF_RX|22|25|-90|2
+178420000|16|MTR|LINK|16|15|-81|136|688
+178420000|16|MTR|TX|16|18|NORMAL
+178492656|1|[FOG_INPUT] {"node":16,"seq":18,"temp":24.03,"vib":0.16,"bat":100,"coap_bytes":17}
+178492656|1|MTR|RX|16|18
+178492656|1|MTR|RF_RX|16|18|-90|4
+178538000|17|MTR|LINK|17|15|-78|140|692
+178538000|17|MTR|TX|17|18|NORMAL
+178674656|1|[FOG_INPUT] {"node":17,"seq":18,"temp":23.67,"vib":0.25,"bat":100,"coap_bytes":17}
+178674656|1|MTR|RX|17|18
+178674656|1|MTR|RF_RX|17|18|-90|4
+178985000|6|MTR|LINK|6|4|-88|133|468
+178985000|6|MTR|TX|6|23|NORMAL
+179027592|1|[FOG_INPUT] {"node":6,"seq":23,"temp":23.87,"vib":0.38,"bat":99,"coap_bytes":15}
+179027592|1|MTR|RX|6|23
+179027592|1|MTR|RF_RX|6|23|-90|2
+179378000|1|MTR|ENERGY|1|179066000|0|4502912|174563088|179066000
+TEST OK
+Test ended at simulation time: 180097000
