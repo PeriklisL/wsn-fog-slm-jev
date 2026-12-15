@@ -32,9 +32,9 @@
 \definecolor{accentred}{RGB}{192,57,43}
 \definecolor{accentblue}{RGB}{41,128,185}
 
-\title[SLM + JEV σε WSN/Fog]{Έξυπνη Ενδιάμεση Αποθήκευση και Συγκέντρωση Δεδομένων WSN στην Άκρη του Δικτύου (SLM + JEV)}
-\subtitle{Προαιρετική Εργασία Μαθήματος «Δίκτυα ΙΙ» (Θέμα 3) --- 2026--2027}
-\author[Περικλής κ.ά.]{Περικλής [Επώνυμο] \and [Όνομα Συμφοιτητή/τριας]}
+\title[SLM + JEV σε WSN/Fog (30' Παρουσίαση)]{Σχεδιασμός και Υλοποίηση Πλαισίου Έξυπνης Ενδιάμεσης Αποθήκευσης και Συγκέντρωσης Δεδομένων WSN στην Άκρη του Δικτύου με Συνδυασμό Μικρών Γλωσσικών Μοντέλων (SLM) και Μοντέλων Αποφάσεων JEV}
+\subtitle{Προαιρετική Εργασία Μαθήματος «Δίκτυα ΙΙ» (Θέμα 3) --- Ακαδημαϊκό Έτος 2026--2027}
+\author[Περικλής κ.ά.]{Περικλής [Επώνυμο] (ΑΜ: [XXXX]) \and [Όνομα Συμφοιτητή/τριας] (ΑΜ: [XXXX])}
 \institute[]{Εργαστήριο Δικτύων Επικοινωνιών \& Ασύρματων Δικτύων Αισθητήρων}
 \date{Ιανουάριος 2027}
 
@@ -48,59 +48,179 @@
 \end{frame}
 
 % ----------------------------------------------------------------------------
-% Slide 2: Outline
+% Slide 2: Outline & 30-Minute Schedule
 % ----------------------------------------------------------------------------
-\begin{frame}{Δομή Παρουσίασης}
-  \tableofcontents
+\begin{frame}{Δομή \& Χρονοδιάγραμμα Αναλυτικής Παρουσίασης ($\ge 30$ Λεπτά)}
+  \begin{columns}[T]
+    \begin{column}{0.54\textwidth}
+      \footnotesize
+      \tableofcontents
+    \end{column}
+    \begin{column}{0.43\textwidth}
+      \begin{block}{\footnotesize Κατανομή Χρόνου Εξέτασης}
+        \scriptsize
+        \begin{itemize}
+          \item \textbf{00'--05':} Κίνητρο, Πρόβλημα \& Υποθέσεις
+          \item \textbf{05'--08':} Πρωτόκολλα WSN \& Σημασιολογική VoI
+          \item \textbf{08'--11':} Αρχιτεκτονική \& Κώδικας C Contiki-NG
+          \item \textbf{11'--15':} Υβριδικό SLM (\texttt{Qwen2.5-0.5B}) \& Cooldown Fix
+          \item \textbf{15'--18':} Μοντέλο JEV \& Live Cloud Pipeline
+          \item \textbf{18'--23':} Μεθοδολογία \& Αποτελέσματα 5 Seeds
+          \item \textbf{23'--28':} Εργοστάσια Ray-Tracing MRM ($1.000$ \& $10.000\text{ m}^2$)
+          \item \textbf{28'--34':} Εγκυρότητα, Live Demo \& Συμπεράσματα
+        \end{itemize}
+      \end{block}
+    \end{column}
+  \end{columns}
 \end{frame}
 
 % ============================================================================
-\section{Πρόβλημα \& Κίνητρο}
+\section{1. Κίνητρο, Πρόβλημα \& Ερευνητικές Υποθέσεις}
 % ============================================================================
-\begin{frame}{Το Δίλημμα των Βιομηχανικών WSNs στην Άκρη του Δικτύου}
+
+% Slide 3
+\begin{frame}{Βιομηχανικά Ασύρματα Δίκτυα Αισθητήρων (IIoT / LLNs)}
   \begin{columns}[T]
-    \begin{column}{0.48\textwidth}
-      \begin{alertblock}{1. Νεφοκεντρική Προσέγγιση (Send-All)}
+    \begin{column}{0.50\textwidth}
+      \begin{block}{Χαρακτηριστικά Πεδίου Αίσθησης}
+        \footnotesize
         \begin{itemize}
-          \item Δεκάδες κόμβοι WSN εκπέμπουν συνεχώς τηλεμετρία (CoAP / 6LoWPAN / RPL).
-          \item $>80\%$ των μετρήσεων είναι επαναλαμβανόμενες τιμές ρουτίνας.
-          \item \textbf{Πρόβλημα:} Κορεσμός ζεύξης επιστροφής (backhaul) \& καθυστέρηση WAN.
+          \item Δεκάδες κόμβοι χαμηλής ισχύος (motes) επιτηρούν κρίσιμο μηχανολογικό εξοπλισμό (θερμοκρασία, κραδασμούς εδράνων, μπαταρία).
+          \item \textbf{Αυστηροί Περιορισμοί:} Μέγιστο πλαίσιο PHY $127\text{ B}$ (IEEE 802.15.4), $250\text{ kbps}$, περιορισμένη RAM/CPU και τροφοδοσία μπαταρίας.
+          \item \textbf{Δρομολόγηση Πολλαπλών Αλμάτων:} Δενδροειδείς τοπολογίες RPL προς μία κεντρική πύλη συνόρων (Border Router / Sink).
         \end{itemize}
-      \end{alertblock}
+      \end{block}
     \end{column}
-    \begin{column}{0.48\textwidth}
-      \begin{alertblock}{2. Αδιάκριτο Edge AI (Always-SLM)}
+    \begin{column}{0.47\textwidth}
+      \begin{alertblock}{Το Φαινόμενο της Πλεονασματικότητας}
+        \footnotesize
         \begin{itemize}
-          \item Τοποθέτηση Small Language Model (SLM) στον κόμβο ομίχλης (Fog Node).
-          \item Εξαγωγή συμπεράσματος σε CPU: $\approx 1.0$--$1.5\text{ s}$ ανά πακέτο!
-          \item \textbf{Πρόβλημα:} Με ρυθμό αφίξεων $\approx 3\text{ pkts/s}$, ο κόμβος Fog καταρρέει ($\rho = \lambda/\mu > 3.3$)!
+          \item Σε κανονική λειτουργία εργοστασίου, \textbf{$>85\%$ των δειγμάτων} αποτελούν στάσιμες τιμές ρουτίνας (π.χ. $23$--$26^\circ\text{C}$, $0.20$--$0.40\text{ g}$).
+          \item Μόλις \textbf{$7\%$--$15\%$} της ροής περιέχει ουσιαστικές αποκλίσεις (\texttt{WARNING}) ή έκτακτους κινδύνους (\texttt{CRITICAL}: υπερθέρμανση $>82^\circ\text{C}$ ή μηχανικό σοκ $>5.5\text{ g}$).
         \end{itemize}
       \end{alertblock}
     \end{column}
   \end{columns}
+\end{frame}
 
-  \vspace{0.35cm}
-  \begin{exampleblock}{Ο Στόχος μας (Υβριδικό Agentic AI: SLM + JEV)}
-    Σύζευξη ενός τοπικού κβαντισμένου SLM (\texttt{Qwen2.5-0.5B Q4\_K\_M}) με το μοντέλο αποφάσεων \textbf{Joint Energy-Value (JEV)} για ταυτόχρονη ελαχιστοποίηση κίνησης backhaul, ενέργειας Fog και καθυστέρησης κρίσιμων συναγερμών.
+% Slide 4
+\begin{frame}{Το Διττό Δίλημμα: Νεφοκεντρικό Cloud έναντι Αδιάκριτου SLM}
+  \begin{columns}[T]
+    \begin{column}{0.48\textwidth}
+      \begin{alertblock}{1. Νεφοκεντρική Προσέγγιση (\texttt{Send-All})}
+        \footnotesize
+        \begin{itemize}
+          \item Αδιάκριτη προώθηση κάθε πακέτου WSN στο απομακρυσμένο Cloud.
+          \item Σπατάλη εύρους ζώνης ζεύξης κορμού (backhaul uplink) για μεταφορά θορύβου ρουτίνας.
+          \item Μεταβλητή καθυστέρηση WAN \& αυξημένο τηλεπικοινωνιακό κόστος.
+        \end{itemize}
+      \end{alertblock}
+    \end{column}
+    \begin{column}{0.48\textwidth}
+      \begin{alertblock}{2. Αδιάκριτο Edge AI (\texttt{Always-SLM})}
+        \footnotesize
+        \begin{itemize}
+          \item Κλήση τοπικού SLM σε \emph{κάθε} εισερχόμενο πακέτο στον κόμβο Fog.
+          \item Χρόνος inference σε CPU (\texttt{0.5B Q4\_K\_M}): $\text{p50} \approx 1{,}450\text{ ms}$ ανά πακέτο ($\mu \approx 0.69\text{ pkt/s}$).
+          \item Ρυθμός άφιξης 15 κόμβων: $\lambda \approx 2.33\text{ pkt/s}$ ($\Delta t \approx 430\text{ ms}$) $\Rightarrow \mathbf{\rho = \lambda/\mu \approx 3.37 > 1}$ (\textbf{αστάθεια ουράς \& ενεργειακός κορεσμός!}).
+        \end{itemize}
+      \end{alertblock}
+    \end{column}
+  \end{columns}
+  \vspace{0.2cm}
+  \begin{exampleblock}{\footnotesize Η Κεντρική Ιδέα μας: Υβριδικός Πράκτορας Δύο Ταχυτήτων (SLM + JEV)}
+    \footnotesize Ταχύτατη στατιστική πύλη καινοτομίας ($0.07\text{ ms}$) + επιλεκτική ενεργοποίηση τοπικού \texttt{Qwen2.5-0.5B} + πολυκριτηριακός βελτιστοποιητής αποφάσεων \textbf{Joint Energy-Value (JEV)}.
+  \end{exampleblock}
+\end{frame}
+
+% Slide 5
+\begin{frame}{Ερευνητικές Υποθέσεις \& Τεχνικές Συνεισφορές}
+  \footnotesize
+  \begin{block}{Ερευνητικές Υποθέσεις προς Πειραματική Επαλήθευση}
+    \begin{itemize}
+      \item \textbf{$\mathcal{H}_1$ (Συμπίεση Backhaul \& Κρίσιμη Ασφάλεια):} Μείωση όγκου δεδομένων Cloud $>50\%$ με $100\%$ ακαριαία προώθηση (\texttt{DIRECT\_FORWARD}) όλων των κρίσιμων συμβάντων.
+      \item \textbf{$\mathcal{H}_2$ (Αποτροπή Κορεσμού Fog):} Μείωση υπολογιστικής ενέργειας Fog $>65\%$ και διάμεσης καθυστέρησης κατά $>3$ τάξεις μεγέθους έναντι του \texttt{Always-SLM}.
+      \item \textbf{$\mathcal{H}_3$ (Σημασιολογική Ακρίβεια):} Βελτίωση του $F_1$-score ανίχνευσης ανωμαλιών μέσω προστασίας του SLM $0.5\text{B}$ από ψευδώς θετικά σε μετρήσεις ρουτίνας και φάσεις ψύξης.
+    \end{itemize}
+  \end{block}
+  \begin{exampleblock}{Βασικές Συνεισφορές Υλοποίησης}
+    \begin{enumerate}
+      \item Πλήρης στοίβα \textbf{Contiki-NG / CoAP CON / RPL-Lite / Energest} με μηδενική διαρροή ετικετών.
+      \item Τοπική μηχανή \textbf{\texttt{Qwen2.5-0.5B-Instruct (GGUF Q4\_K\_M)}} + ασύμμετρη πύλη καινοτομίας + βελτιστοποιητής \textbf{JEV}.
+      \item Αυστηρό benchmark \textbf{5 ανεξάρτητων seeds} (Bootstrap CI) + ρεαλιστικά εργοστάσια \textbf{Ray-Tracing MRM} ($1{,}000\text{ m}^2$ \& $10{,}000\text{ m}^2$, έως $28$ κόμβους).
+    \end{enumerate}
   \end{exampleblock}
 \end{frame}
 
 % ============================================================================
-\section{Αρχιτεκτονική Συστήματος}
+\section{2. Τεχνολογικό Υπόβαθρο WSN \& Σημασιολογική Επικοινωνία}
 % ============================================================================
-\begin{frame}{Αρχιτεκτονική Τριών Επιπέδων (WSN --- Fog --- Cloud)}
+
+% Slide 6
+\begin{frame}{Στοίβα Πρωτοκόλλων Χαμηλής Ισχύος στο Contiki-NG}
+  \footnotesize
+  \begin{table}
+    \centering
+    \begin{tabular}{llp{7.8cm}}
+      \toprule
+      \textbf{Επίπεδο} & \textbf{Πρότυπο / RFC} & \textbf{Λειτουργία στην Υλοποίησή μας} \\
+      \midrule
+      \textbf{Εφαρμογής} & \textbf{CoAP} (RFC 7252) & Αρχιτεκτονική REST πάνω από UDP. Μηνύματα \texttt{CON POST /telemetry} με ασύγχρονο \texttt{ACK 2.01 Created} \& εκθετική επαναμετάδοση. \\
+      \textbf{Δρομολόγησης} & \textbf{RPL-Lite} (RFC 6550/6719) & Προσανατολισμένο δέντρο DODAG (Non-Storing mode) με αντικειμενική συνάρτηση \textbf{MRHOF} (ελάχιστο ETX με υστέρηση) \& Trickle DIO. \\
+      \textbf{Προσαρμογής} & \textbf{6LoWPAN} (RFC 6282) & Συμπίεση επικεφαλίδων IPv6 ($40\text{ B}$) + UDP ($8\text{ B}$) μέσω IPHC ώστε το πακέτο τηλεμετρίας να μη χρειάζεται τεμαχισμό. \\
+      \textbf{MAC \& PHY} & \textbf{IEEE 802.15.4-2020} & Ζώνη $2.4\text{ GHz}$ (Κανάλι 26), $250\text{ kbps}$, MTU $127\text{ B}$, πρόσβαση CSMA/CA με CCA ($-95\text{ dBm}$) και link-layer ACKs. \\
+      \bottomrule
+    \end{tabular}
+  \end{table}
+  \begin{itemize}
+    \item \textbf{Γιατί CoAP CON αντί για MQTT/TCP;} Αποφεύγει την τριπλή χειραψία TCP και τις βαριές επικεφαλίδες σε πολυαλματικά LLNs, διατηρώντας αξιοπιστία από άκρο σε άκρο.
+  \end{itemize}
+\end{frame}
+
+% Slide 7
+\begin{frame}{Σημασιολογική Επικοινωνία, VoI \& Κβαντισμένα SLMs}
+  \begin{columns}[T]
+    \begin{column}{0.49\textwidth}
+      \begin{block}{Value of Information (VoI --- $\nu_k$)}
+        \footnotesize
+        \begin{itemize}
+          \item Στην κλασική θεωρία Shannon, κάθε πακέτο $18\text{ B}$ μεταφέρει τα ίδια bits.
+          \item Στη \textbf{Σημασιολογική Επικοινωνία}, η αξία $\nu_k \in [0,1]$ μετρά την επίδραση του μηνύματος στην ορθότητα και την επικαιρότητα της απόφασης στον δέκτη.
+          \item Εκατό διαδοχικές μετρήσεις $24.2^\circ\text{C}$ έχουν $\nu_k \to 0$, ενώ μια αιφνίδια εκτροπή $89^\circ\text{C}$ έχει $\nu_k \to 1$.
+        \end{itemize}
+      \end{block}
+    \end{column}
+    \begin{column}{0.48\textwidth}
+      \begin{block}{Κβάντιση 4-bit GGUF στην Άκρη}
+        \footnotesize
+        \begin{itemize}
+          \item Μοντέλο: \texttt{Qwen2.5-0.5B-Instruct} ($491\text{ MB}$ στο δίσκο, κβάντιση \texttt{Q4\_K\_M}).
+          \item Εκτέλεση τοπικά σε CPU μέσω \texttt{llama.cpp} (\texttt{llama-cpp-python}) χωρίς GPU και χωρίς εξωτερικό Cloud LLM API.
+          \item Αποτύπωμα RAM διεργασίας (RSS): \textbf{$639$--$792\text{ MB}$} (ιδανικό για Raspberry Pi 4/5 \& βιομηχανικά gateways).
+        \end{itemize}
+      \end{block}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% ============================================================================
+\section{3. Αρχιτεκτονική Τριών Επιπέδων \& Υλοποίηση WSN (Contiki-NG)}
+% ============================================================================
+
+% Slide 8
+\begin{frame}{Αρχιτεκτονική Τριών Επιπέδων (WSN --- Fog Agent --- Cloud)}
   \centering
   \resizebox{0.96\textwidth}{!}{%
   \begin{tikzpicture}[
-    box/.style={rectangle, rounded corners=4pt, draw=black!75, thick, minimum height=1.0cm, align=center, font=\footnotesize},
+    box/.style={rectangle, rounded corners=4pt, draw=black!75, thick, minimum height=1.05cm, align=center, font=\footnotesize},
     arr/.style={-{Stealth[length=2.5mm]}, thick}
   ]
-    \node[box, fill=cyan!12, minimum width=2.8cm] (wsn) {\textbf{16-Mote WSN (Cooja)}\\IEEE 802.15.4 / 6LoWPAN\\Multi-Hop RPL + CoAP CON};
-    \node[box, fill=orange!15, right=1.0cm of wsn, minimum width=2.8cm] (gate) {\textbf{Novelty Gate}\\Envelope \& $\Delta_k$\\($0.07\text{ ms}$)};
-    \node[box, fill=yellow!22, above=0.55cm of gate, minimum width=2.8cm] (slm) {\textbf{Local SLM Engine}\\\texttt{Qwen2.5-0.5B-Instruct}\\\texttt{GGUF Q4\_K\_M}};
-    \node[box, fill=orange!25, right=1.0cm of gate, minimum width=2.9cm] (jev) {\textbf{JEV Optimizer}\\$\arg\max_a \mathcal{U}(a)$};
-    \node[box, fill=green!14, right=1.0cm of jev, minimum width=3.1cm] (actions) {1. \texttt{CACHE} (Local RAM)\\2. \texttt{SUMMARIZE} (SLM)\\3. \texttt{DIRECT\_FORWARD}};
-    \node[box, fill=purple!12, right=1.0cm of actions, minimum width=2.5cm] (cloud) {\textbf{Cloud API}\\FastAPI\\Ingestion};
+    \node[box, fill=cyan!12, minimum width=2.9cm] (wsn) {\textbf{WSN Tier (Contiki-NG)}\\16 \& 28 Motes (Cooja)\\RPL-Lite + CoAP CON};
+    \node[box, fill=orange!15, right=0.9cm of wsn, minimum width=2.8cm] (gate) {\textbf{Novelty Gate}\\Envelope \& $\Delta_k$\\($0.07\text{ ms}$)};
+    \node[box, fill=yellow!22, above=0.55cm of gate, minimum width=2.9cm] (slm) {\textbf{Local SLM Engine}\\\texttt{Qwen2.5-0.5B-Instruct}\\\texttt{GGUF Q4\_K\_M}};
+    \node[box, fill=orange!25, right=0.9cm of gate, minimum width=2.9cm] (jev) {\textbf{JEV Optimizer}\\$\arg\max_a \mathcal{U}(a)$\\($\nu_k, r_{\text{buf}}, p_{\text{cpu}}$)};
+    \node[box, fill=green!14, right=0.9cm of jev, minimum width=3.1cm] (actions) {1. \texttt{CACHE} ($0\text{ B}$)\\2. \texttt{SUMMARIZE} (SLM)\\3. \texttt{DIRECT\_FORWARD}};
+    \node[box, fill=purple!12, right=0.9cm of actions, minimum width=2.5cm] (cloud) {\textbf{Cloud Backend}\\FastAPI REST\\(\texttt{/urgent}, \texttt{/summary})};
 
     \draw[arr] (wsn) -- node[above, font=\scriptsize] {CoAP} (gate);
     \draw[arr] (gate) -- node[left, font=\scriptsize] {$\eta_k \ge 0.25$} (slm);
@@ -110,182 +230,532 @@
     \draw[arr] (actions) -- (cloud);
   \end{tikzpicture}%
   }
-
-  \vspace{0.3cm}
+  \vspace{0.25cm}
+  \footnotesize
   \begin{itemize}
-    \item \textbf{Μηδενική Διαρροή Ετικετών (Zero Label Leakage):} Στον αέρα ταξιδεύουν μόνο αριθμητικές τιμές (\texttt{node|seq|temp|vib|bat}) μεγέθους $15$--$18\text{ B}$.
-    \item \textbf{Αποτύπωμα Μνήμης Fog:} Μόλις $\approx 640$--$682\text{ MB}$ RAM (κατάλληλο για Raspberry Pi 4/5 \& Jetson).
+    \item \textbf{Αποσύζευξη Ροής:} Η σειριακή έξοδος \texttt{[FOG\_INPUT]} της Ρίζας (\texttt{Node 1}) γεφυρώνει σε πραγματικό χρόνο (\texttt{--follow}) τον εξομοιωτή Cooja με τον Python Fog Agent.
+    \item \textbf{Πλήρης Παρατηρησιμότητα:} Καταγραφή ενέργειας σε δύο επίπεδα (\texttt{Energest} στα motes \& \texttt{process\_time} $\times 3.5\text{ W}$ στο Fog).
   \end{itemize}
 \end{frame}
 
-% ============================================================================
-\section{Μαθηματικό Μοντέλο SLM \& JEV}
-% ============================================================================
-\begin{frame}{Δυναμικός Δείκτης Σημασιολογικής Αξίας ($\nu_k$) \& Εξίσωση JEV}
-  \begin{block}{1. Υβριδική Εκτίμηση Σημασιολογικής Αξίας ($\nu_k \in [0,1]$)}
-    \begin{itemize}
-      \item Δείκτης καινοτομίας $\eta_k = 0.65\,s_{\text{phys}}(T_k, V_k) + 0.35\,\Delta_k$ (με ασύμμετρη αναγνώριση επαναφοράς/ψύξης ώστε να μην πυροδοτούνται ψευδείς συναγερμοί).
-      \item Αν $\eta_k < 0.25$: Ακαριαία εκτίμηση σε $0.07\text{ ms}$ χωρίς κλήση SLM.
-      \item Αν $\eta_k \ge 0.25$: Λεκτικοποίηση συμφραζομένων \& 4-shot JSON κλήση στο \texttt{Qwen2.5-0.5B}.
-    \end{itemize}
-  \end{block}
+% Slide 9
+\begin{frame}{Σχεδίαση Ενιαίου Firmware C στο Contiki-NG (\texttt{wsn/sensor-node.c})}
+  \footnotesize
+  \begin{columns}[T]
+    \begin{column}{0.48\textwidth}
+      \begin{block}{Κόμβος 1: DODAG Root \& CoAP Server}
+        \begin{itemize}
+          \item Εκκινεί το δέντρο RPL: \texttt{NETSTACK\_ROUTING.root\_start()}.
+          \item Δημοσιεύει τον REST πόρο \texttt{RESOURCE(res\_telemetry, ...)} στο \texttt{/telemetry}.
+          \item Αποκωδικοποιεί το fixed-point ωφέλιμο φορτίο (\texttt{temp\_x100}, \texttt{vib\_x100}), εξάγει \texttt{LAST\_RSSI} \& IPv6 \texttt{TTL} hops, τυπώνει \texttt{[FOG\_INPUT]} και επιστρέφει \texttt{CREATED\_2\_01}.
+        \end{itemize}
+      \end{block}
+    \end{column}
+    \begin{column}{0.49\textwidth}
+      \begin{block}{Κόμβοι $2\dots N$: CoAP Sensor Clients}
+        \begin{itemize}
+          \item Αναμονή σύγκλισης RPL (\texttt{node\_is\_reachable()}).
+          \item Δειγματοληψία ανά $5\text{ s} + \text{jitter } [0,2\text{ s}]$ για αποφυγή συγχρονισμένων συγκρούσεων CSMA.
+          \item Συνθετική γεννήτρια βιομηχανικής δυναμικής: $85\%$ \texttt{NORMAL} ($22$--$27^\circ\text{C}$), $8\%$ \texttt{WARNING} ($44$--$56^\circ\text{C}$), $7\%$ \texttt{CRITICAL} ($82$--$97^\circ\text{C}$ ή $5.5$--$9.0\text{ g}$).
+          \item Αποστολή μέσω \texttt{COAP\_BLOCKING\_REQUEST} (\texttt{COAP\_TYPE\_CON}).
+        \end{itemize}
+      \end{block}
+    \end{column}
+  \end{columns}
+  \vspace{0.15cm}
+  \centering
+  \scriptsize Παραμετροποίηση \texttt{project-conf.h}: \texttt{UIP\_CONF\_BUFFER\_SIZE=1280}, \texttt{QUEUEBUF\_CONF\_NUM=64}, \texttt{COAP\_MAX\_OPEN\_TRANSACTIONS=12}.
+\end{frame}
 
-  \begin{block}{2. Συνάρτηση Χρησιμότητας Joint Energy-Value (JEV)}
-    \[
-      a_k^* = \arg\max_{a \in \mathcal{A}} \Big[\, w_v \, \mathcal{V}(a \mid \nu_k, r_{\text{buf}}) - w_e \, \mathcal{E}_{\text{fog}}(a \mid p_{\text{cpu}}) - w_t \, \mathcal{C}_{\text{net}}(a) \,\Big]
-    \]
+% Slide 10
+\begin{frame}{Zero Label Leakage, Energest \& Τηλεμετρία Ζεύξης RPL}
+  \footnotesize
+  \begin{alertblock}{Αυστηρός Αποκλεισμός Διαρροής Ετικετών (Zero Label Leakage)}
     \begin{itemize}
-      \item $w_v = 0.55$ (Αξία), $w_e = 0.20$ (Ενέργεια Fog), $w_t = 0.25$ (Κόστος Δικτύου Cloud).
-      \item Προσαρμόζεται δυναμικά στην πληρότητα της cache ($r_{\text{buf}}$) και στον φόρτο CPU ($p_{\text{cpu}}$).
+      \item Στο ασύρματο πακέτο CoAP εκπέμπεται \textbf{αποκλειστικά} η συμπαγής αριθμητική συμβολοσειρά \texttt{node|seq|temp\_x100|vib\_x100|bat} ($15$--$18\text{ B}$).
+      \item Η πραγματική ετικέτα (\texttt{gt\_label}) καταγράφεται \emph{μόνο} τοπικά στο αρχείο ελέγχου (\texttt{MTR|TX|node|seq|gt\_label}) για τον εκ των υστέρων υπολογισμό των Precision, Recall και $F_1$.
+    \end{itemize}
+  \end{alertblock}
+  \begin{block}{Ενσωματωμένη Μέτρηση Ενέργειας \& Ραδιοζεύξης στα Motes}
+    \begin{itemize}
+      \item \textbf{\texttt{Energest} ανά 6 κύκλους ($\approx 30\text{ s}$):} \texttt{energest\_flush()} και καταγραφή ticks για \texttt{CPU}, \texttt{LPM}, \texttt{TRANSMIT} και \texttt{LISTEN} $\Rightarrow \text{TX Duty Cycle (\%)} = 100 \times \frac{t_{\text{TX}}}{t_{\text{total}}}$.
+      \item \textbf{Διαγνωστικά RPL Γονέα (\texttt{MTR|LINK}):} Εξαγωγή του \texttt{preferred\_parent} ID, του \texttt{link\_stats->rssi} ($\text{dBm}$), του \texttt{ETX} ($\div 128$) και του \texttt{dag.rank} σε κάθε εκπομπή.
     \end{itemize}
   \end{block}
 \end{frame}
 
 % ============================================================================
-\section{Υλοποίηση Contiki-NG / Cooja}
+\section{4. Υβριδική Σημασιολογική Αξιολόγηση \& Τοπικό SLM}
 % ============================================================================
-\begin{frame}{Τοπολογία 16 Κόμβων Πολλαπλών Αλμάτων στο Cooja}
-  \begin{columns}[c]
-    \begin{column}{0.48\textwidth}
-      \begin{itemize}
-        \item \textbf{Λειτουργικό:} Contiki-NG (Docker).
-        \item \textbf{Πρωτόκολλα:} IEEE 802.15.4 (Ch. 26, CSMA/CA), 6LoWPAN (IPHC), RPL-Lite (MRHOF), \texttt{CoAP CON POST /telemetry}.
-        \item \textbf{Ραδιομέσο UDGM:} $R_{\text{tx}} = 40\text{ m}$, $R_{\text{int}} = 60\text{ m}$, απώλειες καναλιού $0.98 \times 0.98$.
-        \item \textbf{2-Hop Δέντρο:}
-          \begin{itemize}
-            \item \texttt{N1}: DODAG Root \& CoAP Server.
-            \item \texttt{N2--N6}: 1-Hop RPL Relays.
-            \item \texttt{N7--N16}: 2-Hop Outer Leaves.
-          \end{itemize}
-        \item \textbf{Energest:} Καταγραφή CPU, LPM, TX, RX ticks ανά $30\text{ s}$.
-      \end{itemize}
+
+% Slide 11
+\begin{frame}{Στατιστική Πύλη Καινοτομίας Δύο Ταχυτήτων (\texttt{semantic\_evaluator.py})}
+  \footnotesize
+  \begin{block}{Βήμα 1: Ταχύτατος Υπολογισμός Δείκτη Καινοτομίας $\eta_k$ ($0.07\text{ ms}$)}
+    \begin{itemize}
+      \item \textbf{Φυσική Απόκλιση Περιβλήματος $s_{\text{phys}} \in [0,1]$:}
+        \[
+          s_T = \min\!\Big(1, \max\!\Big(0, \frac{T_k - 24.0}{60.0 - 24.0}\Big)\Big), \quad
+          s_V = \min\!\Big(1, \max\!\Big(0, \frac{V_k - 0.35}{3.50 - 0.35}\Big)\Big), \quad
+          s_{\text{phys}} = \max(s_T, s_V)
+        \]
+      \item \textbf{Συνδυασμένος Δείκτης Καινοτομίας:} $\eta_k = 0.65\,s_{\text{phys}} + 0.35\,\Delta_k$, όπου $\Delta_k$ μετρά τον χρονικό ρυθμό μεταβολής ($|\Delta T|, |\Delta V|$) ως προς το κυλιόμενο ιστορικό του ίδιου κόμβου.
+    \end{itemize}
+  \end{block}
+  \begin{exampleblock}{Βήμα 2: Συνθήκη Παράκαμψης SLM (Fast-Gate Bypass)}
+    \begin{itemize}
+      \item Αν $\mathbf{\eta_k < 0.25}$ ($>85\%$ των πακέτων ρουτίνας): \textbf{Το SLM παρακάμπτεται πλήρως!} Ο δείκτης αξίας υπολογίζεται ακαριαία από σιγμοειδή $\nu_k = \sigma(6(\eta_k - 0.45)) \in [0.07, 0.14]$ με κόστος $\approx 0.0003\text{ J}$.
+      \item Αν $\mathbf{\eta_k \ge 0.25}$: Ενεργοποιείται η λεκτικοποίηση και το τοπικό \texttt{Qwen2.5-0.5B-Instruct}.
+    \end{itemize}
+  \end{exampleblock}
+\end{frame}
+
+% Slide 12
+\begin{frame}{Επίλυση Ψευδών Συναγερμών Ψύξης (Asymmetric Cooldown Recovery)}
+  \footnotesize
+  \begin{alertblock}{Το Πρόβλημα που Εντοπίσαμε στις Αρχικές Δοκιμές με το SLM $0.5\text{B}$}
+    \begin{itemize}
+      \item Έστω ότι ο Κόμβος 5 εκπέμπει κρίσιμη υπερθέρμανση $T_{k-1} = 96.5^\circ\text{C}$ ($\nu_{k-1} = 0.96 \to$ \texttt{DIRECT\_FORWARD}).
+      \item Στον επόμενο κύκλο επανέρχεται κανονικά στους $T_k = 23.6^\circ\text{C}$! Η απόλυτη μεταβολή $|\Delta T| = 72.9^\circ\text{C}$ είναι τεράστια.
+      \item Με συμμετρικό $\Delta_k$, η μέτρηση χαρακτηριζόταν ως \emph{``sudden spike''}, ξυπνούσε το SLM και έδινε \textbf{ψευδώς θετικό συναγερμό} ($\nu_k = 0.79$), ρίχνοντας την ακρίβεια (Precision)!
+    \end{itemize}
+  \end{alertblock}
+  \begin{exampleblock}{Η Ασύμμετρη Μαθηματική \& Λεκτική Διόρθωσή μας}
+    \begin{itemize}
+      \item Ελέγχουμε αν η νέα τιμή βρίσκεται εντός της ασφαλούς ονομαστικής ζώνης ($T_k \le 32.0^\circ\text{C}$ και $V_k \le 1.0\text{ g}$):
+        \[
+          \Delta_k = \begin{cases}
+            \min\!\big(0.25,\ \max(|\Delta T|/50,\ |\Delta V|/10)\big), & \text{αν } (T_k, V_k) \in \mathcal{Z}_{\text{nominal}} \text{ (\emph{``recovered to nominal''})}\\
+            \min\!\big(1.00,\ \max(|\Delta T|/5,\ |\Delta V|/1)\big), & \text{διαφορετικά (\emph{``sudden spike'' / ``gradual''})}
+          \end{cases}
+        \]
+      \item \textbf{Αποτέλεσμα:} Εξάλειψη όλων των ψευδώς θετικών επαναφοράς $\Rightarrow \mathbf{\text{Precision} = 1.000}$ και στα 5 seeds!
+    \end{itemize}
+  \end{exampleblock}
+\end{frame}
+
+% Slide 13
+\begin{frame}{Τοπική Μηχανή SLM (\texttt{slm\_engine.py} --- \texttt{Qwen2.5-0.5B-Instruct})}
+  \footnotesize
+  \begin{columns}[T]
+    \begin{column}{0.52\textwidth}
+      \begin{block}{Λεκτικοποίηση \& 4-Shot JSON Prompting}
+        \begin{itemize}
+          \item Τα μοντέλα $0.5\text{B}$ υστερούν σε zero-shot συγκρίσεις δεκαδικών κατωφλίων.
+          \item \textbf{Semantic Grounding:} Μετατροπή σε εμπλουτισμένο κείμενο: \texttt{``Node 5: temp=86.5C (extreme overheat), vib=2.40g (elevated), bat=95\%, delta=sudden spike.''}
+          \item \textbf{4-Shot Παραδείγματα + JSON Grammar:} \texttt{temperature=0.0}, \texttt{max\_tokens=32}, έξοδος \texttt{\{semantic\_value, category, diagnosis\}}.
+          \item \textbf{Βαθμονομημένη Μίξη:} $\nu_k = 0.70\,\nu_{\text{SLM}} + 0.30\,\nu_{\text{stat}}$.
+        \end{itemize}
+      \end{block}
     \end{column}
-    \begin{column}{0.50\textwidth}
-      \centering
-      \includegraphics[width=0.92\textwidth]{figures/fig1_topology.png}
+    \begin{column}{0.45\textwidth}
+      \begin{block}{Σύνοψη Παραθύρων \& CPU Threading}
+        \begin{itemize}
+          \item \textbf{\texttt{summarize\_window()}:} Συμπτύσσει $8$ μετρήσεις cache σε μία τεχνική πρόταση $\le 25$ λέξεων (\texttt{max\_tokens=60}).
+          \item \textbf{Benchmark Νημάτων (i5-1135G7):}
+            \begin{itemize}
+              \item \texttt{n\_threads = 4}: \textbf{$1{,}026\text{ ms}$} (Βέλτιστο!)
+              \item \texttt{n\_threads = 6}: $1{,}065\text{ ms}$
+              \item \texttt{n\_threads = 8}: $1{,}314\text{ ms}$ (Hyper-Threading cache contention)
+            \end{itemize}
+          \item \textbf{Μέτρηση Ενέργειας:} $E_{\text{SLM}} = P_{\text{active}} \cdot t_{\text{CPU}}$ ($3.5\text{ W} \times \texttt{process\_time}$).
+        \end{itemize}
+      \end{block}
     \end{column}
   \end{columns}
 \end{frame}
 
 % ============================================================================
-\section{Πειραματική Αξιολόγηση (5 Seeds)}
+\section{5. Μοντέλο Αποφάσεων JEV \& Cloud Pipeline}
 % ============================================================================
-\begin{frame}{Επίδοση WSN \& Ενεργειακό Κόστος Αναμετάδοσης (Energest)}
+
+% Slide 14
+\begin{frame}{Μαθηματικό Μοντέλο Αποφάσεων Joint Energy-Value (JEV)}
+  \footnotesize
+  Σε κάθε πακέτο $k$, ο πράκτορας επιλέγει την ενέργεια $a_k^* \in \{\texttt{CACHE}, \texttt{SUMMARIZE}, \texttt{DIRECT\_FORWARD}\}$ που μεγιστοποιεί:
+  \[
+    \mathcal{U}(a) = \underbrace{0.55 \cdot \mathcal{V}(a \mid \nu_k, b_k)}_{\text{Κέρδος Αξίας \& Επικαιρότητας}} \;-\; \underbrace{0.20 \cdot \mathcal{E}_{\text{fog}}(a \mid p_k)}_{\text{Ποινή Ενέργειας/CPU Fog}} \;-\; \underbrace{0.25 \cdot \mathcal{C}_{\text{net}}(a)}_{\text{Ποινή Κίνησης Backhaul}}
+  \]
   \begin{table}
     \centering
-    \footnotesize
-    \begin{tabular}{cccccccc}
+    \scriptsize
+    \begin{tabular}{lccc}
       \toprule
-      \textbf{Seed} & \textbf{TX} & \textbf{RX} & \textbf{CoAP PDR} & \textbf{WSN p50} & \textbf{Outer TX} & \textbf{Inner Relay TX} & \textbf{Root TX} \\
+      \textbf{Υποψήφια Ενέργεια ($a$)} & \textbf{Όρος Αξίας $\mathcal{V}(a \mid \nu_k, b_k)$} & \textbf{Κόστος Fog $\mathcal{E}_{\text{fog}}(a)$} & \textbf{Κόστος Backhaul $\mathcal{C}_{\text{net}}(a)$} \\
       \midrule
-      101 & 232 & 231 & 0.9957 & 45.0 ms & 0.126\% & 0.438\% & 1.050\% \\
-      202 & 233 & 232 & 0.9957 & 42.5 ms & 0.130\% & 0.451\% & 1.086\% \\
-      303 & 236 & 235 & 0.9958 & 43.0 ms & 0.130\% & 0.445\% & 1.082\% \\
-      404 & 239 & 238 & 0.9958 & 44.0 ms & 0.129\% & 0.460\% & 1.087\% \\
-      505 & 234 & 233 & 0.9957 & 44.0 ms & 0.125\% & 0.446\% & 1.068\% \\
-      \midrule
-      \textbf{Διάμεσος} & \textbf{234} & \textbf{233} & \textbf{0.9957} & \textbf{44.0 ms} & \textbf{0.129\%} & \textbf{0.446\%} & \textbf{1.082\%} \\
+      \texttt{CACHE} (Τοπική RAM) & $(1 - \nu_k)\,(1 - 0.85\,b_k^2)$ & $0.02$ & $0.00$ ($0\text{ B}$) \\
+      \texttt{SUMMARIZE} (SLM Batch) & $0.35 + 0.45\,b_k + 0.20\,\nu_k$ ($-0.50$ αν $N_{\text{buf}}<2$) & $0.45\,(1 + 0.5\,p_k)$ & $0.20$ ($\approx 310\text{ B}$) \\
+      \texttt{DIRECT\_FORWARD} (Urgent) & $1.75\,\nu_k - 0.20$ & $0.08$ & $0.85$ ($\approx 135\text{ B}$/pkt) \\
       \bottomrule
     \end{tabular}
   \end{table}
-
   \begin{itemize}
-    \item \textbf{Αξιοπιστία CoAP CON:} $\text{PDR} = 99.57\%$ σε $1{,}174$ μεταδόσεις δύο αλμάτων (p95 καθυστέρησης: $93.7\text{ ms}$).
-    \item \textbf{Φαινόμενο Συμφόρησης Ρίζας (Funneling Effect):} Οι ενδιάμεσοι κόμβοι (\texttt{N2--N6}) ξοδεύουν \textbf{$3.46\times$ περισσότερη ενέργεια εκπομπής} από τα εξωτερικά φύλλα.
+    \item $b_k = N_{\text{buf}} / B_{\max}$ ($B_{\max}=8$): πληρότητα τοπικής μνήμης $\cdot$ $p_k \in [0,1]$: ζωντανή πίεση CPU μέσω \texttt{psutil}.
   \end{itemize}
 \end{frame}
 
-% ----------------------------------------------------------------------------
-\begin{frame}{Μελέτη Αφαίρεσης (Ablation Study) σε 5 Ανεξάρτητα Seeds}
+% Slide 15
+\begin{frame}{Αριθμητική Συμπεριφορά του JEV σε 3 Χαρακτηριστικά Σενάρια}
+  \footnotesize
+  Έστω ήρεμος επεξεργαστής Fog ($p_k = 0.20 \Rightarrow \mathcal{E}_{\text{fog}}(\texttt{SUMMARIZE}) = 0.495$):
+  \begin{columns}[T]
+    \begin{column}{0.32\textwidth}
+      \begin{block}{\footnotesize 1. Ρουτίνα ($\nu_k=0.10, b_k=0.25$)}
+        \scriptsize
+        \begin{itemize}
+          \item $\mathcal{U}(\texttt{CACHE}) = \mathbf{+0.465}$ \textbf{(Νικητής)}
+          \item $\mathcal{U}(\texttt{SUMMARIZE}) = +0.116$
+          \item $\mathcal{U}(\texttt{DIRECT}) = -0.242$
+        \end{itemize}
+        \vspace{0.1cm}
+        $\Rightarrow$ Αποθήκευση στη RAM, \textbf{$0\text{ B}$} στο δίκτυο.
+      \end{block}
+    \end{column}
+    \begin{column}{0.32\textwidth}
+      \begin{exampleblock}{\footnotesize 2. Γεμάτη Cache ($\nu_k=0.10, b_k=1.0$)}
+        \scriptsize
+        \begin{itemize}
+          \item $\mathcal{U}(\texttt{CACHE}) = +0.070$ (πτώση $b_k^2$)
+          \item $\mathcal{U}(\texttt{SUMMARIZE}) = \mathbf{+0.302}$ \textbf{(Νικητής)}
+          \item $\mathcal{U}(\texttt{DIRECT}) = -0.242$
+        \end{itemize}
+        \vspace{0.1cm}
+        $\Rightarrow$ Κλήση \texttt{Qwen2.5-0.5B}, αποστολή 1 σύνοψης \& εκκαθάριση cache!
+      \end{exampleblock}
+    \end{column}
+    \begin{column}{0.32\textwidth}
+      \begin{alertblock}{\footnotesize 3. Κρίσιμο ($\nu_k=0.95$, κάθε $b_k$)}
+        \scriptsize
+        \begin{itemize}
+          \item $\mathcal{U}(\texttt{CACHE}) \le +0.024$
+          \item $\mathcal{U}(\texttt{SUMMARIZE}) \le +0.440$
+          \item $\mathcal{U}(\texttt{DIRECT}) = \mathbf{+0.576}$ \textbf{(Νικητής)}
+        \end{itemize}
+        \vspace{0.1cm}
+        $\Rightarrow$ Ακαριαία αποστολή στο \texttt{/urgent} με μηδενική αναμονή ουράς!
+      \end{alertblock}
+    \end{column}
+  \end{columns}
+  \vspace{0.25cm}
   \centering
-  \includegraphics[width=0.83\textwidth]{figures/fig2_ablation_4panel.png}
+  \footnotesize \textbf{Κατώφλι Ακαριαίας Προώθησης:} Για $\nu_k \gtrsim 0.72$, το $\mathcal{U}(\texttt{DIRECT\_FORWARD})$ υπερβαίνει μαθηματικά κάθε άλλη επιλογή ανεξαρτήτως πληρότητας buffer.
 \end{frame}
 
-% ----------------------------------------------------------------------------
-\begin{frame}{Συγκριτικός Πίνακας Πολιτικών στο Fog Node}
+% Slide 16
+\begin{frame}{Επίπεδο 3: Cloud FastAPI Backend \& Live Streaming (\texttt{fog\_agent.py})}
+  \footnotesize
+  \begin{columns}[T]
+    \begin{column}{0.48\textwidth}
+      \begin{block}{FastAPI Cloud Mock (\texttt{cloud\_mock/server.py})}
+        \begin{itemize}
+          \item \texttt{POST /api/telemetry/urgent}: Παραλαμβάνει επείγοντα πακέτα \texttt{DIRECT\_FORWARD}, καταγράφοντας καθυστέρηση από άκρο σε άκρο και ακριβή UTF-8 bytes.
+          \item \texttt{POST /api/telemetry/summary}: Παραλαμβάνει συνόψεις φυσικής γλώσσας SLM + συγκεντρωτικές μετρικές (\texttt{avg/max temp, vib}).
+          \item \texttt{GET /api/stats} \& Swagger UI (\texttt{/docs}): Ζωντανή εποπτεία στον browser.
+        \end{itemize}
+      \end{block}
+    \end{column}
+    \begin{column}{0.49\textwidth}
+      \begin{block}{Μηχανισμός Live Streaming (\texttt{--follow})}
+        \begin{itemize}
+          \item \textbf{Pre-loading SLM:} Κατά την εκκίνηση με \texttt{--follow}, το \texttt{Qwen2.5-0.5B} προ-φορτώνεται στη RAM ώστε ο πρώτος συναγερμός να έχει μηδενικό cold-start delay.
+          \item \textbf{Log Truncation Resilience:} Αν ο χρήστης κάνει Reload την προσομοίωση στο Cooja, η \texttt{\_follow\_file()} ανιχνεύει ότι \texttt{size < f.tell()} και επαναφέρει αυτόματα τον δείκτη (\texttt{f.seek(0)}).
+        \end{itemize}
+      \end{block}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% ============================================================================
+\section{6. Πειραματική Μεθοδολογία \& Αποτελέσματα 5 Seeds}
+% ============================================================================
+
+% Slide 17
+\begin{frame}{Πειραματική Διάταξη 16 Κόμβων \& Στατιστικό Πρωτόκολλο 5 Seeds}
+  \begin{columns}[c]
+    \begin{column}{0.50\textwidth}
+      \footnotesize
+      \begin{itemize}
+        \item \textbf{Τοπολογία 2 Αλμάτων (\texttt{simulation.csc}):}
+          \begin{itemize}
+            \item \texttt{UDGM}: $R_{\text{tx}}=40\text{ m}$, $R_{\text{int}}=60\text{ m}$, $P_{\text{tx}}=P_{\text{rx}}=0.98$.
+            \item \texttt{N1} $(50,50)$: DODAG Root / CoAP Sink.
+            \item \texttt{N2--N6} ($r \approx 25\text{ m}$): 1-Hop RPL Relays.
+            \item \texttt{N7--N16} ($r \in [46,52]\text{ m} > 40\text{ m}$): 2-Hop Leaves.
+          \end{itemize}
+        \item \textbf{Πρωτόκολλο Επαναληψιμότητας:}
+          \begin{itemize}
+            \item $5$ ανεξάρτητα seeds: $\{101, 202, 303, 404, 505\}$.
+            \item $120\text{ s}$ ανά seed $\Rightarrow$ \textbf{$1{,}174$ TX / $1{,}169$ RX} πακέτα CoAP.
+            \item Αναφορά \textbf{p50}, \textbf{p95}, \textbf{IQR} \& \textbf{95\% Bootstrap CI} ($2{,}000$ resamples).
+          \end{itemize}
+      \end{itemize}
+    \end{column}
+    \begin{column}{0.48\textwidth}
+      \centering
+      \includegraphics[width=0.88\textwidth]{figures/fig1_topology.png}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% Slide 18
+\begin{frame}{Επίδοση Ασύρματου Δικτύου WSN \& Energest στα 5 Seeds}
+  \begin{table}
+    \centering
+    \footnotesize
+    \begin{tabular}{ccccccccc}
+      \toprule
+      \textbf{Seed} & \textbf{TX} & \textbf{RX} & \textbf{CoAP PDR} & \textbf{WSN p50} & \textbf{WSN p95} & \textbf{Outer TX} & \textbf{Inner Relay TX} & \textbf{Root TX} \\
+      \midrule
+      101 & 232 & 231 & 0.9957 & 45.0 ms & 91.0 ms  & 0.126\% & 0.438\% & 1.050\% \\
+      202 & 233 & 232 & 0.9957 & 42.5 ms & 117.4 ms & 0.130\% & 0.451\% & 1.086\% \\
+      303 & 236 & 235 & 0.9958 & 43.0 ms & 81.3 ms  & 0.130\% & 0.445\% & 1.082\% \\
+      404 & 239 & 238 & 0.9958 & 44.0 ms & 97.0 ms  & 0.129\% & 0.460\% & 1.087\% \\
+      505 & 234 & 233 & 0.9957 & 44.0 ms & 93.7 ms  & 0.125\% & 0.446\% & 1.068\% \\
+      \midrule
+      \textbf{Διάμεσος} & \textbf{234} & \textbf{233} & \textbf{0.9957} & \textbf{44.0 ms} & \textbf{93.7 ms} & \textbf{0.129\%} & \textbf{0.446\%} & \textbf{1.082\%} \\
+      \bottomrule
+    \end{tabular}
+  \end{table}
+  \footnotesize
+  \begin{itemize}
+    \item \textbf{Υψηλή Αξιοπιστία 2 Αλμάτων:} Διάμεσο $\text{PDR} = 99.57\%$ (95\% CI: $99.57\%$--$99.58\%$) χάρη στις επαναμεταδόσεις \texttt{CoAP CON/ACK}.
+    \item \textbf{RPL Funneling Effect:} Οι κόμβοι αναμετάδοσης (\texttt{N2--N6}) εμφανίζουν \textbf{$3.46\times$ υψηλότερο Radio TX duty cycle} από τα εξωτερικά φύλλα ($0.446\%$ έναντι $0.129\%$).
+  \end{itemize}
+\end{frame}
+
+% Slide 19
+\begin{frame}{Μελέτη Αφαίρεσης (Ablation Study) 4 Πολιτικών στο Fog Node}
   \begin{table}
     \centering
     \footnotesize
     \begin{tabular}{lcccccc}
       \toprule
-      \textbf{Πολιτική} & \textbf{Backhaul (B)} & \textbf{Εξοικονόμηση} & \textbf{Fog p50} & \textbf{Ενέργεια / 100p} & \textbf{F1-Score} & \textbf{Crit. Direct} \\
+      \textbf{Πολιτική} & \textbf{Backhaul (B)} & \textbf{Εξοικονόμηση} & \textbf{Fog p50} & \textbf{Fog p95} & \textbf{Ενέργεια / 100p} & \textbf{F1 / Crit.} \\
       \midrule
-      \texttt{Send-All} & $31{,}037$ & $0.00\%$ & $<0.05\text{ ms}$ & $\approx 0\text{ J}$ & N/A & $100.0\%$ \\
-      \texttt{Always-SLM} & $\approx 13{,}900$ & $55.21\%$ & $1{,}449.7\text{ ms}$ & $2{,}355.3\text{ J}$ & $0.824$ & $100.0\%$ \\
-      \texttt{Heuristic + JEV} & $12{,}726$ & $58.48\%$ & $0.04\text{ ms}$ & $0.16\text{ J}$ & $1.000^*$ & $100.0\%$ \\
-      \textbf{\texttt{Hybrid SLM + JEV}} & \textbf{13,447} & \textbf{56.13\%} & \textbf{0.07 ms} & \textbf{677.7 J} & \textbf{0.973} & \textbf{100.0\%} \\
+      \texttt{Send-All} (Cloud) & $31{,}037$ & $0.00\%$ & $<0.05\text{ ms}$ & $<0.10\text{ ms}$ & $\approx 0\text{ J}$ & N/A / $100\%$ \\
+      \texttt{Always-SLM} & $\approx 13{,}900^*$ & $55.21\%$ & $1{,}449.7\text{ ms}$ & $2{,}839.3\text{ ms}$ & $2{,}355.3\text{ J}$ & $0.824$ / $100\%$ \\
+      \texttt{Heuristic + JEV} & $12{,}726$ & $58.48\%$ & $0.04\text{ ms}$ & $0.53\text{ ms}$ & $0.16\text{ J}$ & $1.000^\dagger$ / $100\%$ \\
+      \textbf{\texttt{Hybrid SLM + JEV}} & \textbf{13,447} & \textbf{56.13\%} & \textbf{0.07 ms} & \textbf{2,719.4 ms} & \textbf{677.7 J} & \textbf{0.973 / 100\%} \\
       \bottomrule
     \end{tabular}
   \end{table}
-
+  \footnotesize
   \begin{itemize}
-    \item \textbf{$-56.13\%$ Κίνηση Backhaul} (95\% CI: $54.72\%$--$58.48\%$).
-    \item \textbf{$-71.2\%$ Υπολογιστική Ενέργεια Fog} έναντι του \texttt{Always-SLM} ($\approx 200/233$ πακέτα παρακάμπτουν το SLM).
-    \item \textbf{Υψηλότερο $F_1 = 0.973$} έναντι του \texttt{Always-SLM} ($0.824$), με \textbf{$100.0\%$ ακαριαία προώθηση} όλων των κρίσιμων συμβάντων!
+    \item \textbf{Επαλήθευση $\mathcal{H}_1$:} Μείωση κίνησης Cloud κατά \textbf{$56.13\%$} (95\% CI: $54.72\%$--$58.48\%$) με \textbf{$100.0\%$ ακαριαία προώθηση} όλων των \texttt{CRITICAL} συμβάντων.
+    \item \textbf{Επαλήθευση $\mathcal{H}_2$:} Παράκαμψη του SLM σε $\approx 200/233$ πακέτα ανά seed $\Rightarrow$ \textbf{$-71.2\%$ ενέργεια Fog} ($677.7\text{ J}$ vs $2{,}355.3\text{ J}$) και διάμεση απόκριση \textbf{$0.07\text{ ms}$}.
+    \item \textbf{Επαλήθευση $\mathcal{H}_3$:} Ανώτερο $\mathbf{F_1 = 0.973}$ ($\text{Precision}=1.000$) έναντι $0.824$ του \texttt{Always-SLM}, παρέχοντας παράλληλα φυσικές περιλήψεις που το \texttt{Heuristic} στερείται.
   \end{itemize}
 \end{frame}
 
-% ----------------------------------------------------------------------------
-\begin{frame}{Χρονική Εξέλιξη Ροής, VoI ($\nu_k$) και Συμπίεσης (Seed 101)}
+% Slide 20
+\begin{frame}{Τετραπλή Οπτικοποίηση Μελέτης Αφαίρεσης (5 Seeds, IQR)}
   \centering
-  \includegraphics[width=0.84\textwidth]{figures/fig3_timeseries_voi.png}
+  \includegraphics[width=0.81\textwidth]{figures/fig2_ablation_4panel.png}
 \end{frame}
 
-% ----------------------------------------------------------------------------
-\begin{frame}{Ρεαλιστικό Εργοστάσιο $200\times 50\text{ m}$ ($10{,}000\text{ m}^2$, 28 Κόμβοι, Cooja MRM)}
+% Slide 21
+\begin{frame}{Χρονική Δυναμική Πράκτορα: Τηλεμετρία, $\nu_k$ \& Συμπίεση (Seed 101)}
+  \centering
+  \includegraphics[width=0.82\textwidth]{figures/fig3_timeseries_voi.png}
+\end{frame}
+
+% ============================================================================
+\section{7. Ρεαλιστικά Βιομηχανικά Εργοστάσια με Ray-Tracing (Cooja MRM)}
+% ============================================================================
+
+% Slide 22
+\begin{frame}{Από το UDGM στην Ιχνηλάτηση Ακτίνων Multi-path Ray-tracer (MRM)}
+  \footnotesize
+  \begin{columns}[T]
+    \begin{column}{0.49\textwidth}
+      \begin{alertblock}{Περιορισμός Κυκλικού Μοντέλου UDGM}
+        \begin{itemize}
+          \item Υποθέτει ισοτροπικούς κύκλους εμβέλειας σε ανοιχτό πεδίο.
+          \item Στα πραγματικά εργοστάσια, \textbf{τοίχοι οπλισμένου σκυροδέματος}, \textbf{πυράντοχα διαφράγματα} και \textbf{μεταλλικές εργαλειομηχανές CNC} προκαλούν έντονη σκίαση ανεξαρτήτως ευκλείδειας απόστασης!
+        \end{itemize}
+      \end{alertblock}
+    \end{column}
+    \begin{column}{0.48\textwidth}
+      \begin{block}{Φυσικό Μοντέλο MRM στα $2.4\text{ GHz}$}
+        \begin{itemize}
+          \item Απώλεια ελεύθερου χώρου (FSPL):
+            \[
+              L_{\text{FSPL}}(d) = -40.04 - 20\log_{10}(d)\ \text{dB}
+            \]
+          \item \textbf{Απώλεια Διάθλασης Τοίχων:} $-6.5\text{ dB}$ ανά είσοδο + $-14.0\text{ dB/m}$ πάχους υλικού.
+          \item Βαθμονόμηση με \texttt{cooja-radio.c}: Θόρυβος $-100\text{ dBm} < \text{CCA } (-95\text{ dBm})$, $\text{SNR} \ge 6\text{ dB}$.
+        \end{itemize}
+      \end{block}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% Slide 23
+\begin{frame}{Μελέτη Περίπτωσης Α: Μικρό Εργοστάσιο $1{,}000\text{ m}^2$ ($40\times 25\text{ m}$, 16 Κόμβοι)}
   \begin{columns}[c]
-    \begin{column}{0.38\textwidth}
-      \footnotesize
+    \begin{column}{0.39\textwidth}
+      \scriptsize
       \begin{itemize}
-        \item \textbf{Ray-Tracing MRM:} Τοίχοι σκυροδέματος, πυράντοχα firewalls $1\text{ m}$ \& μεταλλικές μηχανές CNC/Πρέσες.
-        \item \textbf{Ανακατανομή Αλμάτων:} Από \texttt{[1h:16, 2h:11]} χωρίς τοίχους $\rightarrow$ \texttt{[1h:5, 2h:12, 3h:6, 4h:4]} μέσω θυρών \& κεντρικού διαδρόμου.
-        \item \textbf{Καθυστέρηση CoAP:} $+62.4\%$ διάμεσος ($38.6 \rightarrow 62.7\text{ ms}$), $\text{PDR} = 100\%$.
-        \item \textbf{Hotspot Διαδρόμου:} Έως $6.7\times$ υψηλότερο TX duty cycle στους κόμβους σπονδυλικής στήλης (\texttt{N4}: $1.87\%$).
+        \item \textbf{Χωρίς Τοίχους:} $15/15$ κόμβοι σε \textbf{1-hop αστέρα}, $\text{p50}=26.4\text{ ms}$, ομοιόμορφο TX duty $\approx 0.12\%$.
+        \item \textbf{Με Τοίχους \& Μπλοκ CNC:}
+          \begin{itemize}
+            \item Η κοντινή πρέσα \texttt{N8} ($19.5\text{ m}$) σκιάζεται από το ατσάλινο CNC ($-165\text{ dBm}$) $\rightarrow$ αναδρομολόγηση 3 αλμάτων!
+            \item Κατανομή: \texttt{2x 1h, 5x 2h, 8x 3h}, $\text{p50}=63.6\text{ ms}$ ($+141\%$).
+            \item \textbf{Hotspot Πόρτας \texttt{N2}:} $1.317\%$ TX (\textbf{$10.9\times$ αύξηση!}).
+          \end{itemize}
+        \item \textbf{Fog SLM+JEV:} $-64.74\%$ κίνηση Cloud στα $288$ πακέτα!
       \end{itemize}
     \end{column}
-    \begin{column}{0.61\textwidth}
+    \begin{column}{0.59\textwidth}
       \centering
-      \includegraphics[width=0.98\textwidth]{figures/fig4_factory_200x50.png}
+      \includegraphics[width=0.98\textwidth]{figures/fig5_factory_1000sqm.png}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% Slide 24
+\begin{frame}{Μελέτη Περίπτωσης Β: Μεγάλο Εργοστάσιο $10{,}000\text{ m}^2$ ($200\times 50\text{ m}$, 28 Κόμβοι)}
+  \centering
+  \includegraphics[width=0.95\textwidth]{figures/fig6_floorplan_200x50.png}
+  \vspace{0.15cm}
+  \footnotesize
+  \begin{itemize}
+    \item \textbf{Αρχιτεκτονική 7 Βιομηχανικών Αιθουσών:} Control Room (\texttt{N1}), Κεντρικός Διάδρομος AGV μήκους $200\text{ m}$ με 5 κόμβους σπονδυλικής στήλης (\texttt{N2--N6}), Πρέσες, Συγκολλήσεις/Βαφείο, Ψυχρή Αποθήκη ($1\text{ m}$ μέταλλο), 5-Axis CNC, Συναρμολόγηση \& Λεβητοστάσιο ($1\text{ m}$ Firewall, έως $183.2\text{ m}$).
+    \item \textbf{Ζωντανή Ενσωμάτωση στο Cooja GUI:} Φόρτωση κάτοψης CAD στο πρόσθετο \texttt{AreaViewer} του MRM + αύξηση ουρών \texttt{QUEUEBUF\_CONF\_NUM = 64} για υποστήριξη 28 κόμβων.
+  \end{itemize}
+\end{frame}
+
+% Slide 25
+\begin{frame}{Αποτελέσματα Μεγάλου Εργοστασίου $200\times 50\text{ m}$ (28 Κόμβοι, Cooja MRM)}
+  \begin{columns}[c]
+    \begin{column}{0.38\textwidth}
+      \scriptsize
+      \begin{itemize}
+        \item \textbf{Ανοιχτό Κτίριο $200\times 50\text{ m}$:} Πέραν των $\approx 112\text{ m}$, η απόσταση μόνη της επιβάλλει 2ο άλμα (\texttt{1h:16, 2h:11}), $\text{p50}=38.6\text{ ms}$, $703/703$ πακέτα.
+        \item \textbf{Με Τοίχους, Firewalls \& Μηχανές:}
+          \begin{itemize}
+            \item Τα 1-hop πέφτουν από $16$ σε \textbf{μόλις $5$ κόμβους}!
+            \item Ο διάδρομος $200\text{ m}$ δρα ως \textbf{ασύρματος κυματοδηγός} (\texttt{1h:5, 2h:12, 3h:6, 4h:4}).
+            \item Καθυστέρηση $\text{p50}=62.7\text{ ms}$ ($+62.4\%$), $\text{PDR}=100\%$ ($624/624$).
+            \item Κόμβοι διαδρόμου: \texttt{N4} στο $1.87\%$ TX, \texttt{N6} \textbf{$6.7\times$ αύξηση}!
+          \end{itemize}
+      \end{itemize}
+    \end{column}
+    \begin{column}{0.60\textwidth}
+      \centering
+      \includegraphics[width=0.96\textwidth]{figures/fig4_factory_200x50.png}
     \end{column}
   \end{columns}
 \end{frame}
 
 % ============================================================================
-\section{Ζωντανή Επίδειξη \& Συμπεράσματα}
+\section{8. Τεχνικές Προκλήσεις, Εγκυρότητα, Live Demo \& Συμπεράσματα}
 % ============================================================================
-\begin{frame}{Ζωντανή Επίδειξη Συστήματος (Live End-to-End Demo)}
-  \begin{block}{Ακολουθία Εκτέλεσης σε 3 Τερματικά}
+
+% Slide 26
+\begin{frame}{Κύριες Τεχνικές Προκλήσεις Υλοποίησης \& Πώς τις Επιλύσαμε}
+  \footnotesize
+  \begin{enumerate}
+    \item \textbf{Συμβατότητα Docker / X11 / Headless Cooja:} Αυτόματη ανίχνευση ομάδας \texttt{docker} (\texttt{sg docker -c}), προ-μεταγλώττιση \texttt{cooja.jar} και αφαίρεση του μη αναπτυσσόμενου \texttt{[CONFIG\_DIR]} από τις εντολές \texttt{make} του \texttt{.csc}.
+    \item \textbf{Αδιέξοδο CSMA CCA στο MRM:} Ο οδηγός \texttt{cooja-radio.c} έχει σταθερό κατώφλι \texttt{CCA\_SS\_THRESHOLD = -95 dBm}. Ρυθμίσαμε το θόρυβο υποβάθρου στα $-100\text{ dBm}$ και μεταφέραμε τις απώλειες σύζευξης στο \texttt{system\_gain\_mean}, αποκαθιστώντας $100\%$ τη λειτουργία CSMA/CA.
+    \item \textbf{Αριθμητική Ευστάθεια Ray-Tracer Java (\texttt{ChannelModel.java}):} Αποφυγή συγγραμμικών εφαπτόμενων κορυφών μεταξύ κάθετων τοίχων (διάκενο $0.05\text{ m}$), εξαλείφοντας τα \texttt{NullPointerException} διάθλασης/ανάκλασης.
+    \item \textbf{Βαθμονόμηση Μοντέλου $0.5\text{B}$:} Αντιμετώπιση ψευδώς θετικών φάσης ψύξης (Asymmetric Cooldown Recovery) και βελτιστοποίηση νημάτων CPU (\texttt{n\_threads=4}).
+  \end{enumerate}
+\end{frame}
+
+% Slide 27
+\begin{frame}{Απειλές Εγκυρότητας (Threats to Validity)}
+  \footnotesize
+  \begin{columns}[T]
+    \begin{column}{0.48\textwidth}
+      \begin{block}{Εσωτερική \& Κατασκευαστική Εγκυρότητα}
+        \begin{itemize}
+          \item \textbf{Εσωτερική:} Μηδενική διαρροή ετικετών στο ασύρματο κανάλι. Αξιολόγηση όλων των πολιτικών στα ίδια ακριβώς ίχνη πακέτων ανά seed.
+          \item \textbf{Κατασκευαστική:} Ακριβή σειριοποιημένα UTF-8 bytes, πραγματικοί κύκλοι \texttt{Energest} στα motes και \texttt{process\_time} $\times 3.5\text{ W}$ στο Fog (σε ARM πλακέτα οι απόλυτες τιμές Joules κλιμακώνονται, αλλά ο σχετικός λόγος $-71.2\%$ διατηρείται).
+        \end{itemize}
+      \end{block}
+    \end{column}
+    \begin{column}{0.49\textwidth}
+      \begin{block}{Εξωτερική \& Συμπερασματική Εγκυρότητα}
+        \begin{itemize}
+          \item \textbf{Εξωτερική:} Ξεπεράσαμε την απλούστευση του \texttt{UDGM} υλοποιώντας δύο πλήρη βιομηχανικά σενάρια \textbf{2D Ray-Tracing (\texttt{MRM})} σε κλίμακες $1{,}000\text{ m}^2$ (16 κόμβοι) και $10{,}000\text{ m}^2$ (28 κόμβοι).
+          \item \textbf{Συμπερασματική:} Χρήση μη παραμετρικών στατιστικών (\textbf{διάμεσος p50, ουρά p95, IQR}) και \textbf{95\% Bootstrap CI} σε 5 ανεξάρτητα seeds.
+        \end{itemize}
+      \end{block}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% Slide 28
+\begin{frame}{Πίνακας Αντιστοίχισης Ισχυρισμών --- Πειραματικών Τεκμηρίων}
+  \begin{table}
+    \centering
+    \scriptsize
+    \begin{tabular}{p{4.1cm} p{5.4cm} p{3.8cm}}
+      \toprule
+      \textbf{Κεντρικός Ισχυρισμός} & \textbf{Ποσοτικό Πειραματικό Στοιχείο} & \textbf{Αρχείο / Τεκμήριο} \\
+      \midrule
+      \textbf{Μείωση Κίνησης Backhaul $-56.13\%$} & Διάμεσος $13{,}447\text{ B}$ έναντι $31{,}037\text{ B}$ (95\% CI: $54.72\%$--$58.48\%$, $1{,}169$ πακέτα CoAP) & \texttt{ablation\_results.json}, Σχήμα Ablation (Πάνελ 1) \\
+      \textbf{Μείωση Ενέργειας Fog $-71.2\%$} & $677.7\text{ J}$ έναντι $2{,}355.3\text{ J} / 100\text{ pkts}$, διάμεση καθυστέρηση $0.07\text{ ms}$ έναντι $1{,}449.7\text{ ms}$ & \texttt{run\_multi\_seed.py}, Σχήμα Ablation (Πάνελ 2--3) \\
+      \textbf{$100\%$ Ασφάλεια Κρίσιμων Συμβάντων} & $F_1 = 0.973$ ($\text{Precision}=1.000$), $100.0\%$ \texttt{DIRECT\_FORWARD} σε όλα τα \texttt{CRITICAL} & \texttt{semantic\_evaluator.py}, Χρονοσειρά Seed 101 \\
+      \textbf{Αξιοπιστία \& Ενέργεια Multi-Hop WSN} & $\text{PDR}=99.57\%$ (UDGM 5 seeds) \& $100.0\%$ (MRM $200\times 50\text{ m}$), έως $10.9\times$ hotspot θυρών & \texttt{seed\_*.testlog}, \texttt{factory\_200x50\_results.json} \\
+      \bottomrule
+    \end{tabular}
+  \end{table}
+\end{frame}
+
+% Slide 29
+\begin{frame}{Ζωντανή Επίδειξη Συστήματος (Live End-to-End Demo σε 3 Τερματικά)}
+  \footnotesize
+  \begin{block}{Ακολουθία Ζωντανής Εκτέλεσης}
     \begin{enumerate}
-      \item \textbf{Cloud Ingestion Server (FastAPI):}\\
-        \texttt{python3 cloud\_mock/server.py}
-      \item \textbf{Fog Agentic AI σε Live Streaming (\texttt{Qwen2.5-0.5B} + JEV):}\\
-        \texttt{python3 fog\_node/fog\_agent.py contiki-ng/tools/cooja/COOJA.testlog --follow}
-      \item \textbf{Εξομοιωτής Cooja (16 Κόμβοι CoAP Multi-Hop):}\\
-        \texttt{./scripts/run\_cooja.sh /home/user/workspace/wsn/simulation.csc}
+      \item \textbf{Τερματικό 1 --- Cloud FastAPI Server (\texttt{http://127.0.0.1:8000/docs}):}\\
+        \texttt{.venv/bin/uvicorn cloud\_mock.server:app --port 8000}
+      \item \textbf{Τερματικό 2 --- Εξομοιωτής Cooja GUI (16 Κόμβοι ή Εργοστάσιο $200\times 50\text{ m}$ 28 Κόμβων):}\\
+        \texttt{./scripts/run\_cooja.sh /home/user/workspace/wsn/simulation\_factory\_walls\_200x50.csc}
+      \item \textbf{Τερματικό 3 --- Live Streaming Fog Agent (\texttt{Qwen2.5-0.5B} + JEV):}\\
+        \texttt{.venv/bin/python fog\_node/fog\_agent.py contiki-ng/tools/cooja/COOJA.testlog --follow}
     \end{enumerate}
   \end{block}
-
-  \begin{exampleblock}{Παράδειγμα Σημασιολογικής Σύνοψης από το \texttt{Qwen2.5-0.5B}}
-    \emph{``Cloud logs show 8 readings with average temp 24.2C, vibration 0.30g, 0 elevated alerts, and battery 100-100\%.''}
+  \begin{exampleblock}{Πραγματικό Παράδειγμα Σημασιολογικής Σύνοψης από το \texttt{Qwen2.5-0.5B}}
+    \scriptsize \emph{``Cloud logs show 8 readings with average temp 24.2C, vibration 0.30g, 0 elevated alerts, and battery 100-100\%.''}
   \end{exampleblock}
 \end{frame}
 
-% ----------------------------------------------------------------------------
-\begin{frame}{Συμπεράσματα \& Μελλοντικά Βήματα}
+% Slide 30
+\begin{frame}{Συμπεράσματα}
+  \footnotesize
   \begin{itemize}
-    \item \textbf{Βασικό Εύρημα:} Τα SLMs στην άκρη του δικτύου προσφέρουν ουσιαστική σημασιολογική σύμπτυξη και διάγνωση, αλλά \emph{μόνο} όταν προστατεύονται από μηχανισμό επιλεκτικής ενεργοποίησης και βελτιστοποίησης πόρων (JEV).
-    \item \textbf{Μετρήσιμα Οφέλη:} $-56.1\%$ κίνηση Cloud, $-71.2\%$ ενέργεια Fog, $0.07\text{ ms}$ διάμεση απόκριση, $100\%$ αξιοπιστία στα επείγοντα συμβάντα.
-    \item \textbf{Μελλοντικές Επεκτάσεις:}
-      \begin{enumerate}
-        \item Κλειστός βρόχος ελέγχου (\texttt{CoAP PUT}) από το Fog προς τους αισθητήρες για προσαρμοστική δειγματοληψία.
-        \item Συνδυασμός με χρονοπρογραμματισμένο MAC (\texttt{6TiSCH/TSCH}) και κρυπτογραφία \texttt{OSCORE}.
-        \item Δοκιμή σε φυσική συστοιχία κόμβων \texttt{nRF52840} και Raspberry Pi 5.
-      \end{enumerate}
+    \item \textbf{Βιωσιμότητα Edge SLMs:} Αποδείξαμε ότι τα κβαντισμένα Μικρά Γλωσσικά Μοντέλα (\texttt{Qwen2.5-0.5B Q4\_K\_M}) μπορούν να εκτελεστούν τοπικά σε CPU με αποτύπωμα $<800\text{ MB}$ RAM, αλλά καθίστανται λειτουργικά βιώσιμα σε ροές WSN \textbf{μόνο} όταν προστατεύονται από στατιστική πύλη καινοτομίας και βελτιστοποιητή πόρων JEV.
+    \item \textbf{Τριπλό Ποσοτικό Όφελος:} Ταυτόχρονη μείωση κίνησης Cloud κατά \textbf{$56.1\%$--$64.7\%$}, μείωση υπολογιστικής ενέργειας Fog κατά \textbf{$71.2\%$}, διάμεση απόκριση \textbf{$0.07\text{ ms}$} και \textbf{$100.0\%$} ακαριαία παράδοση κρίσιμων βιομηχανικών συναγερμών ($F_1 = 0.973$).
+    \item \textbf{Χωρική Επίγνωση Ραδιοκάλυψης:} Τα πειράματα Ray-Tracing MRM σε εργοστάσια $1{,}000\text{ m}^2$ και $10{,}000\text{ m}^2$ ανέδειξαν τον ρόλο των διαδρόμων ως ασύρματων κυματοδηγών και την ανάγκη μόνιμης τροφοδοσίας στους κόμβους-πύλες θυρών λόγω $6.7\times$--$10.9\times$ υψηλότερου κύκλου εκπομπής.
   \end{itemize}
+\end{frame}
 
-  \vspace{0.3cm}
+% Slide 31
+\begin{frame}{Μελλοντικές Επεκτάσεις \& Ερευνητικές Κατευθύνσεις}
+  \footnotesize
+  \begin{enumerate}
+    \item \textbf{Κλειστός Βρόχος Ελέγχου Fog-to-WSN (\texttt{CoAP PUT / Observe}):} Δυναμική προσαρμογή της περιόδου δειγματοληψίας των ίδιων των motes (π.χ. αύξηση συχνότητας σε γειτονικούς κόμβους όταν το SLM ανιχνεύσει τοπική θερμική ανωμαλία).
+    \item \textbf{Ντετερμινιστικό MAC \& Ασφάλεια Αντικειμένου:} Αντικατάσταση του CSMA/CA από χρονοπρογραμματισμένο \textbf{6TiSCH (IEEE 802.15.4e TSCH)} για εγγυημένο άνω φράγμα καθυστέρησης στα 4-hop μονοπάτια του εργοστασίου, σε συνδυασμό με κρυπτογράφηση \textbf{OSCORE} (RFC 8613).
+    \item \textbf{Υλοποίηση σε Φυσική Συστοιχία Υλικού (Hardware Testbed):} Μεταφορά του firmware C σε κόμβους \texttt{nRF52840 / Zolertia} και εκτέλεση του Fog Agent σε \texttt{Raspberry Pi 5} με φυσική μέτρηση ρεύματος μέσω αισθητήρα \texttt{INA219}.
+  \end{enumerate}
+\end{frame}
+
+% Slide 32
+\begin{frame}{Ευχαριστίες \& Ερωτήσεις}
   \centering
-  \textbf{\Large Ευχαριστούμε! --- Ερωτήσεις;}
+  \vspace{0.6cm}
+  {\LARGE \textbf{Σας ευχαριστούμε πολύ για την προσοχή σας!}}\\[0.5cm]
+  {\large Είμαστε στη διάθεσή σας για ερωτήσεις, συζήτηση και ζωντανή επίδειξη.}\\[0.7cm]
+  \footnotesize
+  \begin{tabular}{rl}
+    \toprule
+    \textbf{Μάθημα:} & Δίκτυα ΙΙ (2026--2027) --- Θέμα 3 \\
+    \textbf{Τεχνολογίες:} & Contiki-NG $\cdot$ Cooja (UDGM \& MRM) $\cdot$ CoAP $\cdot$ RPL-Lite $\cdot$ \texttt{Qwen2.5-0.5B} $\cdot$ JEV $\cdot$ FastAPI \\
+    \textbf{Παραδοτέα:} & Κώδικας C/Python $\cdot$ 5-Seed \& $200\times 50\text{ m}$ Benchmarks $\cdot$ Τεχνική Αναφορά \& Παρουσίαση \\
+    \bottomrule
+  \end{tabular}
 \end{frame}
 
 \end{document}
