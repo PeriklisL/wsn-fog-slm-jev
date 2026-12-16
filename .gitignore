@@ -14,7 +14,13 @@ build/
 
 # Logs & temp
 *.log
+COOJA.testlog
+*~
+*.bak
+*.tmp
+*.swp
 .DS_Store
+Thumbs.db
 
 # Models
 models/
