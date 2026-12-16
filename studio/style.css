@@ -190,6 +190,15 @@ code {
   box-shadow: 0 0 8px var(--green);
 }
 
+.api-pill.ghpages {
+  border-color: rgba(56, 189, 248, 0.55);
+  color: #7dd3fc;
+}
+.api-pill.ghpages .dot {
+  background: var(--cyan);
+  box-shadow: 0 0 8px var(--cyan);
+}
+
 /* Main Workspace Layout */
 .workspace {
   height: calc(100vh - 54px);

@@ -1,5 +1,11 @@
 # Έξυπνη Ενδιάμεση Αποθήκευση & Συγκέντρωση Δεδομένων WSN στην Άκρη του Δικτύου (SLM + JEV)
 
+[![Launch Live 3D Studio](https://img.shields.io/badge/%E2%96%B6%20Launch%20Live%203D%20Studio-38BDF8?style=for-the-badge&logoColor=0B1120)](https://periklisl.github.io/wsn-fog-slm-jev/)
+
+**Ζωντανή 3D Προσομοίωση (GitHub Pages):** https://periklisl.github.io/wsn-fog-slm-jev/
+
+[![3D WebGL WSN-Fog-SLM Studio](studio/assets/preview.png)](https://periklisl.github.io/wsn-fog-slm-jev/)
+
 **Προαιρετική Εργασία Μαθήματος «Δίκτυα ΙΙ» (2026–2027) — Θέμα 3**  
 *Smart Edge Caching & Semantic Aggregation for Multi-Hop WSNs using Small Language Models (`Qwen2.5-0.5B-Instruct`) and Joint Energy-Value (`JEV`) Decision Optimization.*
 
@@ -19,8 +25,6 @@
    - **(1) Τοπολογία & Πακέτα CoAP:** Όλες τις τοπολογίες Cooja (`16-Node UDGM`, `1.000 m²` και `10.000 m² / 28-Node` βιομηχανικά εργοστάσια με 3D τοίχους πυρασφάλειας, ψυχρή αποθήκη, χαλύβδινα CNC και Cooja MRM 2.4 GHz RSSI ray-tracing heatmap), το δυναμικό δέντρο δρομολόγησης RPL (1–7 άλματα) και τα πακέτα CoAP σε κίνηση.
    - **(2) Αποφάσεις Fog (SLM + JEV):** Τον δυναμικό δείκτη $\nu_k \in [0,1]$, την πύλη καινοτομίας (`0.07 ms`) έναντι κλήσεων `Qwen2.5-0.5B-Instruct`, τις μπάρες ωφέλειας $U(a)$, τον δακτύλιο τοπικής μνήμης Fog Cache (`8 slots`), χρωματισμό δεσμών (`CACHE`, `SUMMARIZE`, `DIRECT_FORWARD`) και ζωντανή έγχυση βλαβών (θερμικό σοκ / κραδασμός) από οποιονδήποτε κόμβο.
    - **(3) Ζωντανά Γραφήματα & Πειραματικά Αποτελέσματα:** Διπλή λειτουργία **Cooja Log Replay** (`3.127` πραγματικά πακέτα από 9 αρχεία `.testlog`) ή **Live FastAPI Stream** (`/api/live`), συν ενσωματωμένο πίνακα αποτελεσμάτων 5-seed ablation και σύγκρισης εργοστασίων Open vs Walled.
-
-![3D WebGL WSN-Fog-SLM Studio](studio/assets/preview.png)
 
 ![Τοπολογία 16 Κόμβων Cooja](overleaf_report/figures/fig1_topology.png)
 

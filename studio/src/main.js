@@ -233,10 +233,12 @@ function initUI() {
   // FastAPI Ping
   document.getElementById("btnTestApi").addEventListener("click", () => pingFastApi());
 
-  // Auto-detect if served directly from FastAPI (/studio/)
+  // Auto-detect if served directly from FastAPI (/studio/) or GitHub Pages
   if (window.location.port === "8000" && window.location.protocol.startsWith("http")) {
     elFastApiUrl.value = window.location.origin;
     pingFastApi();
+  } else {
+    updateApiPill();
   }
 }
 
@@ -666,6 +668,9 @@ function updateApiPill() {
   if (appState.fastApiOnline) {
     elApiPill.className = "api-pill online";
     elApiText.textContent = appState.sourceMode === "live" ? "Live FastAPI :8000" : "FastAPI Online";
+  } else if (window.location.hostname.endsWith("github.io") && appState.sourceMode === "replay") {
+    elApiPill.className = "api-pill ghpages";
+    elApiText.textContent = "GitHub Pages Live";
   } else {
     elApiPill.className = "api-pill offline";
     elApiText.textContent = appState.sourceMode === "live" ? "FastAPI Offline" : "Replay Mode";
