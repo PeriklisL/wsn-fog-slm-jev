@@ -6,6 +6,7 @@ Orchestrates:
   3. Live Streaming Fog SLM + JEV Agent (Qwen2.5-0.5B-Instruct + JEV Optimizer)
 """
 
+import glob
 import os
 import queue
 import shutil
@@ -25,6 +26,20 @@ if not os.path.exists(VENV_PY):
 
 COOJA_DIR = os.path.join(ROOT_DIR, "contiki-ng", "tools", "cooja")
 COOJA_LOG = os.path.join(COOJA_DIR, "COOJA.testlog")
+
+
+def _find_cooja_java() -> str | None:
+    """Finds JDK 25+ (e.g. Gradle-downloaded Temurin 25) before falling back to system java."""
+    patterns = [
+        os.path.expanduser("~/.gradle/jdks/*25*/bin/java"),
+        os.path.expanduser("~/.gradle/jdks/*/bin/java"),
+        "/usr/lib/jvm/java-25-*/bin/java",
+    ]
+    for pat in patterns:
+        for path in sorted(glob.glob(pat)):
+            if os.access(path, os.X_OK):
+                return path
+    return shutil.which("java")
 
 SCENARIOS = [
     ("16-Node Multi-Hop UDGM (wsn/simulation.csc)", "wsn/simulation.csc", "experiments/logs/seed_101.testlog"),
@@ -241,14 +256,17 @@ class WSLControlCenterGUI:
         _, csc_rel, _ = self._get_selected_scenario()
         csc_abs = os.path.join(ROOT_DIR, csc_rel)
         cooja_jar = os.path.join(COOJA_DIR, "build", "libs", "cooja.jar")
+        java_bin = _find_cooja_java()
         self._append_log("SYS", f"Εκτέλεση Cooja Headless (--no-gui) για: {csc_rel}")
-        if os.path.exists(cooja_jar) and shutil.which("java"):
-            self._spawn("COOJA", ["java", "-Xshare:off", "-Xmx2G", "-jar", cooja_jar, "--no-gui", csc_abs], cwd=COOJA_DIR)
+        if os.path.exists(cooja_jar) and java_bin:
+            java_home = os.path.dirname(os.path.dirname(java_bin))
+            env_extra = {"JAVA_HOME": java_home, "PATH": f"{os.path.dirname(java_bin)}:{os.environ.get('PATH', '')}"}
+            self._spawn("COOJA", [java_bin, "-Xshare:off", "-Xmx2G", "-jar", cooja_jar, "--no-gui", "--autostart", csc_abs], cwd=COOJA_DIR, env_extra=env_extra)
         else:
             self._spawn(
                 "COOJA",
                 ["bash", os.path.join(ROOT_DIR, "scripts", "run_contiki.sh"),
-                 f"cd /home/user/contiki-ng/tools/cooja && java -Xshare:off -jar build/libs/cooja.jar --no-gui /home/user/workspace/{csc_rel}"],
+                 f"cd /home/user/contiki-ng/tools/cooja && java -Xshare:off -jar build/libs/cooja.jar --no-gui --autostart /home/user/workspace/{csc_rel}"],
             )
         self.status_cooja.set("● Cooja WSN: Headless")
         self.lbl_cooja.configure(fg="#38bdf8")
