@@ -53,9 +53,7 @@
 ├── experiments/                # Πρωτόκολλο 5-seed ablation, logs Cooja & scripts παραγωγής γραφημάτων
 ├── scripts/                    # Wrapper scripts για Docker Contiki-NG & Cooja GUI/Headless
 ├── overleaf_report/            # Πλήρης Τεχνική Αναφορά σε LaTeX + BibTeX (έτοιμη για Overleaf)
-├── overleaf_presentation/      # Διαφάνειες Παρουσίασης Beamer 16:9 (έτοιμες για Overleaf)
-├── overleaf_report.zip         # Έτοιμο πακέτο Upload Project στο Overleaf (Αναφορά)
-└── overleaf_presentation.zip   # Έτοιμο πακέτο Upload Project στο Overleaf (Παρουσίαση)
+└── overleaf_presentation/      # Διαφάνειες Παρουσίασης Beamer 16:9 (έτοιμες για Overleaf)
 ```
 
 ---

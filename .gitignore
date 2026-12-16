@@ -19,5 +19,8 @@ build/
 # Models
 models/
 
-# Local PDF documents
+# Local documents & archives
 *.pdf
+*.docx
+*.pptx
+*.zip
