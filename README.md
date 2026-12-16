@@ -26,7 +26,7 @@
    - **(2) Αποφάσεις Fog (SLM + JEV):** Τον δυναμικό δείκτη $\nu_k \in [0,1]$, την πύλη καινοτομίας (`0.07 ms`) έναντι κλήσεων `Qwen2.5-0.5B-Instruct`, τις μπάρες ωφέλειας $U(a)$, τον δακτύλιο τοπικής μνήμης Fog Cache (`8 slots`), χρωματισμό δεσμών (`CACHE`, `SUMMARIZE`, `DIRECT_FORWARD`) και ζωντανή έγχυση βλαβών (θερμικό σοκ / κραδασμός) από οποιονδήποτε κόμβο.
    - **(3) Ζωντανά Γραφήματα & Πειραματικά Αποτελέσματα:** Διπλή λειτουργία **Cooja Log Replay** (`3.127` πραγματικά πακέτα από 9 αρχεία `.testlog`) ή **Live FastAPI Stream** (`/api/live`), συν ενσωματωμένο πίνακα αποτελεσμάτων 5-seed ablation και σύγκρισης εργοστασίων Open vs Walled.
 
-![Τοπολογία 16 Κόμβων Cooja](overleaf_report/figures/fig1_topology.png)
+![Τοπολογία 16 Κόμβων Cooja](experiments/topology_16motes.png)
 
 ---
 
@@ -39,7 +39,7 @@
 | `Heuristic + JEV` | 12,726 | 58.48% | 0.04 ms | 0.16 J | 1.000* | 100.0% |
 | **`Hybrid SLM + JEV` (Προτεινόμενο)** | **13,447** | **56.13%** | **0.07 ms** | **677.7 J (-71.2%)** | **0.973** | **100.0%** |
 
-![Σύγκριση Ablation 4 Πολιτικών](overleaf_report/figures/fig2_ablation_4panel.png)
+![Σύγκριση Ablation 4 Πολιτικών](experiments/ablation_comparison.png)
 
 ---
 
@@ -51,9 +51,7 @@
 ├── cloud_mock/                 # FastAPI Cloud Ingestion Server & Live 3D Studio Host (/studio/)
 ├── studio/                     # Zero-dependency 3D WebGL & 2D Studio οπτικοποίησης WSN-Fog-SLM-Cloud
 ├── experiments/                # Πρωτόκολλο 5-seed ablation, logs Cooja & scripts παραγωγής γραφημάτων
-├── scripts/                    # Wrapper scripts για Docker Contiki-NG & Cooja GUI/Headless
-├── overleaf_report/            # Πλήρης Τεχνική Αναφορά σε LaTeX + BibTeX (έτοιμη για Overleaf)
-└── overleaf_presentation/      # Διαφάνειες Παρουσίασης Beamer 16:9 (έτοιμες για Overleaf)
+└── scripts/                    # Wrapper scripts για Docker Contiki-NG & Cooja GUI/Headless
 ```
 
 ---

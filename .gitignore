@@ -25,7 +25,9 @@ Thumbs.db
 # Models
 models/
 
-# Local documents & archives
+# Local documents, Overleaf sources & archives
+overleaf_report/
+overleaf_presentation/
 *.pdf
 *.docx
 *.pptx
