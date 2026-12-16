@@ -7,15 +7,42 @@ evaluates Semantic Value of Information (VoI) with the SLM, and executes JEV dec
 import argparse
 import json
 import os
+import queue
 import re
 import sys
+import threading
 import time
-from typing import Iterator, Optional
+from typing import Any, Dict, Iterator, Optional
+
+import requests
 
 # Ensure workspace root is in python path
 sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), "..")))
 
 from fog_node.jev_decision_engine import JEVDecisionEngine
+
+
+def _start_studio_mirror_worker(cloud_url: str) -> "queue.Queue[Optional[Dict[str, Any]]]":
+    """Streams live Fog JEV decisions asynchronously to the 3D Studio without adding latency."""
+    q: "queue.Queue[Optional[Dict[str, Any]]]" = queue.Queue(maxsize=512)
+
+    def _worker() -> None:
+        session = requests.Session()
+        endpoint = f"{cloud_url.rstrip('/')}/api/studio/event"
+        while True:
+            item = q.get()
+            if item is None:
+                break
+            try:
+                session.post(endpoint, json=item, timeout=0.35)
+            except Exception:
+                pass
+            finally:
+                q.task_done()
+
+    t = threading.Thread(target=_worker, daemon=True)
+    t.start()
+    return q
 
 
 def _follow_file(filepath: str, poll_interval: float = 0.25) -> Iterator[str]:
@@ -45,6 +72,7 @@ def run_fog_agent(
     print("==========================================================")
 
     engine = JEVDecisionEngine(evaluator_mode=mode)
+    studio_q = _start_studio_mirror_worker(engine.cloud_url)
     # Pre-load SLM up front in follow mode so first live alert has zero model-load delay
     if follow and engine.evaluator.slm is not None:
         engine.evaluator.slm.load()
@@ -72,6 +100,28 @@ def run_fog_agent(
                 data = json.loads(match.group(1))
                 action, details = engine.process_telemetry(data)
 
+                try:
+                    studio_q.put_nowait({
+                        "node": int(data["node"]),
+                        "seq": int(data.get("seq", 0)),
+                        "temp": float(data["temp"]),
+                        "vib": float(data["vib"]),
+                        "bat": int(data.get("bat", 100)),
+                        "nu_k": float(details["nu_k"]),
+                        "action": action,
+                        "utilities": details.get("utilities", {}),
+                        "used_slm_eval": bool(details.get("used_slm_eval", False)),
+                        "category": str(details.get("category", "ROUTINE")),
+                        "diagnosis": str(details.get("diagnosis", "")),
+                        "wall_latency_ms": float(details.get("wall_latency_ms", 0.0)),
+                        "bytes_sent": int(details.get("bytes_sent", 0)),
+                        "buffered_count": int(details.get("buffered_count", len(engine.cache_buffer))),
+                        "summary": details.get("summary"),
+                        "fog_stats": dict(engine.stats),
+                    })
+                except queue.Full:
+                    pass
+
                 slm_tag = "SLM" if details["used_slm_eval"] else "GATE"
                 buf_info = (
                     details.get("status")
@@ -88,6 +138,11 @@ def run_fog_agent(
                 print(f"Error parsing line: {line} -> {e}")
     except KeyboardInterrupt:
         print("\n🛑 Stopping Fog Node Agent...")
+    finally:
+        try:
+            studio_q.put_nowait(None)
+        except Exception:
+            pass
 
     print("\n==========================================================")
     print(" 📊 FOG NODE FINAL METRICS & SAVINGS SUMMARY")

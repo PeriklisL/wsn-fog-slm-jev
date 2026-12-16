@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>WSN-Fog-SLM 3D Studio — Έξυπνη Ενδιάμεση Αποθήκευση & JEV</title>
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <!-- Top Studio Header -->
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-icon">📡</div>
+      <div>
+        <h1>WSN-Fog-SLM 3D Studio</h1>
+        <p>Contiki-NG / Cooja • <code>Qwen2.5-0.5B-Instruct</code> • Βελτιστοποιητής <code>JEV</code></p>
+      </div>
+    </div>
+
+    <nav class="view-tabs" id="viewTabs">
+      <button class="tab-btn active" data-view="3d">🧊 3D WebGL</button>
+      <button class="tab-btn" data-view="split">🌗 Split 3D + 2D</button>
+      <button class="tab-btn" data-view="2d">🗺 2D Κάτοψη Cooja</button>
+      <button class="tab-btn" data-view="results">📊 Αποτελέσματα (5 Seeds & Εργοστάσια)</button>
+    </nav>
+
+    <div class="kpi-strip">
+      <div class="kpi-chip">
+        <span class="kpi-lbl">Πακέτα CoAP</span>
+        <span class="kpi-val" id="kpiPackets">0 / 0</span>
+      </div>
+      <div class="kpi-chip accent-green">
+        <span class="kpi-lbl">Εξοικονόμηση Backhaul</span>
+        <span class="kpi-val" id="kpiSavings">0.0%</span>
+      </div>
+      <div class="kpi-chip accent-cyan">
+        <span class="kpi-lbl">Καθυστέρηση Fog p50</span>
+        <span class="kpi-val" id="kpiLatency">0.07 ms</span>
+      </div>
+      <div class="kpi-chip accent-purple">
+        <span class="kpi-lbl">Ενέργεια Fog</span>
+        <span class="kpi-val" id="kpiEnergy">0.0 J</span>
+      </div>
+      <div class="api-pill offline" id="apiStatusPill" title="Κατάσταση σύνδεσης με FastAPI (cloud_mock/server.py)">
+        <span class="dot"></span>
+        <span id="apiStatusText">Replay Mode</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main 3-Column Studio Workspace -->
+  <main class="workspace">
+    <!-- Left Control Sidebar -->
+    <aside class="panel left-panel">
+      <section class="card">
+        <div class="card-title">1. Τοπολογία Cooja & Ροή Πακέτων</div>
+        <label class="field-lbl" for="scenarioSelect">Σενάριο Προσομοίωσης</label>
+        <select id="scenarioSelect" class="ctrl-select"></select>
+
+        <div class="row-2">
+          <div>
+            <label class="field-lbl" for="seedSelect">Cooja Seed</label>
+            <select id="seedSelect" class="ctrl-select"></select>
+          </div>
+          <div>
+            <label class="field-lbl" for="sourceModeSelect">Πηγή Ροής</label>
+            <select id="sourceModeSelect" class="ctrl-select">
+              <option value="replay">▶ Cooja Log Replay</option>
+              <option value="live">🔴 Live FastAPI Stream</option>
+            </select>
+          </div>
+        </div>
+
+        <div id="replayControls" class="playback-box">
+          <div class="btn-row">
+            <button id="btnPlayPause" class="btn primary">⏸ Παύση</button>
+            <button id="btnStep" class="btn" title="Επόμενο πακέτο CoAP">⏭ Βήμα</button>
+            <button id="btnReset" class="btn" title="Επανεκκίνηση σεναρίου">↺ Reset</button>
+          </div>
+
+          <div class="speed-row">
+            <span>Ταχύτητα:</span>
+            <div class="speed-btns" id="speedBtns">
+              <button data-speed="0.5">0.5×</button>
+              <button data-speed="1" class="active">1×</button>
+              <button data-speed="2.5">2.5×</button>
+              <button data-speed="6">6×</button>
+            </div>
+          </div>
+
+          <div class="scrubber-wrap">
+            <input type="range" id="timelineRange" min="0" max="100" value="0" />
+            <div class="scrubber-meta">
+              <span id="simTimeLabel">t = 0.0s</span>
+              <span id="simProgressLabel">0 πακέτα</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="fastapi-box">
+          <div class="row-between">
+            <label class="chk-label">
+              <input type="checkbox" id="chkPushFastApi" />
+              <span>Αποστολή στο FastAPI Cloud</span>
+            </label>
+            <button id="btnTestApi" class="btn-mini">Ping :8000</button>
+          </div>
+          <input type="text" id="fastApiUrlInput" class="ctrl-input" value="http://127.0.0.1:8000" />
+        </div>
+      </section>
+
+      <section class="card">
+        <div class="card-title">2. Πολιτική Fog SLM & Βελτιστοποιητής JEV</div>
+        <label class="field-lbl" for="policySelect">Ενεργή Πολιτική Αποφάσεων</label>
+        <select id="policySelect" class="ctrl-select highlight">
+          <option value="hybrid_slm">★ Hybrid SLM + JEV (Προτεινόμενο)</option>
+          <option value="heuristic_jev">Heuristic + JEV (Χωρίς SLM)</option>
+          <option value="always_slm">Always-SLM + JEV (Κορεσμός Fog)</option>
+          <option value="send_all">Send-All (Cloud-Only Baseline)</option>
+        </select>
+
+        <div class="slider-group">
+          <div class="slider-hdr"><span>Πύλη Καινοτομίας SLM (τ)</span><code id="valTau">0.25</code></div>
+          <input type="range" id="rngTau" min="0.05" max="0.75" step="0.05" value="0.25" />
+
+          <div class="slider-hdr"><span>Βάρος Αξίας (w_v)</span><code id="valWv">0.55</code></div>
+          <input type="range" id="rngWv" min="0.10" max="0.90" step="0.05" value="0.55" />
+
+          <div class="slider-hdr"><span>Βάρος Ενέργειας Fog (w_e)</span><code id="valWe">0.20</code></div>
+          <input type="range" id="rngWe" min="0.00" max="0.70" step="0.05" value="0.20" />
+
+          <div class="slider-hdr"><span>Βάρος Κόστους Backhaul (w_t)</span><code id="valWt">0.25</code></div>
+          <input type="range" id="rngWt" min="0.00" max="0.70" step="0.05" value="0.25" />
+
+          <div class="slider-hdr"><span>Παράθυρο Fog Cache (K)</span><code id="valCacheK">8</code></div>
+          <input type="range" id="rngCacheK" min="4" max="14" step="1" value="8" />
+        </div>
+      </section>
+
+      <section class="card">
+        <div class="card-title">3. Επιθεώρηση Κόμβου & Έγχυση Βλάβης</div>
+        <div class="node-inspector" id="nodeInspector">
+          <div class="node-hdr">
+            <span class="node-badge" id="inspId">N4</span>
+            <div>
+              <div class="node-role" id="inspRole">Inner RPL Relay SE</div>
+              <div class="node-zone" id="inspZone">Inner Ring (1-Hop)</div>
+            </div>
+          </div>
+          <div class="node-grid">
+            <div><span>RPL Γονέας:</span><strong id="inspParent">N1</strong></div>
+            <div><span>Άλματα (Hops):</span><strong id="inspHops">1</strong></div>
+            <div><span>RSSI / ETX:</span><strong id="inspRssi">-72 dBm / 1.04</strong></div>
+            <div><span>Energest TX:</span><strong id="inspDuty">0.445%</strong></div>
+            <div><span>Τελ. Μέτρηση:</span><strong id="inspTelemetry">24.5°C | 0.32g</strong></div>
+            <div><span>Τελ. Απόφαση:</span><strong id="inspAction">—</strong></div>
+          </div>
+        </div>
+
+        <div class="inject-title">Ζωντανή Έγχυση Πακέτου CoAP από τον Κόμβο:</div>
+        <div class="inject-btns">
+          <button id="btnInjectThermal" class="btn danger">🔥 Θερμικό Σοκ (92°C)</button>
+          <button id="btnInjectVib" class="btn warn">📳 Κραδασμός (5.6g)</button>
+          <button id="btnInjectWarn" class="btn subtle">⚠ Ήπια Drift (46°C)</button>
+          <button id="btnInjectNormal" class="btn subtle">✅ Κανονικό (24°C)</button>
+        </div>
+      </section>
+    </aside>
+
+    <!-- Center 3D / 2D / Results Stage -->
+    <section class="stage-container">
+      <!-- Floating Viewport Toolbar -->
+      <div class="stage-toolbar" id="stageToolbar">
+        <div class="scenario-banner">
+          <strong id="stageTitle">16-Node Multi-Hop Industrial WSN</strong>
+          <span id="stageSubtitle">Cooja Contiki-NG • 2-Hop RPL-Lite MRHOF</span>
+        </div>
+        <div class="cam-controls">
+          <button class="tool-btn" data-cam="iso">🏢 3D Iso</button>
+          <button class="tool-btn" data-cam="top">🦅 Κάτοψη 3D</button>
+          <button class="tool-btn" data-cam="fog">🧠 Fog & Root</button>
+          <button class="tool-btn" data-cam="node">📡 Κόμβος POV</button>
+          <span class="sep"></span>
+          <button class="tool-btn active" id="btnToggleHeatmap">🌡 2.4 GHz RSSI</button>
+          <button class="tool-btn" id="btnToggleXray">🧱 X-Ray Τοίχοι</button>
+          <button class="tool-btn active" id="btnToggleLabels">🏷 Ετικέτες</button>
+        </div>
+      </div>
+
+      <!-- 3D & 2D Canvases -->
+      <div class="viewports-grid mode-3d" id="viewportsGrid">
+        <div class="viewport-pane" id="pane3d">
+          <canvas id="glCanvas"></canvas>
+          <canvas id="hud3dCanvas"></canvas>
+          <div class="pane-tag">3D WebGL • Αριστερό κλικ: Περιστροφή • Δεξί/Shift: Μετακίνηση • Ροδέλα: Zoom • Κλικ σε κόμβο: Επιλογή</div>
+        </div>
+        <div class="viewport-pane hidden" id="pane2d">
+          <canvas id="map2dCanvas"></canvas>
+          <div class="pane-tag">2D Αρχιτεκτονική Κάτοψη Cooja & MRM RF Probe</div>
+        </div>
+      </div>
+
+      <!-- Experimental Results & Benchmarks Overlay Tab -->
+      <div class="results-view hidden" id="resultsView">
+        <div class="results-header">
+          <div>
+            <h2>Πειραματικά Αποτελέσματα: 5-Seed Ablation (1.169 Πακέτα CoAP) & Εργοστάσια MRM</h2>
+            <p>Πλήρη δεδομένα από τα πραγματικά πειράματα Contiki-NG/Cooja, <code>Qwen2.5-0.5B-Instruct (Q4_K_M)</code> και βελτιστοποιητή <code>JEV</code>.</p>
+          </div>
+          <button class="btn primary" id="btnBackTo3D">🧊 Επιστροφή στο 3D Studio</button>
+        </div>
+
+        <div class="results-charts-grid">
+          <div class="chart-box"><canvas id="resChartBackhaul"></canvas></div>
+          <div class="chart-box"><canvas id="resChartEnergy"></canvas></div>
+          <div class="chart-box"><canvas id="resChartSeeds"></canvas></div>
+          <div class="chart-box"><canvas id="resChartFactory"></canvas></div>
+        </div>
+
+        <div class="results-tables-grid">
+          <div class="table-card">
+            <h3>Σύγκριση 4 Πολιτικών (Διάμεσος 5 Seeds — Θέμα 3)</h3>
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Πολιτική</th>
+                  <th>Backhaul (B)</th>
+                  <th>Εξοικονόμηση</th>
+                  <th>Fog p50</th>
+                  <th>Ενέργεια / 100 pkts</th>
+                  <th>F1-Score</th>
+                  <th>Άμεση Προώθηση Κρίσιμων</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><code>Send-All (Cloud)</code></td>
+                  <td>31,037 B</td>
+                  <td>0.00%</td>
+                  <td>&lt; 0.05 ms</td>
+                  <td>~0.0 J</td>
+                  <td>—</td>
+                  <td>100.0%</td>
+                </tr>
+                <tr>
+                  <td><code>Always-SLM</code></td>
+                  <td>~13,900 B</td>
+                  <td>55.21%</td>
+                  <td>1,449.7 ms</td>
+                  <td>2,355.3 J</td>
+                  <td>0.824</td>
+                  <td>100.0%</td>
+                </tr>
+                <tr>
+                  <td><code>Heuristic + JEV</code></td>
+                  <td>12,726 B</td>
+                  <td>58.48%</td>
+                  <td>0.04 ms</td>
+                  <td>0.16 J</td>
+                  <td>1.000*</td>
+                  <td>100.0%</td>
+                </tr>
+                <tr class="row-highlight">
+                  <td><strong><code>Hybrid SLM + JEV</code> ★</strong></td>
+                  <td><strong>13,447 B</strong></td>
+                  <td><strong>56.13%</strong></td>
+                  <td><strong>0.07 ms</strong></td>
+                  <td><strong>677.7 J (-71.2%)</strong></td>
+                  <td><strong>0.973</strong></td>
+                  <td><strong>100.0%</strong></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="table-card">
+            <h3>Βιομηχανικά Εργοστάσια Cooja MRM Ray-Tracing (Open vs Walled)</h3>
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Τοπολογία Εργοστασίου</th>
+                  <th>Κόμβοι</th>
+                  <th>PDR</th>
+                  <th>WSN p50</th>
+                  <th>WSN p95</th>
+                  <th>Βάθος RPL</th>
+                  <th>3D Προβολή</th>
+                </tr>
+              </thead>
+              <tbody id="factoryBenchTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bottom Legend Bar -->
+      <footer class="legend-bar" id="legendBar">
+        <span><i class="swatch root"></i> Root / Gateway (N1)</span>
+        <span><i class="swatch relay"></i> RPL Relay (1-Hop / Spine)</span>
+        <span><i class="swatch leaf"></i> CoAP Sensor</span>
+        <span class="sep"></span>
+        <span><i class="swatch cache"></i> <strong>CACHE</strong> (0 B Backhaul)</span>
+        <span><i class="swatch sum"></i> <strong>SUMMARIZE</strong> (Σύνοψη SLM)</span>
+        <span><i class="swatch direct"></i> <strong>DIRECT_FORWARD</strong> (Επείγον)</span>
+        <span class="sep"></span>
+        <span><i class="swatch firewall"></i> Τοίχος Πυρασφάλειας / Ψυχρής Αποθήκης / CNC</span>
+      </footer>
+    </section>
+
+    <!-- Right Fog SLM + JEV & Charts Panel -->
+    <aside class="panel right-panel">
+      <section class="card">
+        <div class="card-title">Αξιολόγηση Fog Agent (SLM + JEV)</div>
+        <div class="decision-hero">
+          <div class="voi-box">
+            <span class="voi-lbl">Δείκτης VoI (ν_k)</span>
+            <strong class="voi-num" id="liveVoiVal">0.08</strong>
+            <span class="slm-badge gate" id="liveSlmBadge">FAST GATE • 0.07 ms</span>
+          </div>
+          <div class="act-box">
+            <span class="voi-lbl">Απόφαση JEV</span>
+            <div class="action-pill cache" id="liveActionPill">CACHE</div>
+            <span class="bytes-lbl" id="liveBytesSent">0 B ➔ Cloud</span>
+          </div>
+        </div>
+
+        <div class="cache-slots-wrap">
+          <div class="row-between">
+            <span class="field-lbl">Fog Local Cache Buffer</span>
+            <code id="cacheCountLabel">0 / 8 πακέτα</code>
+          </div>
+          <div class="cache-slots" id="cacheSlotsBar"></div>
+        </div>
+
+        <div class="summary-terminal" id="slmDiagnosisBox">
+          <div class="term-hdr">🧠 Τελευταία Διάγνωση / Σημασιολογική Σύνοψη SLM</div>
+          <div class="term-body" id="slmSummaryText">Εκκίνηση προσομοίωσης ροής τηλεμετρίας CoAP...</div>
+        </div>
+      </section>
+
+      <section class="card chart-card">
+        <div class="card-title">Συνάρτηση Ωφέλειας JEV U(a)</div>
+        <canvas id="chartUtility" class="side-chart utility-h"></canvas>
+      </section>
+
+      <section class="card chart-card">
+        <div class="card-title">Ζωντανή Ροή VoI (ν_k) & Κλήσεις SLM</div>
+        <canvas id="chartVoi" class="side-chart"></canvas>
+      </section>
+
+      <section class="card chart-card">
+        <div class="card-title">Σωρευτική Κίνηση Backhaul (Send-All vs JEV)</div>
+        <canvas id="chartBackhaul" class="side-chart"></canvas>
+        <div class="counters-grid">
+          <div class="cnt-item cyan"><span>CACHE</span><strong id="cntCache">0</strong></div>
+          <div class="cnt-item purple"><span>SUMMARIZE</span><strong id="cntSum">0</strong></div>
+          <div class="cnt-item red"><span>DIRECT</span><strong id="cntDirect">0</strong></div>
+          <div class="cnt-item gold"><span>SLM / Skip</span><strong id="cntSlm">0 / 0</strong></div>
+        </div>
+      </section>
+
+      <section class="card log-card">
+        <div class="card-title">Ζωντανό Ιστορικό Πακέτων CoAP ➔ Fog ➔ Cloud</div>
+        <div class="event-feed" id="eventFeed"></div>
+      </section>
+    </aside>
+  </main>
+
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>

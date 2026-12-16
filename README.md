@@ -13,7 +13,14 @@
 2. **Fog Agent Tier (`fog_node/` — Python + `llama.cpp`):**  
    Υβριδικός πράκτορας που συνδυάζει ταχύτατη στατιστική πύλη καινοτομίας (`0.07 ms`) με τοπικό κβαντισμένο SLM **`Qwen2.5-0.5B-Instruct (Q4_K_M)`** για παραγωγή δυναμικού δείκτη **Value of Information ($\nu_k \in [0,1]$)** και σημασιολογική σύνοψη παραθύρων, τροφοδοτώντας τον βελτιστοποιητή **JEV** (`CACHE`, `SUMMARIZE`, `DIRECT_FORWARD`).
 3. **Cloud Ingestion Backend (`cloud_mock/` — FastAPI):**  
-   REST endpoints λήψης επειγόντων συμβάντων (`/api/telemetry/urgent`), σημασιολογικών συνόψεων (`/api/telemetry/summary`) και στατιστικών (`/api/stats`).
+   REST endpoints λήψης επειγόντων συμβάντων (`/api/telemetry/urgent`), σημασιολογικών συνόψεων (`/api/telemetry/summary`), στατιστικών (`/api/stats`) και ζωντανής ροής αποφάσεων (`/api/live`) για το 3D WebGL Studio (`/studio/`).
+4. **3D WebGL & 2D Interactive Studio (`studio/` — Zero-Dependency ES Modules):**  
+   Διαδραστικό περιβάλλον τρισδιάστατης (WebGL) και δισδιάστατης (2D CAD/Cooja) οπτικοποίησης που παρουσιάζει σε πραγματικό χρόνο:
+   - **(1) Τοπολογία & Πακέτα CoAP:** Όλες τις τοπολογίες Cooja (`16-Node UDGM`, `1.000 m²` και `10.000 m² / 28-Node` βιομηχανικά εργοστάσια με 3D τοίχους πυρασφάλειας, ψυχρή αποθήκη, χαλύβδινα CNC και Cooja MRM 2.4 GHz RSSI ray-tracing heatmap), το δυναμικό δέντρο δρομολόγησης RPL (1–7 άλματα) και τα πακέτα CoAP σε κίνηση.
+   - **(2) Αποφάσεις Fog (SLM + JEV):** Τον δυναμικό δείκτη $\nu_k \in [0,1]$, την πύλη καινοτομίας (`0.07 ms`) έναντι κλήσεων `Qwen2.5-0.5B-Instruct`, τις μπάρες ωφέλειας $U(a)$, τον δακτύλιο τοπικής μνήμης Fog Cache (`8 slots`), χρωματισμό δεσμών (`CACHE`, `SUMMARIZE`, `DIRECT_FORWARD`) και ζωντανή έγχυση βλαβών (θερμικό σοκ / κραδασμός) από οποιονδήποτε κόμβο.
+   - **(3) Ζωντανά Γραφήματα & Πειραματικά Αποτελέσματα:** Διπλή λειτουργία **Cooja Log Replay** (`3.127` πραγματικά πακέτα από 9 αρχεία `.testlog`) ή **Live FastAPI Stream** (`/api/live`), συν ενσωματωμένο πίνακα αποτελεσμάτων 5-seed ablation και σύγκρισης εργοστασίων Open vs Walled.
+
+![3D WebGL WSN-Fog-SLM Studio](studio/assets/preview.png)
 
 ![Τοπολογία 16 Κόμβων Cooja](overleaf_report/figures/fig1_topology.png)
 
@@ -37,7 +44,8 @@
 ```text
 ├── wsn/                        # Κώδικας C Contiki-NG (CoAP CON + RPL + Energest) & Cooja (.csc / .js)
 ├── fog_node/                   # Υβριδικός SLM Engine (Qwen2.5-0.5B), VoI Evaluator & JEV Optimizer
-├── cloud_mock/                 # FastAPI Cloud Ingestion Server
+├── cloud_mock/                 # FastAPI Cloud Ingestion Server & Live 3D Studio Host (/studio/)
+├── studio/                     # Zero-dependency 3D WebGL & 2D Studio οπτικοποίησης WSN-Fog-SLM-Cloud
 ├── experiments/                # Πρωτόκολλο 5-seed ablation, logs Cooja & scripts παραγωγής γραφημάτων
 ├── scripts/                    # Wrapper scripts για Docker Contiki-NG & Cooja GUI/Headless
 ├── overleaf_report/            # Πλήρης Τεχνική Αναφορά σε LaTeX + BibTeX (έτοιμη για Overleaf)
@@ -88,3 +96,17 @@ git clone --depth 1 --recurse-submodules https://github.com/contiki-ng/contiki-n
 .venv/bin/python experiments/run_multi_seed.py
 .venv/bin/python experiments/generate_report_figures.py
 ```
+
+### 5. Εκτέλεση 3D WebGL & 2D WSN-Fog-SLM Studio
+Το `studio/` δεν έχει καμία εξωτερική εξάρτηση (pure WebGL + HTML5 Canvas ES modules) και εκτελείται είτε αυτόνομα (Replay Mode πάνω στα 9 πραγματικά Cooja logs) είτε συνδεδεμένο ζωντανά με τον FastAPI server:
+
+- **Επιλογή Α — Μέσω του FastAPI Cloud Server (Live & Replay):**
+  ```bash
+  .venv/bin/uvicorn cloud_mock.server:app --port 8000
+  # Άνοιγμα στον browser: http://127.0.0.1:8000/studio/
+  ```
+- **Επιλογή Β — Αυτόνομα χωρίς backend (Zero-Dependency Replay & Interactive Fault Injection):**
+  ```bash
+  python3 -m http.server 8080 --directory studio
+  # Άνοιγμα στον browser: http://127.0.0.1:8080/
+  ```
