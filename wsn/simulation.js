@@ -8,8 +8,11 @@ var rx = 0;
 while (true) {
   if (msg) {
     if (msg.indexOf("[FOG_INPUT]") !== -1 ||
+        msg.indexOf("[FOG_BATTERY]") !== -1 ||
         msg.indexOf("MTR|TX|") !== -1 ||
         msg.indexOf("MTR|RX|") !== -1 ||
+        msg.indexOf("MTR|BAT_TX|") !== -1 ||
+        msg.indexOf("MTR|BAT_RX|") !== -1 ||
         msg.indexOf("MTR|ENERGY|") !== -1) {
       log.log((time / 1000000.0).toFixed(3) + " " + msg + "\n");
       if (msg.indexOf("MTR|TX|") !== -1) tx++;

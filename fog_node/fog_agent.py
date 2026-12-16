@@ -80,6 +80,7 @@ def run_fog_agent(
               f"(RSS: {engine.evaluator.slm.get_ram_mb():.1f} MB). Listening for telemetry...\n")
 
     pattern = re.compile(r"\[FOG_INPUT\]\s*(\{.*\})")
+    bat_pattern = re.compile(r"\[FOG_BATTERY\]\s*(\{.*\})")
 
     if input_file_path and follow:
         lines_stream = _follow_file(input_file_path)
@@ -92,6 +93,27 @@ def run_fog_agent(
     try:
         for line in lines_stream:
             line = line.strip()
+            bat_match = bat_pattern.search(line)
+            if bat_match:
+                try:
+                    bdata = json.loads(bat_match.group(1))
+                    print(
+                        f"🔋 Node {bdata['node']:>2} | Bat:{bdata['bat']:>3}% ({bdata.get('mv', 3300)} mV) | "
+                        f"TX Duty:{bdata.get('tx_duty_pct', 0.0):>5.2f}% | Status: {bdata.get('status', 'OK')}",
+                        flush=True,
+                    )
+                    try:
+                        requests.post(
+                            f"{engine.cloud_url}/api/telemetry/battery",
+                            json={**bdata, "timestamp": time.time()},
+                            timeout=0.35,
+                        )
+                    except Exception:
+                        pass
+                except Exception as e:
+                    print(f"Error parsing battery line: {line} -> {e}")
+                continue
+
             match = pattern.search(line)
             if not match:
                 continue

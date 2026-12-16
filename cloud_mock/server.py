@@ -63,6 +63,16 @@ class SummaryTelemetry(BaseModel):
     timestamp: float
 
 
+class BatteryTelemetry(BaseModel):
+    node: int
+    seq: int
+    bat: int
+    mv: int
+    tx_duty_pct: float = 0.0
+    status: str = "OK"
+    timestamp: float
+
+
 class StudioDecisionEvent(BaseModel):
     node: int
     seq: int
@@ -132,6 +142,25 @@ async def receive_summary_telemetry(payload: SummaryTelemetry, request: Request)
     cloud_stats["events_log"].append(entry)
     print(f"[CLOUD 📊 SUMMARY] Window: {payload.window_size} msgs | Summary: '{payload.summary_text}' | {body_bytes} bytes")
     return {"status": "acknowledged", "type": "SUMMARY", "processed_bytes": body_bytes}
+
+
+@app.post("/api/telemetry/battery")
+async def receive_battery_telemetry(payload: BatteryTelemetry, request: Request):
+    body_bytes = len(await request.body())
+    cloud_stats["total_bytes_received"] += body_bytes
+    entry = {
+        "type": "BATTERY",
+        "node": payload.node,
+        "seq": payload.seq,
+        "bat": payload.bat,
+        "mv": payload.mv,
+        "tx_duty_pct": payload.tx_duty_pct,
+        "status": payload.status,
+        "bytes": body_bytes,
+    }
+    cloud_stats["events_log"].append(entry)
+    print(f"[CLOUD 🔋 BATTERY] Node {payload.node} | Bat: {payload.bat}% ({payload.mv} mV) | TX Duty: {payload.tx_duty_pct:.2f}% | {payload.status}")
+    return {"status": "acknowledged", "type": "BATTERY", "processed_bytes": body_bytes}
 
 
 @app.post("/api/studio/event")

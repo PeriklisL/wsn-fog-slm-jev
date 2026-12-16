@@ -26,6 +26,7 @@
 #define ROOT_NODE_ID 1
 #define SEND_INTERVAL (5 * CLOCK_SECOND)
 #define ENERGY_REPORT_CYCLES 6 /* Report Energest every ~30s */
+#define BATTERY_REPORT_CYCLES 6 /* Send CoAP /battery status every ~30-35s */
 
 static coap_endpoint_t root_ep;
 static uint8_t root_ep_ready = 0;
@@ -101,6 +102,66 @@ res_telemetry_post_handler(coap_message_t *request,
 }
 
 /*---------------------------------------------------------------------------*/
+/* CoAP /battery Resource Handler on Node 1 (Periodic Battery & Health)      */
+/*---------------------------------------------------------------------------*/
+static void res_battery_post_handler(coap_message_t *request,
+                                     coap_message_t *response,
+                                     uint8_t *buffer,
+                                     uint16_t preferred_size,
+                                     int32_t *offset);
+
+RESOURCE(res_battery,
+         "title=\"Node Battery & Health Status\";rt=\"Battery\"",
+         NULL,
+         res_battery_post_handler,
+         NULL,
+         NULL);
+
+static void
+res_battery_post_handler(coap_message_t *request,
+                         coap_message_t *response,
+                         uint8_t *buffer,
+                         uint16_t preferred_size,
+                         int32_t *offset)
+{
+  const uint8_t *payload = NULL;
+  int datalen = coap_get_payload(request, &payload);
+
+  if(datalen <= 0 || payload == NULL) {
+    coap_set_status_code(response, BAD_REQUEST_4_00);
+    return;
+  }
+
+  char rx_buf[96];
+  uint16_t len = (uint16_t)datalen < sizeof(rx_buf) - 1 ? (uint16_t)datalen : sizeof(rx_buf) - 1;
+  memcpy(rx_buf, payload, len);
+  rx_buf[len] = '\0';
+
+  /* Format: node_id|bat_seq|bat_pct|mv|tx_duty_x100 */
+  unsigned int src_id = 0, bat_seq = 0, bat_pct = 100, mv = 3300, tx_duty_x100 = 0;
+  int fields = sscanf(rx_buf, "%u|%u|%u|%u|%u",
+                      &src_id, &bat_seq, &bat_pct, &mv, &tx_duty_x100);
+
+  if(fields == 5) {
+    const char *bat_status = (bat_pct <= 15) ? "CRITICAL_BATTERY"
+                           : (bat_pct <= 30) ? "LOW_BATTERY"
+                           : "OK";
+    printf("[FOG_BATTERY] {\"node\":%u,\"seq\":%u,\"bat\":%u,\"mv\":%u,\"tx_duty_pct\":%u.%02u,\"status\":\"%s\",\"coap_bytes\":%u}\n",
+           src_id, bat_seq, bat_pct, mv,
+           tx_duty_x100 / 100, tx_duty_x100 % 100,
+           bat_status, len);
+    printf("MTR|BAT_RX|%u|%u|%u\n", src_id, bat_seq, bat_pct);
+
+    const char *ack_msg = "OK";
+    memcpy(buffer, ack_msg, 2);
+    coap_set_status_code(response, CREATED_2_01);
+    coap_set_payload(response, buffer, 2);
+  } else {
+    coap_set_status_code(response, BAD_REQUEST_4_00);
+  }
+}
+
+/*---------------------------------------------------------------------------*/
 /* CoAP Client Response Callback                                             */
 /*---------------------------------------------------------------------------*/
 static void
@@ -153,7 +214,8 @@ PROCESS_THREAD(sensor_node_process, ev, data)
   if(node_id == ROOT_NODE_ID) {
     NETSTACK_ROUTING.root_start();
     coap_activate_resource(&res_telemetry, "telemetry");
-    LOG_INFO("Node %u configured as RPL Root + CoAP Fog Gateway (/telemetry)\n", node_id);
+    coap_activate_resource(&res_battery, "battery");
+    LOG_INFO("Node %u configured as RPL Root + CoAP Fog Gateway (/telemetry, /battery)\n", node_id);
   } else {
     LOG_INFO("Node %u started as CoAP Sensor Client. Waiting for RPL DAG...\n", node_id);
   }
@@ -246,9 +308,29 @@ PROCESS_THREAD(sensor_node_process, ev, data)
       }
     }
 
-    /* Αναφορά κατανάλωσης ενέργειας σε προκαθορισμένο πλήθος κύκλων */
+    /* Αναφορά κατανάλωσης ενέργειας & αποστολή CoAP battery status ανά μεγάλο διάστημα (~30-35s) */
     if(cycle_count % ENERGY_REPORT_CYCLES == 0) {
       log_energest_metrics();
+    }
+
+    if(node_id != ROOT_NODE_ID && (cycle_count % BATTERY_REPORT_CYCLES == 0) && root_ep_ready) {
+      static uint16_t bat_seq = 0;
+      bat_seq++;
+
+      unsigned long long total = (unsigned long long)ENERGEST_GET_TOTAL_TIME();
+      unsigned long long tx_t = (unsigned long long)energest_type_time(ENERGEST_TYPE_TRANSMIT);
+      unsigned int tx_duty_x100 = (total > 0) ? (unsigned int)((tx_t * 10000ULL) / total) : 0;
+      unsigned int mv = 2400 + (unsigned int)battery * 9; /* 2400 mV (0%) .. 3300 mV (100%) */
+
+      snprintf(tx_buf, sizeof(tx_buf), "%u|%u|%u|%u|%u",
+               node_id, bat_seq, (unsigned int)battery, mv, tx_duty_x100);
+
+      printf("MTR|BAT_TX|%u|%u|%u\n", node_id, bat_seq, (unsigned int)battery);
+
+      coap_init_message(request, COAP_TYPE_CON, COAP_POST, 0);
+      coap_set_header_uri_path(request, "battery");
+      coap_set_payload(request, (uint8_t *)tx_buf, strlen(tx_buf));
+      COAP_BLOCKING_REQUEST(&root_ep, request, client_response_handler);
     }
 
     etimer_set(&periodic_timer, SEND_INTERVAL + (random_rand() % (2 * CLOCK_SECOND)));
