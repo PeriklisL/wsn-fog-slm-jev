@@ -1,8 +1,6 @@
 name: Deploy WSN-Fog-SLM 3D Studio to GitHub Pages
 
 on:
-  push:
-    branches: ["main"]
   workflow_dispatch:
 
 permissions:
