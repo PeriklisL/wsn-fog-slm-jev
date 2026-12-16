@@ -5,14 +5,16 @@
 import { computeCoojaRssi, rssiToColor } from "./jev_engine.js";
 
 export class StudioRenderer2D {
-  constructor(canvas, onSelectNode) {
+  constructor(canvas, onSelectNode, onMapAction = null) {
     this.canvas = canvas;
     this.ctx = canvas.getContext("2d");
     this.onSelectNode = onSelectNode;
+    this.onMapAction = onMapAction;
     this.scenario = null;
     this.showHeatmap = true;
     this.heatmapOffscreen = null;
     this.hoverProbe = null;
+    this.activeTool = "select";
     this.transform = { ox: 0, oy: 0, scale: 1 };
 
     this._bindEvents();
@@ -44,10 +46,27 @@ export class StudioRenderer2D {
     });
 
     this.canvas.addEventListener("click", (e) => {
-      if (!this.scenario || !this.onSelectNode) return;
+      if (!this.scenario) return;
       const rect = this.canvas.getBoundingClientRect();
       const sx = e.clientX - rect.left;
       const sy = e.clientY - rect.top;
+      const mx = (sx - this.transform.ox) / this.transform.scale;
+      const my = (sy - this.transform.oy) / this.transform.scale;
+
+      if (
+        this.activeTool &&
+        this.activeTool !== "select" &&
+        this.onMapAction &&
+        mx >= 0 &&
+        mx <= this.scenario.width &&
+        my >= 0 &&
+        my <= this.scenario.height
+      ) {
+        this.onMapAction(mx, my, this.activeTool);
+        return;
+      }
+
+      if (!this.onSelectNode) return;
       let best = null;
       let minD = 20;
       for (const n of this.scenario.nodes) {
@@ -61,6 +80,10 @@ export class StudioRenderer2D {
       }
       if (best !== null) this.onSelectNode(best);
     });
+  }
+
+  refreshEnvironment() {
+    this._bakeHeatmap();
   }
 
   setScenario(scenario) {

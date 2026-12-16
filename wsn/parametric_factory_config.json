@@ -1,0 +1,38 @@
+{
+  "title": "Parametric 200x50m Factory (28 Nodes, Cooja MRM)",
+  "width": 200.0,
+  "height": 50.0,
+  "seed": 101,
+  "mrm_params": {
+    "frequency": "2400.0",
+    "tx_power": "0.0",
+    "rx_sensitivity": "-92.5",
+    "bg_noise_mean": "-100.0",
+    "bg_noise_var": "1.5",
+    "snr_threshold": "6.0",
+    "system_gain_mean": "-11.5",
+    "system_gain_var": "1.2",
+    "rt_disallow_direct_path": "false",
+    "rt_ignore_non_direct": "false",
+    "rt_fspl_on_total_length": "true",
+    "rt_max_rays": "2",
+    "rt_max_refractions": "2",
+    "rt_max_reflections": "0",
+    "rt_max_diffractions": "0",
+    "rt_refrac_coefficient": "-6.5",
+    "rt_reflec_coefficient": "-5.0",
+    "obstacle_attenuation": "-14.0",
+    "captureEffect": "true"
+  },
+  "custom_objects": [
+    {
+      "x": 52.0,
+      "y": 21.5,
+      "w": 3.0,
+      "h": 7.0,
+      "z": 3.2,
+      "kind": "Steel AGV Barrier",
+      "comment": "Παράδειγμα πρόσθετου μεταλλικού εμποδίου στον κεντρικό διάδρομο"
+    }
+  ]
+}

@@ -591,6 +591,10 @@ export class StudioRenderer3D {
     this._rebuildWallsBuffer();
   }
 
+  refreshEnvironment() {
+    this._rebuildStaticMeshes();
+  }
+
   _bindAndDraw(buffer, count, mode, unlit = false) {
     if (count <= 0) return;
     const gl = this.gl;

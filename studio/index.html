@@ -165,6 +165,32 @@
           <button id="btnInjectNormal" class="btn subtle">✅ Κανονικό (24°C)</button>
         </div>
       </section>
+
+      <section class="card">
+        <div class="card-title">4. Παραμετρικά Εμπόδια & Κτίριο MRM</div>
+        <div class="builder-tools" id="builderTools">
+          <button class="tool-pill active" data-tool="select">👆 Επιλογή</button>
+          <button class="tool-pill" data-tool="wall">🧱 Τοίχος</button>
+          <button class="tool-pill" data-tool="firewall">🔥 Firewall</button>
+          <button class="tool-pill" data-tool="steel">⚙ CNC/Μέταλλο</button>
+          <button class="tool-pill" data-tool="erase">🗑 Διαγραφή</button>
+        </div>
+        <div class="builder-hint" id="builderHint">Επίλεξε εργαλείο & κάνε κλικ στην 2D κάτοψη για προσθήκη/αφαίρεση εμποδίου.</div>
+
+        <div class="slider-group">
+          <div class="slider-hdr"><span>Εξασθένηση Εμποδίου (dB/m)</span><code id="valMrmAtten">-14.0</code></div>
+          <input type="range" id="rngMrmAtten" min="-35" max="-2" step="1" value="-14" />
+
+          <div class="slider-hdr"><span>Ευαισθησία Δέκτη (dBm)</span><code id="valRxSens">-92.5</code></div>
+          <input type="range" id="rngRxSens" min="-102" max="-78" step="0.5" value="-92.5" />
+        </div>
+
+        <div class="inject-btns">
+          <button id="btnAddCorridorBlock" class="btn subtle">➕ Εμπόδιο Διαδρόμου</button>
+          <button id="btnClearCustomObst" class="btn subtle">↺ Επαναφορά</button>
+        </div>
+        <button id="btnExportCsc" class="btn primary">⬇ Export Cooja MRM (.csc)</button>
+      </section>
     </aside>
 
     <!-- Center 3D / 2D / Results Stage -->

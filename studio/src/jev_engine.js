@@ -428,6 +428,37 @@ export function segmentRectIntersectionLen(x1, y1, x2, y2, rect) {
   return (u2 - u1) * Math.hypot(dx, dy);
 }
 
+export function computePairRssi(x1, y1, x2, y2, scenario) {
+  const dist = Math.max(0.6, Math.hypot(x2 - x1, y2 - y1));
+
+  if (scenario.radio_model === "UDGM") {
+    if (dist > scenario.tx_range * 1.15) return -104.0;
+    return Math.max(-96.0, Math.min(-52.0, -58.0 - 0.82 * dist));
+  }
+
+  const sysGain = scenario.mrm_sys_gain ?? -14.0;
+  const refrac = scenario.refracCoeff ?? -6.5;
+  const atten = scenario.obstacleAttenuation ?? -14.0;
+  const fspl = -40.044 - 20.0 * Math.log10(dist) + sysGain;
+
+  let wallLoss = 0.0;
+  for (const ob of scenario.obstacles || []) {
+    if (ob.kind === "Outer Perimeter") continue;
+    const inter = segmentRectIntersectionLen(x1, y1, x2, y2, ob);
+    if (inter > 1e-4) {
+      const mult =
+        ob.attenMult ??
+        (ob.kind.includes("Steel")
+          ? 1.45
+          : ob.kind.includes("Firewall") || ob.kind.includes("Cold")
+          ? 1.2
+          : 1.0);
+      wallLoss += (refrac + atten * inter) * mult;
+    }
+  }
+  return Math.max(-135.0, Math.min(-50.0, fspl + wallLoss));
+}
+
 /**
  * Computes IEEE 802.15.4 2.4 GHz RSSI (dBm) from Gateway (gx, gy) or best relay to (px, py),
  * matching Cooja MRM ChannelModel.java FSPL + wall refraction (-6.5 dB) + attenuation (-14 dB/m).
@@ -452,18 +483,166 @@ export function computeCoojaRssi(px, py, scenario) {
     return Math.max(-102.0, Math.min(-52.0, bestRssi));
   }
 
-  const sysGain = scenario.mrm_sys_gain ?? -14.0;
-  const fspl = -40.044 - 20.0 * Math.log10(dist) + sysGain;
-  let wallLoss = 0.0;
-  for (const ob of scenario.obstacles) {
-    if (ob.kind === "Outer Perimeter") continue;
-    const inter = segmentRectIntersectionLen(gx, gy, px, py, ob);
-    if (inter > 1e-4) {
-      const mult = ob.kind.includes("Steel") ? 1.45 : ob.kind.includes("Firewall") || ob.kind.includes("Cold") ? 1.2 : 1.0;
-      wallLoss += (-6.5 - 14.0 * inter) * mult;
+  return Math.max(-105.0, Math.min(-50.0, computePairRssi(gx, gy, px, py, scenario)));
+}
+
+/**
+ * Dynamically recomputes the multi-hop RPL MRHOF DODAG tree from Root N1
+ * whenever obstacles or MRM parameters are modified in the Studio.
+ */
+export function recomputeRplTopology(nodes, scenario) {
+  const rxSens = scenario.rxSensitivity ?? -92.5;
+  const rankCost = new Map();
+  const hopsMap = new Map();
+  const parentMap = new Map();
+  const rssiMap = new Map();
+  const etxMap = new Map();
+
+  for (const n of nodes) {
+    rankCost.set(n.id, n.id === 1 ? 0.0 : Infinity);
+    hopsMap.set(n.id, n.id === 1 ? 0 : 99);
+    parentMap.set(n.id, n.id === 1 ? 0 : 0);
+    rssiMap.set(n.id, n.id === 1 ? 0 : -120.0);
+    etxMap.set(n.id, n.id === 1 ? 1.0 : 99.0);
+  }
+
+  const visited = new Set();
+  for (let step = 0; step < nodes.length; step++) {
+    let bestId = null;
+    let bestCost = Infinity;
+    for (const n of nodes) {
+      if (!visited.has(n.id) && rankCost.get(n.id) < bestCost) {
+        bestCost = rankCost.get(n.id);
+        bestId = n.id;
+      }
+    }
+    if (bestId === null || bestCost === Infinity) break;
+    visited.add(bestId);
+    const u = nodes.find((x) => x.id === bestId);
+
+    for (const v of nodes) {
+      if (visited.has(v.id) || v.id === 1) continue;
+      const rssi = computePairRssi(v.x, v.y, u.x, u.y, scenario);
+      if (rssi < rxSens) continue;
+
+      // Link ETX scales smoothly near sensitivity threshold (MRHOF)
+      const margin = Math.max(0.0, rssi - rxSens);
+      const linkEtx = margin >= 8.0 ? 1.04 : 1.04 + Math.pow((8.0 - margin) / 8.0, 2) * 2.2;
+      const candCost = bestCost + linkEtx;
+
+      if (candCost < rankCost.get(v.id)) {
+        rankCost.set(v.id, candCost);
+        parentMap.set(v.id, u.id);
+        hopsMap.set(v.id, hopsMap.get(u.id) + 1);
+        rssiMap.set(v.id, Number(rssi.toFixed(1)));
+        etxMap.set(v.id, Number(linkEtx.toFixed(2)));
+      }
     }
   }
-  return Math.max(-105.0, Math.min(-50.0, fspl + wallLoss));
+
+  for (const n of nodes) {
+    if (n.id === 1) continue;
+    const pid = parentMap.get(n.id);
+    if (pid > 0) {
+      n.parent = pid;
+      n.hops = hopsMap.get(n.id);
+      n.rssi = rssiMap.get(n.id);
+      n.etx = etxMap.get(n.id);
+      n.unreachable = false;
+    } else {
+      n.parent = 0;
+      n.hops = 0;
+      n.rssi = -120.0;
+      n.etx = 99.0;
+      n.unreachable = true;
+    }
+  }
+}
+
+/**
+ * Exports the current parametric factory layout & obstacles as a ready-to-run Cooja .csc XML file.
+ */
+export function exportCoojaCsc(nodes, scenario, seed = 101) {
+  const rxSens = (scenario.rxSensitivity ?? -92.5).toFixed(1);
+  const refrac = (scenario.refracCoeff ?? -6.5).toFixed(1);
+  const atten = (scenario.obstacleAttenuation ?? -14.0).toFixed(1);
+  const sysGain = (scenario.mrm_sys_gain ?? -11.5).toFixed(1);
+
+  const obstXml = (scenario.obstacles || [])
+    .map((ob) => `        <obst>${ob.x.toFixed(2)};${ob.y.toFixed(2)};${ob.w.toFixed(2)};${ob.h.toFixed(2)}</obst>`)
+    .join("\n");
+
+  const motesXml = nodes
+    .map(
+      (n) => `      <!-- Node ${n.id}: ${n.role} (${n.zone}) -->
+      <mote>
+        <interface_config>org.contikios.cooja.interfaces.Position<pos x="${n.x.toFixed(2)}" y="${n.y.toFixed(2)}" /></interface_config>
+        <interface_config>org.contikios.cooja.contikimote.interfaces.ContikiMoteID<id>${n.id}</id></interface_config>
+      </mote>`
+    )
+    .join("\n");
+
+  return `<?xml version="1.0" encoding="UTF-8"?>
+<simconf version="2022112801">
+  <simulation>
+    <title>${scenario.title} (Custom Parametric)</title>
+    <randomseed>${seed}</randomseed>
+    <motedelay_us>1000000</motedelay_us>
+    <radiomedium>
+      org.contikios.mrm.MRM
+      <frequency value="2400.0" />
+      <tx_power value="0.0" />
+      <rx_sensitivity value="${rxSens}" />
+      <bg_noise_mean value="-100.0" />
+      <bg_noise_var value="1.5" />
+      <snr_threshold value="6.0" />
+      <system_gain_mean value="${sysGain}" />
+      <system_gain_var value="1.2" />
+      <rt_disallow_direct_path value="false" />
+      <rt_ignore_non_direct value="false" />
+      <rt_fspl_on_total_length value="true" />
+      <rt_max_rays value="2" />
+      <rt_max_refractions value="2" />
+      <rt_max_reflections value="0" />
+      <rt_max_diffractions value="0" />
+      <rt_refrac_coefficient value="${refrac}" />
+      <rt_reflec_coefficient value="-5.0" />
+      <obstacle_attenuation value="${atten}" />
+      <captureEffect value="true" />
+      <obstacles>
+${obstXml}
+      </obstacles>
+    </radiomedium>
+    <events>
+      <logoutput>80000</logoutput>
+    </events>
+    <motetype>
+      org.contikios.cooja.contikimote.ContikiMoteType
+      <description>Parametric CoAP Sensor Node</description>
+      <source>[CONFIG_DIR]/sensor-node.c</source>
+      <commands>$(MAKE) -j$(CPUS) sensor-node.cooja TARGET=cooja</commands>
+      <firmware>[CONFIG_DIR]/build/cooja/sensor-node.cooja</firmware>
+      <moteinterface>org.contikios.cooja.interfaces.Position</moteinterface>
+      <moteinterface>org.contikios.cooja.interfaces.Battery</moteinterface>
+      <moteinterface>org.contikios.cooja.contikimote.interfaces.ContikiVib</moteinterface>
+      <moteinterface>org.contikios.cooja.contikimote.interfaces.ContikiMoteID</moteinterface>
+      <moteinterface>org.contikios.cooja.contikimote.interfaces.ContikiRS232</moteinterface>
+      <moteinterface>org.contikios.cooja.contikimote.interfaces.ContikiBeeper</moteinterface>
+      <moteinterface>org.contikios.cooja.interfaces.RimeAddress</moteinterface>
+      <moteinterface>org.contikios.cooja.interfaces.IPAddress</moteinterface>
+      <moteinterface>org.contikios.cooja.contikimote.interfaces.ContikiRadio</moteinterface>
+      <moteinterface>org.contikios.cooja.contikimote.interfaces.ContikiButton</moteinterface>
+      <moteinterface>org.contikios.cooja.contikimote.interfaces.ContikiPIR</moteinterface>
+      <moteinterface>org.contikios.cooja.contikimote.interfaces.ContikiClock</moteinterface>
+      <moteinterface>org.contikios.cooja.contikimote.interfaces.ContikiLED</moteinterface>
+      <moteinterface>org.contikios.cooja.contikimote.interfaces.ContikiCFS</moteinterface>
+      <moteinterface>org.contikios.cooja.contikimote.interfaces.ContikiEEPROM</moteinterface>
+      <moteinterface>org.contikios.cooja.interfaces.Mote2MoteRelations</moteinterface>
+      <moteinterface>org.contikios.cooja.interfaces.MoteAttributes</moteinterface>
+${motesXml}
+    </motetype>
+  </simulation>
+</simconf>`;
 }
 
 export function rssiToColor(rssiDbm) {

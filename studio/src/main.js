@@ -5,7 +5,12 @@
  */
 
 import { STUDIO_DATA } from "./data.js";
-import { JEVSimulatorEngine, buildRplHopPath } from "./jev_engine.js";
+import {
+  JEVSimulatorEngine,
+  buildRplHopPath,
+  recomputeRplTopology,
+  exportCoojaCsc,
+} from "./jev_engine.js";
 import { StudioRenderer3D } from "./renderer3d.js";
 import { StudioRenderer2D } from "./renderer2d.js";
 import {
@@ -91,7 +96,8 @@ const renderer3d = new StudioRenderer3D(
 
 const renderer2d = new StudioRenderer2D(
   document.getElementById("map2dCanvas"),
-  (nodeId) => selectNode(nodeId)
+  (nodeId) => selectNode(nodeId),
+  (mx, my, tool) => handleMapObstacleAction(mx, my, tool)
 );
 
 function initUI() {
@@ -233,6 +239,77 @@ function initUI() {
   // FastAPI Ping
   document.getElementById("btnTestApi").addEventListener("click", () => pingFastApi());
 
+  // 4. Parametric Obstacle Builder & MRM Sliders
+  document.querySelectorAll("#builderTools .tool-pill").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      document.querySelectorAll("#builderTools .tool-pill").forEach((b) => b.classList.remove("active"));
+      btn.classList.add("active");
+      const tool = btn.dataset.tool;
+      renderer2d.activeTool = tool;
+      if (tool !== "select" && appState.viewMode === "3d") {
+        setViewMode("split");
+      }
+    });
+  });
+
+  const rngAtten = document.getElementById("rngMrmAtten");
+  const valAtten = document.getElementById("valMrmAtten");
+  rngAtten.addEventListener("input", () => {
+    const v = Number(rngAtten.value);
+    valAtten.textContent = v.toFixed(1);
+    if (appState.scenario) {
+      appState.scenario.obstacleAttenuation = v;
+      applyParametricEnvironmentChange();
+    }
+  });
+
+  const rngSens = document.getElementById("rngRxSens");
+  const valSens = document.getElementById("valRxSens");
+  rngSens.addEventListener("input", () => {
+    const v = Number(rngSens.value);
+    valSens.textContent = v.toFixed(1);
+    if (appState.scenario) {
+      appState.scenario.rxSensitivity = v;
+      applyParametricEnvironmentChange();
+    }
+  });
+
+  document.getElementById("btnAddCorridorBlock").addEventListener("click", () => {
+    if (!appState.scenario) return;
+    const sc = appState.scenario;
+    const x = sc.width >= 150 ? 52.0 : sc.width * 0.45;
+    const y = sc.height >= 40 ? 21.5 : sc.height * 0.42;
+    const w = sc.width >= 150 ? 4.0 : 2.2;
+    const h = sc.width >= 150 ? 7.0 : 3.5;
+    sc.obstacles.push({ x, y, w, h, z: 3.8, kind: "Steel CNC Block", custom: true });
+    applyParametricEnvironmentChange();
+  });
+
+  document.getElementById("btnClearCustomObst").addEventListener("click", () => {
+    if (!appState.scenario || !appState.baseObstacles) return;
+    appState.scenario.obstacles = appState.baseObstacles.map((o) => ({ ...o }));
+    appState.scenario.obstacleAttenuation = -14.0;
+    appState.scenario.rxSensitivity = -92.5;
+    rngAtten.value = "-14";
+    valAtten.textContent = "-14.0";
+    rngSens.value = "-92.5";
+    valSens.textContent = "-92.5";
+    appState.nodes = appState.baseNodes.map((n) => ({ ...n }));
+    appState.nodeMap = new Map(appState.nodes.map((n) => [n.id, n]));
+    applyParametricEnvironmentChange(false);
+  });
+
+  document.getElementById("btnExportCsc").addEventListener("click", () => {
+    if (!appState.scenario) return;
+    const xml = exportCoojaCsc(appState.nodes, appState.scenario, Number(appState.seed) || 101);
+    const blob = new Blob([xml], { type: "application/xml" });
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = `simulation_parametric_${appState.scenarioId}.csc`;
+    a.click();
+    URL.revokeObjectURL(a.href);
+  });
+
   // Auto-detect if served directly from FastAPI (/studio/) or GitHub Pages
   if (window.location.port === "8000" && window.location.protocol.startsWith("http")) {
     elFastApiUrl.value = window.location.origin;
@@ -319,8 +396,20 @@ function setViewMode(mode) {
 }
 
 function loadScenario(id) {
-  const sc = STUDIO_DATA.scenarios[id];
-  if (!sc) return;
+  const scRaw = STUDIO_DATA.scenarios[id];
+  if (!scRaw) return;
+
+  // Clone scenario obstacles & nodes so parametric edits stay isolated and reversible
+  const sc = {
+    ...scRaw,
+    obstacleAttenuation: -14.0,
+    refracCoeff: -6.5,
+    rxSensitivity: -92.5,
+    obstacles: (scRaw.obstacles || []).map((o) => ({ ...o })),
+    nodes: scRaw.nodes.map((n) => ({ ...n })),
+  };
+  appState.baseObstacles = sc.obstacles.map((o) => ({ ...o }));
+  appState.baseNodes = sc.nodes.map((n) => ({ ...n }));
 
   appState.scenarioId = id;
   appState.scenario = sc;
@@ -349,6 +438,60 @@ function loadScenario(id) {
 
   resetSimulation();
   selectNode(appState.selectedNodeId);
+}
+
+function handleMapObstacleAction(mx, my, tool) {
+  const sc = appState.scenario;
+  if (!sc) return;
+
+  if (tool === "erase") {
+    const idx = sc.obstacles.findIndex(
+      (ob) => ob.kind !== "Outer Perimeter" && mx >= ob.x - 1.0 && mx <= ob.x + ob.w + 1.0 && my >= ob.y - 1.0 && my <= ob.y + ob.h + 1.0
+    );
+    if (idx !== -1) {
+      sc.obstacles.splice(idx, 1);
+      applyParametricEnvironmentChange();
+    }
+    return;
+  }
+
+  const scale = sc.width >= 150 ? 1.0 : sc.width <= 50 ? 0.45 : 0.7;
+  let newOb = null;
+  if (tool === "wall") {
+    const w = 10.0 * scale, h = 1.2 * scale;
+    newOb = { x: mx - w * 0.5, y: my - h * 0.5, w, h, z: 4.5, kind: "Concrete Wall", custom: true };
+  } else if (tool === "firewall") {
+    const w = 1.4 * scale, h = 10.0 * scale;
+    newOb = { x: mx - w * 0.5, y: my - h * 0.5, w, h, z: 5.2, kind: "Heavy Firewall", custom: true };
+  } else if (tool === "steel") {
+    const w = 6.5 * scale, h = 5.5 * scale;
+    newOb = { x: mx - w * 0.5, y: my - h * 0.5, w, h, z: 3.6, kind: "Steel CNC Block", custom: true };
+  }
+
+  if (newOb) {
+    newOb.x = Math.max(0.5, Math.min(sc.width - newOb.w - 0.5, newOb.x));
+    newOb.y = Math.max(0.5, Math.min(sc.height - newOb.h - 0.5, newOb.y));
+    sc.obstacles.push(newOb);
+    applyParametricEnvironmentChange();
+  }
+}
+
+function applyParametricEnvironmentChange(recomputeRpl = true) {
+  if (!appState.scenario) return;
+  if (recomputeRpl) {
+    recomputeRplTopology(appState.nodes, appState.scenario);
+    for (const [nid, live] of appState.nodeLive.entries()) {
+      const n = appState.nodeMap.get(nid);
+      if (n) {
+        live.parent = n.parent;
+        live.hops = n.hops;
+        live.rssi = n.rssi;
+      }
+    }
+  }
+  renderer3d.refreshEnvironment();
+  renderer2d.refreshEnvironment();
+  updateInspectorUI();
 }
 
 function resetSimulation() {

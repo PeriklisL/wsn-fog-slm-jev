@@ -467,6 +467,37 @@ input[type="range"] {
   gap: 5px;
 }
 
+.builder-tools {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+.tool-pill {
+  background: var(--bg-input);
+  color: #cbd5e1;
+  border: 1px solid var(--border);
+  border-radius: 5px;
+  padding: 4px 7px;
+  font-size: 10.5px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.tool-pill:hover {
+  border-color: var(--cyan);
+}
+.tool-pill.active {
+  background: rgba(56, 189, 248, 0.22);
+  color: var(--cyan);
+  border-color: var(--cyan);
+}
+
+.builder-hint {
+  font-size: 10px;
+  color: var(--text-muted);
+  line-height: 1.3;
+}
+
 /* Center Stage */
 .stage-container {
   position: relative;
