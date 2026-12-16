@@ -1,0 +1,6 @@
+# Force LF line endings on shell scripts so WSL2 Bash never sees CRLF (\r)
+*.sh text eol=lf
+Makefile text eol=lf
+*.c text eol=lf
+*.h text eol=lf
+*.csc text eol=lf

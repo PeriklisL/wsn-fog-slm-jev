@@ -88,7 +88,7 @@ git clone --depth 1 --recurse-submodules https://github.com/contiki-ng/contiki-n
   ```
 - **Τερματικό 3 (Live Streaming Fog SLM + JEV Agent):**
   ```bash
-  .venv/bin/python fog_node/fog_agent.py --input wsn/COOJA.testlog --follow --mode hybrid_slm
+  .venv/bin/python fog_node/fog_agent.py wsn/COOJA.testlog --follow --mode hybrid_slm
   ```
 
 ### 4. Πλήρης Αναπαραγωγή Πειραμάτων (5 Seeds Ablation + Γραφήματα)
@@ -110,3 +110,15 @@ git clone --depth 1 --recurse-submodules https://github.com/contiki-ng/contiki-n
   python3 -m http.server 8080 --directory studio
   # Άνοιγμα στον browser: http://127.0.0.1:8080/
   ```
+
+### 6. Εκτέλεση σε Windows μέσω WSL2 & Γραφικού Περιβάλλοντος (WSLg GUI)
+Υποστηρίζεται πλήρης εγγενής εκτέλεση σε **Windows 11 / WSL2 (Ubuntu)** με **παράθυρο γραφικού ελέγχου (WSLg Control Center)** και **παράθυρο Cooja Simulator GUI** απευθείας στην επιφάνεια εργασίας των Windows (χωρίς ανάγκη εξωτερικού X-Server ή Docker):
+
+```bash
+# 1. Αυτόματη αρχική εγκατάσταση σε ~/wsn-fog-slm-jev (Python .venv, Qwen2.5-0.5B, Contiki-NG & Cooja JAR)
+bash ./scripts/setup_wsl.sh
+
+# 2. Εκκίνηση του Γραφικού Κέντρου Ελέγχου (Cloud FastAPI + 3D Studio + Cooja GUI + Live Fog SLM)
+bash ./scripts/run_wsl_gui.sh
+```
+*(Ή απευθείας από τα Windows με διπλό κλικ στο `scripts\launch_wsl_gui.bat`.)*
