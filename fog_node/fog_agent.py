@@ -66,13 +66,51 @@ def run_fog_agent(
     input_file_path: Optional[str] = None,
     mode: str = "hybrid_slm",
     follow: bool = False,
+    cache_limit: int = 16,
 ) -> None:
     print("==========================================================")
-    print(f" 🚀 FOG NODE AGENT STARTED (mode={mode}, follow={follow})")
+    print(f" 🚀 FOG NODE AGENT STARTED (mode={mode}, cache_limit={cache_limit}, follow={follow})")
     print("==========================================================")
 
-    engine = JEVDecisionEngine(evaluator_mode=mode)
+    engine = JEVDecisionEngine(evaluator_mode=mode, cache_limit=cache_limit)
     studio_q = _start_studio_mirror_worker(engine.cloud_url)
+
+    # Background live parametric sync worker (polls /api/fog/config so Studio sliders tune Fog Agent live)
+    def _config_sync_worker() -> None:
+        session = requests.Session()
+        endpoint = f"{engine.cloud_url.rstrip('/')}/api/fog/config"
+        last_ver = -1
+        while True:
+            try:
+                r = session.get(endpoint, timeout=0.4)
+                if r.ok:
+                    cfg = r.json()
+                    ver = int(cfg.get("version", 0))
+                    if last_ver != -1 and ver != last_ver:
+                        engine.w_v = float(cfg.get("w_v", engine.w_v))
+                        engine.w_e = float(cfg.get("w_e", engine.w_e))
+                        engine.w_t = float(cfg.get("w_t", engine.w_t))
+                        engine.cache_limit = max(4, int(cfg.get("cache_limit", engine.cache_limit)))
+                        engine.fog_pressure_override = cfg.get("fog_pressure_override")
+                        engine.evaluator.novelty_threshold = float(cfg.get("novelty_threshold", engine.evaluator.novelty_threshold))
+                        pol = str(cfg.get("policy", ""))
+                        if pol in ("hybrid_slm", "always_slm", "heuristic", "heuristic_jev"):
+                            new_mode = "heuristic" if pol.startswith("heuristic") else pol
+                            if new_mode in ("hybrid_slm", "always_slm") and engine.evaluator.slm is None:
+                                from fog_node.slm_engine import SLMEngine
+                                engine.evaluator.slm = SLMEngine()
+                            engine.evaluator.mode = new_mode
+                        print(
+                            f"⚙ [LIVE PARAMETRIC UPDATE] policy={engine.evaluator.mode}, tau={engine.evaluator.novelty_threshold:.2f}, "
+                            f"w=({engine.w_v:.2f},{engine.w_e:.2f},{engine.w_t:.2f}), K={engine.cache_limit}",
+                            flush=True,
+                        )
+                    last_ver = ver
+            except Exception:
+                pass
+            time.sleep(0.8)
+
+    threading.Thread(target=_config_sync_worker, daemon=True).start()
     # Pre-load SLM up front in follow mode so first live alert has zero model-load delay
     if follow and engine.evaluator.slm is not None:
         engine.evaluator.slm.load()
@@ -209,5 +247,11 @@ if __name__ == "__main__":
         action="store_true",
         help="Tail the log file in real time while Cooja is running",
     )
+    parser.add_argument(
+        "--cache-limit",
+        type=int,
+        default=16,
+        help="Fog local cache window capacity K before batch summarization (default: 16)",
+    )
     args = parser.parse_args()
-    run_fog_agent(args.input_file, mode=args.mode, follow=args.follow)
+    run_fog_agent(args.input_file, mode=args.mode, follow=args.follow, cache_limit=args.cache_limit)

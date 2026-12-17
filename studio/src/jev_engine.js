@@ -11,13 +11,13 @@ export class JEVSimulatorEngine {
     this.w_e = options.w_e ?? 0.20;
     this.w_t = options.w_t ?? 0.25;
     this.noveltyThreshold = options.noveltyThreshold ?? 0.25;
-    this.cacheLimit = options.cacheLimit ?? 8;
+    this.cacheLimit = options.cacheLimit ?? 16;
     this.fogPressure = options.fogPressure ?? 0.18;
 
-    this.T_BASELINE = 24.0;
-    this.T_CRITICAL = 60.0;
-    this.V_BASELINE = 0.35;
-    this.V_CRITICAL = 3.5;
+    this.T_BASELINE = 22.5;
+    this.T_CRITICAL = 84.0;
+    this.V_BASELINE = 0.18;
+    this.V_CRITICAL = 6.5;
 
     this.reset();
   }
@@ -67,13 +67,15 @@ export class JEVSimulatorEngine {
       dt = temp - last.temp;
       dv = vib - last.vib;
       if (inNominal) {
-        deltaScore = Math.min(0.25, Math.max(Math.abs(dt) / 50.0, Math.abs(dv) / 10.0));
+        // Continuous nominal micro-variation + post-spike recovery sensitivity [0.00 .. 0.38]
+        deltaScore = Math.min(0.38, Math.max(Math.abs(dt) / 22.0, Math.abs(dv) / 1.4));
       } else {
-        deltaScore = Math.min(1.0, Math.max(Math.abs(dt) / 5.0, Math.abs(dv) / 1.0));
+        // Continuous excursion rate-of-change [0.15 .. 1.00]
+        deltaScore = Math.min(1.0, Math.max(Math.abs(dt) / 26.0, Math.abs(dv) / 2.4));
       }
     }
 
-    const noveltyScore = 0.65 * physSeverity + 0.35 * deltaScore;
+    const noveltyScore = Math.min(1.0, 0.65 * physSeverity + 0.35 * deltaScore);
 
     const tDesc = temp >= 70 ? "extreme overheat" : temp >= 42 ? "moderately elevated" : temp >= 32 ? "slightly warm" : "normal";
     const vDesc = vib >= 4.5 ? "severe shock" : vib >= 1.5 ? "elevated" : "stable";
@@ -126,13 +128,13 @@ export class JEVSimulatorEngine {
       category = "CRITICAL";
       diagnosis = "high industrial excursion";
     } else if (feats.temp >= 38.0 || feats.vib >= 1.35) {
-      slmNu = 0.54;
+      slmNu = 0.56;
       category = "WARNING";
       diagnosis = "moderate drift detected";
-    } else if (feats.noveltyScore >= 0.25) {
-      slmNu = 0.34;
-      category = "WARNING";
-      diagnosis = "transient step variation";
+    } else if (feats.noveltyScore >= this.noveltyThreshold) {
+      slmNu = Number(Math.min(0.46, 0.18 + 0.65 * feats.noveltyScore).toFixed(3));
+      category = slmNu >= 0.36 ? "WARNING" : "ROUTINE";
+      diagnosis = slmNu >= 0.36 ? "transient step variation" : "minor sensor fluctuation (SLM verified)";
     }
 
     // Calibrated wall latency (~1,449 ms median) & Fog CPU energy (~23.55 J per SLM call on 4-thread Edge CPU)
@@ -278,15 +280,15 @@ export class JEVSimulatorEngine {
     if (invokeSlm) {
       this.stats.slm_eval_invocations += 1;
       const slmOut = this._emulateQuantizedSLM(feats);
-      const statNu = 1.0 / (1.0 + Math.exp(-6.0 * (feats.noveltyScore - 0.42)));
-      nu_k = Number(Math.min(1.0, Math.max(0.05, 0.70 * slmOut.slmNu + 0.30 * statNu)).toFixed(4));
+      const statNu = 1.0 / (1.0 + Math.exp(-6.5 * (feats.noveltyScore - 0.38)));
+      nu_k = Number(Math.min(1.0, Math.max(0.05, 0.72 * slmOut.slmNu + 0.28 * statNu)).toFixed(4));
       category = slmOut.category;
       diagnosis = slmOut.diagnosis;
       wallLatencyMs = slmOut.wallLatencyMs;
       energyJoules = slmOut.energyJoules;
     } else {
       this.stats.slm_skipped_redundant += 1;
-      const sig = 1.0 / (1.0 + Math.exp(-6.0 * (feats.noveltyScore - 0.45)));
+      const sig = 1.0 / (1.0 + Math.exp(-6.5 * (feats.noveltyScore - 0.48)));
       nu_k = Number(Math.min(1.0, Math.max(0.05, sig)).toFixed(4));
       category = nu_k < 0.40 ? "ROUTINE" : nu_k < 0.75 ? "WARNING" : "CRITICAL";
       wallLatencyMs = this.policy === "heuristic_jev" ? 0.04 : 0.07;
@@ -386,6 +388,37 @@ export class JEVSimulatorEngine {
     );
   }
 
+  getDecisionBoundaries() {
+    if (this.policy === "send_all") {
+      return { nuDirectStar: 0.0, flushCount: 1, flushPct: 0 };
+    }
+    // 1. Solve U(DIRECT_FORWARD) >= U(CACHE) at bufRatio = 0:
+    // w_v * (1.75 * nu - 0.20) - w_e * 0.08 - w_t * 0.85 >= w_v * (1 - nu) - w_e * 0.02
+    // w_v * 2.75 * nu >= 1.20 * w_v + 0.06 * w_e + 0.85 * w_t
+    const wv = Math.max(0.01, this.w_v);
+    const nuStar = Math.min(1.0, Math.max(0.05, (1.20 * wv + 0.06 * this.w_e + 0.85 * this.w_t) / (2.75 * wv)));
+
+    // 2. Find buffer fill count k in [2 .. K] where U(SUMMARIZE) >= U(CACHE) for routine nu_k = 0.07
+    const K = Math.max(4, Math.round(this.cacheLimit));
+    let flushCount = K;
+    const nuRoutine = 0.07;
+    const eSummary = 0.45 * (1.0 + 0.5 * this.fogPressure);
+    for (let k = 2; k <= K; k++) {
+      const r = Math.min(1.0, k / K);
+      const uCache = wv * (1.0 - nuRoutine) * (1.0 - 0.85 * r * r) - this.w_e * 0.02;
+      const uSum = wv * (0.35 + 0.45 * r + 0.20 * nuRoutine) - this.w_e * eSummary - this.w_t * 0.20;
+      if (uSum >= uCache) {
+        flushCount = k;
+        break;
+      }
+    }
+    return {
+      nuDirectStar: Number(nuStar.toFixed(2)),
+      flushCount,
+      flushPct: Math.round((flushCount / K) * 100),
+    };
+  }
+
   getMedianLatencyMs() {
     const arr = this.stats.latencies_ms;
     if (!arr.length) return 0.0;
@@ -436,10 +469,11 @@ export function computePairRssi(x1, y1, x2, y2, scenario) {
     return Math.max(-96.0, Math.min(-52.0, -58.0 - 0.82 * dist));
   }
 
+  const txPower = scenario.tx_power ?? 0.0;
   const sysGain = scenario.mrm_sys_gain ?? -14.0;
-  const refrac = scenario.refracCoeff ?? -6.5;
-  const atten = scenario.obstacleAttenuation ?? -14.0;
-  const fspl = -40.044 - 20.0 * Math.log10(dist) + sysGain;
+  const refrac = scenario.refracCoeff ?? -8.45;
+  const atten = scenario.obstacleAttenuation ?? -18.2;
+  const fspl = txPower - 40.044 - 20.0 * Math.log10(dist) + sysGain;
 
   let wallLoss = 0.0;
   for (const ob of scenario.obstacles || []) {
@@ -456,7 +490,7 @@ export function computePairRssi(x1, y1, x2, y2, scenario) {
       wallLoss += (refrac + atten * inter) * mult;
     }
   }
-  return Math.max(-135.0, Math.min(-50.0, fspl + wallLoss));
+  return Math.max(-145.0, Math.min(-45.0, fspl + wallLoss));
 }
 
 /**
@@ -483,7 +517,16 @@ export function computeCoojaRssi(px, py, scenario) {
     return Math.max(-102.0, Math.min(-52.0, bestRssi));
   }
 
-  return Math.max(-105.0, Math.min(-50.0, computePairRssi(gx, gy, px, py, scenario)));
+  let best = computePairRssi(gx, gy, px, py, scenario);
+  if (scenario.rfFieldMode === "mesh") {
+    for (const n of scenario.nodes) {
+      if (n.tier === "relay" && !n.unreachable) {
+        const r = computePairRssi(n.x, n.y, px, py, scenario);
+        if (r > best) best = r;
+      }
+    }
+  }
+  return Math.max(-108.0, Math.min(-48.0, best));
 }
 
 /**
@@ -563,9 +606,10 @@ export function recomputeRplTopology(nodes, scenario) {
  * Exports the current parametric factory layout & obstacles as a ready-to-run Cooja .csc XML file.
  */
 export function exportCoojaCsc(nodes, scenario, seed = 101) {
+  const txPower = (scenario.tx_power ?? 0.0).toFixed(1);
   const rxSens = (scenario.rxSensitivity ?? -92.5).toFixed(1);
-  const refrac = (scenario.refracCoeff ?? -6.5).toFixed(1);
-  const atten = (scenario.obstacleAttenuation ?? -14.0).toFixed(1);
+  const refrac = (scenario.refracCoeff ?? -8.45).toFixed(2);
+  const atten = (scenario.obstacleAttenuation ?? -18.2).toFixed(1);
   const sysGain = (scenario.mrm_sys_gain ?? -11.5).toFixed(1);
 
   const obstXml = (scenario.obstacles || [])
@@ -582,16 +626,17 @@ export function exportCoojaCsc(nodes, scenario, seed = 101) {
     )
     .join("\n");
 
+  const safeTitle = String(scenario.title || "Parametric Factory").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
   return `<?xml version="1.0" encoding="UTF-8"?>
 <simconf version="2022112801">
   <simulation>
-    <title>${scenario.title} (Custom Parametric)</title>
+    <title>${safeTitle} (Custom Parametric)</title>
     <randomseed>${seed}</randomseed>
     <motedelay_us>1000000</motedelay_us>
     <radiomedium>
       org.contikios.mrm.MRM
       <frequency value="2400.0" />
-      <tx_power value="0.0" />
+      <tx_power value="${txPower}" />
       <rx_sensitivity value="${rxSens}" />
       <bg_noise_mean value="-100.0" />
       <bg_noise_var value="1.5" />

@@ -313,18 +313,27 @@ export function renderExperimentalResultsCharts(canvases, studioData) {
     _drawBarCompare(canvases.seeds, "Σταθερότητα 5 Seeds (Backhaul Savings % & F1)", items, 70, "%");
   }
 
-  // Chart 4: Open Hall vs Walled Factory MRM Latency p50 (ms)
+  // Chart 4: Open Hall vs Walled Factory MRM Latency p50 (ms) (+30% Obstacle Loss & 80-Node Site)
   if (canvases.factory) {
+    const f350 = studioData.factory350_summary;
+    const fBars = [
+      { label: "1000m² Open", val: f1000.open.latency_p50_ms, sub: `PDR ${(f1000.open.overall_pdr * 100).toFixed(0)}%`, col: "#38bdf8" },
+      { label: "1000m² Walls", val: f1000.walled.latency_p50_ms, sub: `PDR ${(f1000.walled.overall_pdr * 100).toFixed(0)}%`, col: "#a855f7" },
+      { label: "10k m² Open", val: f200.open.latency_p50_ms, sub: `PDR ${(f200.open.overall_pdr * 100).toFixed(0)}%`, col: "#2dd4bf" },
+      { label: "10k m² Walls", val: f200.walled.latency_p50_ms, sub: `PDR ${(f200.walled.overall_pdr * 100).toFixed(0)}%`, col: "#f97316" },
+    ];
+    if (f350 && f350.open && f350.walled) {
+      fBars.push(
+        { label: "56k m² Open", val: f350.open.latency_p50_ms, sub: `80N | ${(f350.open.overall_pdr * 100).toFixed(0)}%`, col: "#22c55e" },
+        { label: "56k m² Site★", val: f350.walled.latency_p50_ms, sub: `80N | ${(f350.walled.overall_pdr * 100).toFixed(0)}%`, col: "#ef4444" }
+      );
+    }
+    const maxLat = Math.max(180, ...fBars.map((b) => b.val * 1.18));
     _drawBarCompare(
       canvases.factory,
-      "Επίδραση Τοίχων MRM: Καθυστέρηση WSN p50 (ms)",
-      [
-        { label: "1000m² Open", val: f1000.open.latency_p50_ms, sub: "1 hop | 100% PDR", col: "#38bdf8" },
-        { label: "1000m² Walls", val: f1000.walled.latency_p50_ms, sub: "1-3 hops | 100% PDR", col: "#a855f7" },
-        { label: "10,000m² Open", val: f200.open.latency_p50_ms, sub: "1-2 hops | 100% PDR", col: "#2dd4bf" },
-        { label: "10,000m² Walls", val: f200.walled.latency_p50_ms, sub: "1-7 hops | 97.9% PDR", col: "#f97316" },
-      ],
-      180,
+      "Επίδραση Τοίχων MRM (+30% Loss): WSN p50 (ms)",
+      fBars,
+      maxLat,
       " ms"
     );
   }

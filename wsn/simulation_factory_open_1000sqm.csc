@@ -21,9 +21,9 @@
       <rt_max_refractions value="2" />
       <rt_max_reflections value="0" />
       <rt_max_diffractions value="0" />
-      <rt_refrac_coefficient value="-6.5" />
-      <rt_reflec_coefficient value="-5.0" />
-      <obstacle_attenuation value="-14.0" />
+      <rt_refrac_coefficient value="-8.45" />
+      <rt_reflec_coefficient value="-6.5" />
+      <obstacle_attenuation value="-18.2" />
       <captureEffect value="true" />
       <obstacles>
         <obst>0.00;0.00;40.00;0.30</obst>

@@ -105,9 +105,9 @@ MRM_PARAMS = {
     "rt_max_refractions": "2",
     "rt_max_reflections": "0",
     "rt_max_diffractions": "0",
-    "rt_refrac_coefficient": "-6.5",
-    "rt_reflec_coefficient": "-5.0",
-    "obstacle_attenuation": "-14.0",
+    "rt_refrac_coefficient": "-8.45",
+    "rt_reflec_coefficient": "-6.5",
+    "obstacle_attenuation": "-18.2",
     "captureEffect": "true",
 }
 

@@ -32,10 +32,10 @@ class SemanticEvaluator:
         )
 
         # Baseline industrial operating envelopes (no ground-truth label usage)
-        self.T_BASELINE = 24.0
-        self.T_CRITICAL_THRESH = 60.0
-        self.V_BASELINE = 0.35
-        self.V_CRITICAL_THRESH = 3.5
+        self.T_BASELINE = 22.5
+        self.T_CRITICAL_THRESH = 84.0
+        self.V_BASELINE = 0.18
+        self.V_CRITICAL_THRESH = 6.5
 
         # Per-node sliding history for rate-of-change (Delta) and redundancy tracking
         self.history: Dict[int, List[Dict[str, Any]]] = {}
@@ -69,11 +69,11 @@ class SemanticEvaluator:
             dt = temp - float(last["temp"])
             dv = vib - float(last["vib"])
             if in_nominal:
-                delta_score = min(0.25, max(abs(dt) / 50.0, abs(dv) / 10.0))
+                delta_score = min(0.38, max(abs(dt) / 22.0, abs(dv) / 1.4))
             else:
-                delta_score = min(1.0, max(abs(dt) / 5.0, abs(dv) / 1.0))
+                delta_score = min(1.0, max(abs(dt) / 26.0, abs(dv) / 2.4))
 
-        novelty_score = 0.65 * phys_severity + 0.35 * delta_score
+        novelty_score = min(1.0, 0.65 * phys_severity + 0.35 * delta_score)
 
         # Verbalize physical context for the SLM (semantic grounding)
         if temp >= 70.0:

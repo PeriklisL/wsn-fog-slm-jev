@@ -121,7 +121,7 @@
 
         <div class="slider-group">
           <div class="slider-hdr"><span>Πύλη Καινοτομίας SLM (τ)</span><code id="valTau">0.25</code></div>
-          <input type="range" id="rngTau" min="0.05" max="0.75" step="0.05" value="0.25" />
+          <input type="range" id="rngTau" min="0.03" max="0.85" step="0.02" value="0.25" />
 
           <div class="slider-hdr"><span>Βάρος Αξίας (w_v)</span><code id="valWv">0.55</code></div>
           <input type="range" id="rngWv" min="0.10" max="0.90" step="0.05" value="0.55" />
@@ -132,29 +132,61 @@
           <div class="slider-hdr"><span>Βάρος Κόστους Backhaul (w_t)</span><code id="valWt">0.25</code></div>
           <input type="range" id="rngWt" min="0.00" max="0.70" step="0.05" value="0.25" />
 
-          <div class="slider-hdr"><span>Παράθυρο Fog Cache (K)</span><code id="valCacheK">8</code></div>
-          <input type="range" id="rngCacheK" min="4" max="14" step="1" value="8" />
+          <div class="slider-hdr"><span>Παράθυρο Fog Cache (K)</span><code id="valCacheK">16</code></div>
+          <input type="range" id="rngCacheK" min="4" max="24" step="1" value="16" />
+
+          <div class="slider-hdr"><span>Φόρτος CPU Κόμβου Fog (p_fog)</span><code id="valFogP">0.18</code></div>
+          <input type="range" id="rngFogP" min="0.00" max="1.00" step="0.02" value="0.18" />
+        </div>
+
+        <div class="jev-thresholds-box" id="jevThresholdsBox">
+          <div class="row-between">
+            <span>Κατώφλι Επείγοντος (ν*):</span>
+            <code id="lblNuStar">ν ≥ 0.49 ➔ DIRECT</code>
+          </div>
+          <div class="row-between">
+            <span>Σημείο Flush Cache:</span>
+            <code id="lblFlushStar">13 / 16 pkts (78%)</code>
+          </div>
+          <div class="row-between">
+            <button id="btnResetJevParams" class="btn-mini" type="button">↺ Προεπιλογές JEV</button>
+            <span class="jev-live-hint" id="lblJevSyncState">Live Επαναϋπολογισμός</span>
+          </div>
         </div>
       </section>
 
       <section class="card">
-        <div class="card-title">3. Επιθεώρηση Κόμβου & Έγχυση Βλάβης</div>
+        <div class="card-title">3. Κατάσταση Αισθητήρων, Τύπος &amp; Έγχυση Βλάβης</div>
         <div class="node-inspector" id="nodeInspector">
           <div class="node-hdr">
-            <span class="node-badge" id="inspId">N4</span>
-            <div>
-              <div class="node-role" id="inspRole">Inner RPL Relay SE</div>
-              <div class="node-zone" id="inspZone">Inner Ring (1-Hop)</div>
+            <span class="node-badge" id="inspId">N44</span>
+            <div class="node-hdr-meta">
+              <div class="node-role" id="inspRole">EV Fast Charger 1 (150kW DC)</div>
+              <div class="node-zone"><span id="inspType" class="type-tag">EV Fast Charger</span> • <span id="inspZone">Car Park EV Chargers</span></div>
             </div>
+            <span class="status-chip wait" id="inspStatus">WAIT</span>
           </div>
           <div class="node-grid">
-            <div><span>RPL Γονέας:</span><strong id="inspParent">N1</strong></div>
-            <div><span>Άλματα (Hops):</span><strong id="inspHops">1</strong></div>
-            <div><span>RSSI / ETX:</span><strong id="inspRssi">-72 dBm / 1.04</strong></div>
-            <div><span>Energest TX:</span><strong id="inspDuty">0.445%</strong></div>
-            <div><span>Τελ. Μέτρηση:</span><strong id="inspTelemetry">24.5°C | 0.32g</strong></div>
-            <div><span>Τελ. Απόφαση:</span><strong id="inspAction">—</strong></div>
+            <div><span>Τι Έστειλε (Τελ.):</span><strong id="inspTelemetry">Αναμονή...</strong></div>
+            <div><span>Πόσο Πρόσφατο (Δt):</span><strong id="inspFreshness">—</strong></div>
+            <div><span>RPL Γονέας / Hops:</span><strong id="inspParent">N43 (3h)</strong></div>
+            <div><span>RSSI / ETX:</span><strong id="inspRssi">-76 dBm / 1.04</strong></div>
+            <div><span>Energest TX:</span><strong id="inspDuty">0.120%</strong></div>
+            <div><span>Απόφαση Fog JEV:</span><strong id="inspAction">—</strong></div>
           </div>
+        </div>
+
+        <div class="roster-box">
+          <div class="row-between">
+            <span class="field-lbl">Ζωντανή Λίστα Αισθητήρων (<span id="rosterCountLbl">80</span>)</span>
+            <div class="roster-filters" id="rosterFilters">
+              <button class="rf-btn active" data-rf="all">Όλοι</button>
+              <button class="rf-btn" data-rf="ev">⚡ EV/Park</button>
+              <button class="rf-btn" data-rf="out">🌐 Έξω</button>
+              <button class="rf-btn" data-rf="in">🏭 Μέσα</button>
+            </div>
+          </div>
+          <div class="sensor-roster" id="sensorRosterList"></div>
         </div>
 
         <div class="inject-title">Ζωντανή Έγχυση Πακέτου CoAP από τον Κόμβο:</div>
@@ -164,32 +196,6 @@
           <button id="btnInjectWarn" class="btn subtle">⚠ Ήπια Drift (46°C)</button>
           <button id="btnInjectNormal" class="btn subtle">✅ Κανονικό (24°C)</button>
         </div>
-      </section>
-
-      <section class="card">
-        <div class="card-title">4. Παραμετρικά Εμπόδια & Κτίριο MRM</div>
-        <div class="builder-tools" id="builderTools">
-          <button class="tool-pill active" data-tool="select">👆 Επιλογή</button>
-          <button class="tool-pill" data-tool="wall">🧱 Τοίχος</button>
-          <button class="tool-pill" data-tool="firewall">🔥 Firewall</button>
-          <button class="tool-pill" data-tool="steel">⚙ CNC/Μέταλλο</button>
-          <button class="tool-pill" data-tool="erase">🗑 Διαγραφή</button>
-        </div>
-        <div class="builder-hint" id="builderHint">Επίλεξε εργαλείο & κάνε κλικ στην 2D κάτοψη για προσθήκη/αφαίρεση εμποδίου.</div>
-
-        <div class="slider-group">
-          <div class="slider-hdr"><span>Εξασθένηση Εμποδίου (dB/m)</span><code id="valMrmAtten">-14.0</code></div>
-          <input type="range" id="rngMrmAtten" min="-35" max="-2" step="1" value="-14" />
-
-          <div class="slider-hdr"><span>Ευαισθησία Δέκτη (dBm)</span><code id="valRxSens">-92.5</code></div>
-          <input type="range" id="rngRxSens" min="-102" max="-78" step="0.5" value="-92.5" />
-        </div>
-
-        <div class="inject-btns">
-          <button id="btnAddCorridorBlock" class="btn subtle">➕ Εμπόδιο Διαδρόμου</button>
-          <button id="btnClearCustomObst" class="btn subtle">↺ Επαναφορά</button>
-        </div>
-        <button id="btnExportCsc" class="btn primary">⬇ Export Cooja MRM (.csc)</button>
       </section>
     </aside>
 
@@ -208,8 +214,9 @@
           <button class="tool-btn" data-cam="node">📡 Κόμβος POV</button>
           <span class="sep"></span>
           <button class="tool-btn active" id="btnToggleHeatmap">🌡 2.4 GHz RSSI</button>
+          <button class="tool-btn active" id="btnToggleRfMode" title="Εναλλαγή μεταξύ Κάλυψης Δικτύου (Open Field vs Indoor Walls) και Άμεσου Σήματος από N1">📡 Πεδίο: Έξω vs Μέσα</button>
           <button class="tool-btn" id="btnToggleXray">🧱 X-Ray Τοίχοι</button>
-          <button class="tool-btn active" id="btnToggleLabels">🏷 Ετικέτες</button>
+          <button class="tool-btn active" id="btnToggleLabels" title="Εναλλαγή εμφάνισης κατάστασης/τύπου/δεδομένων/φρεσκάδας σε κάθε αισθητήρα 3D">🏷 3D Status: Compact</button>
         </div>
       </div>
 
@@ -321,9 +328,9 @@
 
       <!-- Bottom Legend Bar -->
       <footer class="legend-bar" id="legendBar">
-        <span><i class="swatch root"></i> Root / Gateway (N1)</span>
-        <span><i class="swatch relay"></i> RPL Relay (1-Hop / Spine)</span>
-        <span><i class="swatch leaf"></i> CoAP Sensor</span>
+        <span><i class="swatch root"></i> Indoor Fog Root (N1)</span>
+        <span><i class="swatch relay"></i> RPL Relay (Spine / Yard)</span>
+        <span><i class="swatch leaf"></i> Indoor &amp; EV / IoT Sensor</span>
         <span class="sep"></span>
         <span><i class="swatch cache"></i> <strong>CACHE</strong> (0 B Backhaul)</span>
         <span><i class="swatch sum"></i> <strong>SUMMARIZE</strong> (Σύνοψη SLM)</span>
@@ -353,7 +360,7 @@
         <div class="cache-slots-wrap">
           <div class="row-between">
             <span class="field-lbl">Fog Local Cache Buffer</span>
-            <code id="cacheCountLabel">0 / 8 πακέτα</code>
+            <code id="cacheCountLabel">0 / 16 πακέτα</code>
           </div>
           <div class="cache-slots" id="cacheSlotsBar"></div>
         </div>

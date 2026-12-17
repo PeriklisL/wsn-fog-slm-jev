@@ -13,12 +13,23 @@ export _JAVA_AWT_WM_NONREPARENTING=1
 
 # If native Contiki-NG + Cooja is installed in WSL2 and Docker is absent, run natively!
 if ! command -v docker >/dev/null 2>&1 && [ -d "$WORKSPACE/contiki-ng" ]; then
+  for jdk_bin in "$HOME"/.gradle/jdks/*25*/bin "$HOME"/.gradle/jdks/*/bin /usr/lib/jvm/java-25-*/bin; do
+    if [ -x "$jdk_bin/java" ]; then
+      export JAVA_HOME="$(cd "$jdk_bin/.." && pwd)"
+      export PATH="$jdk_bin:$PATH"
+      break
+    fi
+  done
   echo "=================================================="
   echo " Running natively in WSL2 / Linux (No Docker needed)"
   echo " Workspace : $WORKSPACE"
   echo " DISPLAY   : ${DISPLAY:-unset}"
   echo "=================================================="
-  CMD_STR="$*"
+  if [ "${1:-}" = "bash" ] && [ "${2:-}" = "-c" ] && [ $# -ge 3 ]; then
+    CMD_STR="$3"
+  else
+    CMD_STR="$*"
+  fi
   CMD_STR="${CMD_STR//\/home\/user\/contiki-ng/$WORKSPACE/contiki-ng}"
   CMD_STR="${CMD_STR//\/home\/user\/workspace/$WORKSPACE}"
   CMD_STR="${CMD_STR//\/workspace/$WORKSPACE}"

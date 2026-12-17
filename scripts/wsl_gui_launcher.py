@@ -42,6 +42,8 @@ def _find_cooja_java() -> str | None:
     return shutil.which("java")
 
 SCENARIOS = [
+    ("56,000 m² Εργοστάσιο + EV Chargers & Outdoor IoT 80 Κόμβων (350×160m)", "wsn/simulation_factory_site_walls_350x160.csc", "experiments/logs/factory_site_walls_350x160.testlog"),
+    ("56,000 m² Ανοιχτό Πεδίο 80 Κόμβων Χωρίς Τοίχους (350×160m)", "wsn/simulation_factory_site_open_350x160.csc", "experiments/logs/factory_site_open_350x160.testlog"),
     ("16-Node Multi-Hop UDGM (wsn/simulation.csc)", "wsn/simulation.csc", "experiments/logs/seed_101.testlog"),
     ("1,000 m² Εργοστάσιο με Τοίχους MRM (40×25m)", "wsn/simulation_factory_walls_1000sqm.csc", "experiments/logs/factory_walls_1000sqm.testlog"),
     ("1,000 m² Ανοιχτό Εργοστάσιο MRM (40×25m)", "wsn/simulation_factory_open_1000sqm.csc", "experiments/logs/factory_open_1000sqm.testlog"),

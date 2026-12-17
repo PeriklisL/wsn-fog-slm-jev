@@ -1,4 +1,4 @@
-CONTIKI_PROJECT = sensor-node
+CONTIKI_PROJECT = sensor-node sensor-node-site
 all: $(CONTIKI_PROJECT)
 
 PLATFORMS_EXCLUDE = sky z1

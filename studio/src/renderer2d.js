@@ -2,7 +2,7 @@
  * Synchronized 2D Architectural CAD / Cooja Floorplan & Fog-Cloud Pipeline Renderer
  */
 
-import { computeCoojaRssi, rssiToColor } from "./jev_engine.js";
+import { computeCoojaRssi, computePairRssi, rssiToColor } from "./jev_engine.js";
 
 export class StudioRenderer2D {
   constructor(canvas, onSelectNode, onMapAction = null) {
@@ -13,6 +13,8 @@ export class StudioRenderer2D {
     this.scenario = null;
     this.showHeatmap = true;
     this.heatmapOffscreen = null;
+    this.bgImageObj = null;
+    this.bgImageSrc = null;
     this.hoverProbe = null;
     this.activeTool = "select";
     this.transform = { ox: 0, oy: 0, scale: 1 };
@@ -29,12 +31,25 @@ export class StudioRenderer2D {
       const mx = (sx - this.transform.ox) / this.transform.scale;
       const my = (sy - this.transform.oy) / this.transform.scale;
       if (mx >= 0 && mx <= this.scenario.width && my >= 0 && my <= this.scenario.height) {
+        const root = this.scenario.nodes[0];
+        const directN1 = computePairRssi(root.x, root.y, mx, my, this.scenario);
+        const meshRssi = computeCoojaRssi(mx, my, { ...this.scenario, rfFieldMode: "mesh" });
+        let envTag = "";
+        const bb = this.scenario.building_bounds;
+        if (bb) {
+          const inMain = mx >= bb.x && mx <= bb.x + bb.w && my >= bb.y && my <= bb.y + bb.h;
+          const inWing = mx >= bb.wing_x && mx <= bb.wing_x + bb.wing_w && my >= bb.wing_y && my <= bb.wing_y + bb.wing_h;
+          envTag = inMain || inWing ? " [INDOOR WALLED]" : " [OPEN FIELD]";
+        }
         this.hoverProbe = {
           sx,
           sy,
           mx,
           my,
           rssi: computeCoojaRssi(mx, my, this.scenario),
+          directN1,
+          meshRssi,
+          envTag,
         };
       } else {
         this.hoverProbe = null;
@@ -88,6 +103,21 @@ export class StudioRenderer2D {
 
   setScenario(scenario) {
     this.scenario = scenario;
+    if (scenario && scenario.bg_image) {
+      if (this.bgImageSrc !== scenario.bg_image) {
+        this.bgImageSrc = scenario.bg_image;
+        const img = new Image();
+        img.onload = () => {
+          if (this.bgImageSrc === scenario.bg_image) {
+            this.bgImageObj = img;
+          }
+        };
+        img.src = scenario.bg_image;
+      }
+    } else {
+      this.bgImageObj = null;
+      this.bgImageSrc = null;
+    }
     this._bakeHeatmap();
   }
 
@@ -160,6 +190,14 @@ export class StudioRenderer2D {
     ctx.strokeStyle = "#1e293b";
     ctx.lineWidth = 1.5;
     ctx.fillRect(ox, oy, mapW, mapH);
+
+    // Optional architectural CAD / site floorplan image underlay
+    if (this.bgImageObj && this.bgImageObj.complete) {
+      ctx.save();
+      ctx.globalAlpha = 0.42;
+      ctx.drawImage(this.bgImageObj, ox, oy, mapW, mapH);
+      ctx.restore();
+    }
 
     // Zone fills & labels
     for (const z of sc.zones || []) {
@@ -331,15 +369,28 @@ export class StudioRenderer2D {
         ctx.fillStyle = "#3b82f6";
         ctx.strokeStyle = "#bae6fd";
         ctx.lineWidth = 1.5;
-        ctx.fillRect(nx - 6, ny - 6, 12, 12);
-        ctx.strokeRect(nx - 6, ny - 6, 12, 12);
+        ctx.fillRect(nx - 5.5, ny - 5.5, 11, 11);
+        ctx.strokeRect(nx - 5.5, ny - 5.5, 11, 11);
+      } else if (n.tier === "ev" || n.domain === "outdoor_ev") {
+        const alert = nowSec - (st.lastPacketWallSec || -99) < 2.2 && (st.lastVoi || 0) >= 0.65;
+        ctx.fillStyle = alert ? "#f97316" : "#22c55e";
+        ctx.strokeStyle = "#bbf7d0";
+        ctx.lineWidth = 1.5;
+        ctx.beginPath();
+        ctx.moveTo(nx, ny - 7);
+        ctx.lineTo(nx + 7, ny);
+        ctx.lineTo(nx, ny + 7);
+        ctx.lineTo(nx - 7, ny);
+        ctx.closePath();
+        ctx.fill();
+        ctx.stroke();
       } else {
         const alert = nowSec - (st.lastPacketWallSec || -99) < 2.2 && (st.lastVoi || 0) >= 0.65;
-        ctx.fillStyle = alert ? "#f97316" : "#14b8a6";
+        ctx.fillStyle = alert ? "#f97316" : n.domain === "outdoor_iot" ? "#38bdf8" : "#14b8a6";
         ctx.strokeStyle = "#ccfbf1";
-        ctx.lineWidth = 1.4;
+        ctx.lineWidth = 1.3;
         ctx.beginPath();
-        ctx.arc(nx, ny, 6, 0, Math.PI * 2);
+        ctx.arc(nx, ny, sc.nodes.length >= 60 ? 4.8 : 6, 0, Math.PI * 2);
         ctx.fill();
         ctx.stroke();
       }
@@ -362,7 +413,7 @@ export class StudioRenderer2D {
     // Hover RF RSSI Probe
     if (this.hoverProbe) {
       const p = this.hoverProbe;
-      const txt = `Probe (${p.mx.toFixed(1)}m, ${p.my.toFixed(1)}m): ${p.rssi.toFixed(1)} dBm`;
+      const txt = `Probe (${p.mx.toFixed(1)}m, ${p.my.toFixed(1)}m)${p.envTag || ""}: Mesh ${p.meshRssi.toFixed(1)} dBm | Direct N1 ${p.directN1.toFixed(1)} dBm`;
       ctx.font = "600 10.5px 'JetBrains Mono', monospace";
       const tw = ctx.measureText(txt).width + 14;
       const bx = Math.min(cssW - tw - 8, p.sx + 12);

@@ -20,6 +20,15 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
+
+@app.middleware("http")
+async def disable_studio_cache(request: Request, call_next):
+    response = await call_next(request)
+    if request.url.path.startswith("/studio"):
+        response.headers["Cache-Control"] = "no-store, no-cache, must-revalidate, max-age=0"
+        response.headers["Pragma"] = "no-cache"
+    return response
+
 # Statistics tracking (strictly backhaul bytes arriving at Cloud)
 cloud_stats: Dict[str, Any] = {
     "urgent_packets": 0,
@@ -34,6 +43,28 @@ studio_stream: Dict[str, Any] = {
     "events": [],
     "fog_stats": {},
 }
+
+# Live parametric Fog JEV & SLM configuration (synced dynamically between 3D Studio and fog_agent.py)
+fog_live_config: Dict[str, Any] = {
+    "version": 1,
+    "policy": "hybrid_slm",
+    "novelty_threshold": 0.25,
+    "w_v": 0.55,
+    "w_e": 0.20,
+    "w_t": 0.25,
+    "cache_limit": 16,
+    "fog_pressure_override": None,
+}
+
+
+class FogLiveConfigUpdate(BaseModel):
+    policy: Optional[str] = None
+    novelty_threshold: Optional[float] = None
+    w_v: Optional[float] = None
+    w_e: Optional[float] = None
+    w_t: Optional[float] = None
+    cache_limit: Optional[int] = None
+    fog_pressure_override: Optional[float] = None
 
 
 def _push_studio_event(ev: Dict[str, Any]) -> None:
@@ -187,6 +218,21 @@ def get_live_stream(since: int = 0):
             "recent_cloud_log": cloud_stats["events_log"][-25:],
         },
     }
+
+
+@app.get("/api/fog/config")
+def get_fog_config():
+    return fog_live_config
+
+
+@app.post("/api/fog/config")
+def update_fog_config(cfg: FogLiveConfigUpdate):
+    updates = cfg.model_dump(exclude_none=True) if hasattr(cfg, "model_dump") else cfg.dict(exclude_none=True)
+    for k, v in updates.items():
+        fog_live_config[k] = v
+    fog_live_config["version"] = int(fog_live_config.get("version", 1)) + 1
+    print(f"[FOG ⚙ PARAMETRIC CONFIG] Updated live JEV/SLM params -> {fog_live_config}")
+    return {"status": "ok", "config": fog_live_config}
 
 
 @app.get("/api/stats")

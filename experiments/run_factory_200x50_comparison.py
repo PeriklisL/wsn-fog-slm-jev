@@ -154,9 +154,9 @@ MRM_PARAMS = {
     "rt_max_refractions": "2",
     "rt_max_reflections": "0",
     "rt_max_diffractions": "0",
-    "rt_refrac_coefficient": "-6.5",
-    "rt_reflec_coefficient": "-5.0",
-    "obstacle_attenuation": "-14.0",
+    "rt_refrac_coefficient": "-8.45",
+    "rt_reflec_coefficient": "-6.5",
+    "obstacle_attenuation": "-18.2",
     "captureEffect": "true",
 }
 
@@ -219,7 +219,7 @@ def build_mrm_csc(
     title: str,
     obstacles: List[Tuple[float, float, float, float, str]],
     include_areaviewer: bool = False,
-    floorplan_container_path: str = "/home/user/workspace/wsn/factory_200x50_floorplan.png",
+    floorplan_container_path: str = "/home/periklis/wsn-fog-slm-jev/wsn/factory_200x50_floorplan.png",
     seed: int = 101,
 ) -> None:
     """Writes Cooja .csc file for 28-node 200x50m MRM simulation."""

@@ -21,7 +21,7 @@ class JEVDecisionEngine:
         w_value: float = 0.55,
         w_energy: float = 0.20,
         w_telecom: float = 0.25,
-        cache_limit: int = 8,
+        cache_limit: int = 16,
         evaluator_mode: str = "hybrid_slm",
         evaluator: Optional[SemanticEvaluator] = None,
     ):
@@ -30,6 +30,7 @@ class JEVDecisionEngine:
         self.w_e = w_energy
         self.w_t = w_telecom
         self.cache_limit = cache_limit
+        self.fog_pressure_override: Optional[float] = None
 
         self.evaluator = evaluator if evaluator is not None else SemanticEvaluator(mode=evaluator_mode)
         self.cache_buffer: List[Dict[str, Any]] = []
@@ -50,7 +51,9 @@ class JEVDecisionEngine:
         }
 
     def _get_fog_pressure(self) -> float:
-        """Returns normalized Fog CPU load pressure in [0.0, 1.0]."""
+        """Returns normalized Fog CPU load pressure in [0.0, 1.0] (or parametric override if set)."""
+        if self.fog_pressure_override is not None:
+            return min(1.0, max(0.0, float(self.fog_pressure_override)))
         return min(1.0, psutil.cpu_percent(interval=None) / 100.0)
 
     def _compute_utilities(self, nu_k: float, buf_ratio: float, fog_pressure: float) -> Dict[str, float]:
@@ -115,6 +118,8 @@ class JEVDecisionEngine:
         fog_pressure = self._get_fog_pressure()
         utilities = self._compute_utilities(nu_k, buf_ratio, fog_pressure)
         action = max(utilities, key=utilities.get)
+        if action == "CACHE" and len(self.cache_buffer) >= self.cache_limit:
+            action = "SUMMARIZE"
 
         result_details: Dict[str, Any] = {
             "nu_k": nu_k,

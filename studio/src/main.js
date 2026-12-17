@@ -8,8 +8,6 @@ import { STUDIO_DATA } from "./data.js";
 import {
   JEVSimulatorEngine,
   buildRplHopPath,
-  recomputeRplTopology,
-  exportCoojaCsc,
 } from "./jev_engine.js";
 import { StudioRenderer3D } from "./renderer3d.js";
 import { StudioRenderer2D } from "./renderer2d.js";
@@ -21,27 +19,31 @@ import {
 } from "./charts.js";
 
 const SCENARIO_ORDER = [
-  "grid16",
-  "factory1000_walls",
-  "factory1000_open",
+  "factory350_walls",
+  "factory350_open",
   "factory200_walls",
   "factory200_open",
+  "factory1000_walls",
+  "factory1000_open",
+  "grid16",
 ];
 
 // Application State
 const appState = {
-  scenarioId: "grid16",
+  scenarioId: "factory350_walls",
   seed: "101",
   viewMode: "3d", // 3d | split | 2d | results
   sourceMode: "replay", // replay | live
   playing: true,
   speed: 1.0,
+  rfFieldMode: "mesh", // mesh (Open Field vs Indoor Walls) | direct (Direct from Indoor Fog N1)
 
   scenario: null,
   nodes: [],
   nodeMap: new Map(),
   nodeLive: new Map(),
-  selectedNodeId: 4,
+  selectedNodeId: 44,
+  rosterFilter: "all",
 
   trace: [],
   traceIdx: 0,
@@ -51,7 +53,7 @@ const appState = {
   chartHistory: [],
   lastDecision: null,
   bufferedCount: 0,
-  cacheLimit: 8,
+  cacheLimit: 16,
   savingsPct: 0.0,
   slmFlashUntil: 0,
 
@@ -65,7 +67,7 @@ const engine = new JEVSimulatorEngine({
   w_e: 0.20,
   w_t: 0.25,
   noveltyThreshold: 0.25,
-  cacheLimit: 8,
+  cacheLimit: 16,
 });
 
 // DOM Elements
@@ -96,8 +98,7 @@ const renderer3d = new StudioRenderer3D(
 
 const renderer2d = new StudioRenderer2D(
   document.getElementById("map2dCanvas"),
-  (nodeId) => selectNode(nodeId),
-  (mx, my, tool) => handleMapObstacleAction(mx, my, tool)
+  (nodeId) => selectNode(nodeId)
 );
 
 function initUI() {
@@ -135,21 +136,22 @@ function initUI() {
 
   elPolicy.addEventListener("change", () => {
     engine.policy = elPolicy.value;
-    resetSimulation();
+    onJevParameterChanged();
   });
 
-  // JEV Parameter Sliders
+  // 2. Parametric JEV & Hybrid SLM Sliders (live re-evaluation + live FastAPI sync)
   const bindSlider = (id, labelId, prop, fmt = (v) => v.toFixed(2)) => {
     const rng = document.getElementById(id);
     const lbl = document.getElementById(labelId);
+    if (!rng || !lbl) return;
     rng.addEventListener("input", () => {
       const val = Number(rng.value);
       engine[prop] = val;
       if (prop === "cacheLimit") {
         appState.cacheLimit = val;
-        renderCacheSlots();
       }
       lbl.textContent = fmt(val);
+      onJevParameterChanged();
     });
   };
 
@@ -158,6 +160,32 @@ function initUI() {
   bindSlider("rngWe", "valWe", "w_e");
   bindSlider("rngWt", "valWt", "w_t");
   bindSlider("rngCacheK", "valCacheK", "cacheLimit", (v) => String(Math.round(v)));
+  bindSlider("rngFogP", "valFogP", "fogPressure");
+
+  const btnResetJev = document.getElementById("btnResetJevParams");
+  if (btnResetJev) {
+    btnResetJev.addEventListener("click", () => {
+      elPolicy.value = "hybrid_slm";
+      engine.policy = "hybrid_slm";
+      const defaults = [
+        ["rngTau", "valTau", "noveltyThreshold", 0.25, "0.25"],
+        ["rngWv", "valWv", "w_v", 0.55, "0.55"],
+        ["rngWe", "valWe", "w_e", 0.20, "0.20"],
+        ["rngWt", "valWt", "w_t", 0.25, "0.25"],
+        ["rngCacheK", "valCacheK", "cacheLimit", 16, "16"],
+        ["rngFogP", "valFogP", "fogPressure", 0.18, "0.18"],
+      ];
+      for (const [rId, lId, prop, numVal, txt] of defaults) {
+        engine[prop] = numVal;
+        const rEl = document.getElementById(rId);
+        const lEl = document.getElementById(lId);
+        if (rEl) rEl.value = String(numVal);
+        if (lEl) lEl.textContent = txt;
+      }
+      appState.cacheLimit = 16;
+      onJevParameterChanged();
+    });
+  }
 
   // Playback buttons
   elBtnPlay.addEventListener("click", () => {
@@ -210,6 +238,20 @@ function initUI() {
     btnHeat.classList.toggle("active", renderer3d.showHeatmap);
   });
 
+  const btnRfMode = document.getElementById("btnToggleRfMode");
+  if (btnRfMode) {
+    btnRfMode.addEventListener("click", () => {
+      appState.rfFieldMode = appState.rfFieldMode === "mesh" ? "direct" : "mesh";
+      btnRfMode.textContent = appState.rfFieldMode === "mesh" ? "📡 Πεδίο: Έξω vs Μέσα" : "📡 Πεδίο: Άμεσο N1";
+      btnRfMode.classList.toggle("active", appState.rfFieldMode === "mesh");
+      if (appState.scenario) {
+        appState.scenario.rfFieldMode = appState.rfFieldMode;
+        renderer3d.refreshEnvironment();
+        renderer2d.refreshEnvironment();
+      }
+    });
+  }
+
   const btnXray = document.getElementById("btnToggleXray");
   btnXray.addEventListener("click", () => {
     renderer3d.setWallXray(!renderer3d.wallXray);
@@ -218,8 +260,30 @@ function initUI() {
 
   const btnLabels = document.getElementById("btnToggleLabels");
   btnLabels.addEventListener("click", () => {
-    renderer3d.showLabels = !renderer3d.showLabels;
-    btnLabels.classList.toggle("active", renderer3d.showLabels);
+    const nextMode =
+      renderer3d.labelMode === "compact"
+        ? "minimal"
+        : renderer3d.labelMode === "minimal"
+        ? "off"
+        : "compact";
+    renderer3d.labelMode = nextMode;
+    renderer3d.showLabels = nextMode !== "off";
+    btnLabels.textContent =
+      nextMode === "compact"
+        ? "🏷 3D Status: Compact"
+        : nextMode === "minimal"
+        ? "🏷 3D Status: Mini"
+        : "🏷 3D Status: Off";
+    btnLabels.classList.toggle("active", nextMode !== "off");
+  });
+
+  document.querySelectorAll("#rosterFilters .rf-btn").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      document.querySelectorAll("#rosterFilters .rf-btn").forEach((b) => b.classList.remove("active"));
+      btn.classList.add("active");
+      appState.rosterFilter = btn.dataset.rf || "all";
+      renderSensorRoster();
+    });
   });
 
   // Fault Injection Buttons
@@ -239,77 +303,6 @@ function initUI() {
   // FastAPI Ping
   document.getElementById("btnTestApi").addEventListener("click", () => pingFastApi());
 
-  // 4. Parametric Obstacle Builder & MRM Sliders
-  document.querySelectorAll("#builderTools .tool-pill").forEach((btn) => {
-    btn.addEventListener("click", () => {
-      document.querySelectorAll("#builderTools .tool-pill").forEach((b) => b.classList.remove("active"));
-      btn.classList.add("active");
-      const tool = btn.dataset.tool;
-      renderer2d.activeTool = tool;
-      if (tool !== "select" && appState.viewMode === "3d") {
-        setViewMode("split");
-      }
-    });
-  });
-
-  const rngAtten = document.getElementById("rngMrmAtten");
-  const valAtten = document.getElementById("valMrmAtten");
-  rngAtten.addEventListener("input", () => {
-    const v = Number(rngAtten.value);
-    valAtten.textContent = v.toFixed(1);
-    if (appState.scenario) {
-      appState.scenario.obstacleAttenuation = v;
-      applyParametricEnvironmentChange();
-    }
-  });
-
-  const rngSens = document.getElementById("rngRxSens");
-  const valSens = document.getElementById("valRxSens");
-  rngSens.addEventListener("input", () => {
-    const v = Number(rngSens.value);
-    valSens.textContent = v.toFixed(1);
-    if (appState.scenario) {
-      appState.scenario.rxSensitivity = v;
-      applyParametricEnvironmentChange();
-    }
-  });
-
-  document.getElementById("btnAddCorridorBlock").addEventListener("click", () => {
-    if (!appState.scenario) return;
-    const sc = appState.scenario;
-    const x = sc.width >= 150 ? 52.0 : sc.width * 0.45;
-    const y = sc.height >= 40 ? 21.5 : sc.height * 0.42;
-    const w = sc.width >= 150 ? 4.0 : 2.2;
-    const h = sc.width >= 150 ? 7.0 : 3.5;
-    sc.obstacles.push({ x, y, w, h, z: 3.8, kind: "Steel CNC Block", custom: true });
-    applyParametricEnvironmentChange();
-  });
-
-  document.getElementById("btnClearCustomObst").addEventListener("click", () => {
-    if (!appState.scenario || !appState.baseObstacles) return;
-    appState.scenario.obstacles = appState.baseObstacles.map((o) => ({ ...o }));
-    appState.scenario.obstacleAttenuation = -14.0;
-    appState.scenario.rxSensitivity = -92.5;
-    rngAtten.value = "-14";
-    valAtten.textContent = "-14.0";
-    rngSens.value = "-92.5";
-    valSens.textContent = "-92.5";
-    appState.nodes = appState.baseNodes.map((n) => ({ ...n }));
-    appState.nodeMap = new Map(appState.nodes.map((n) => [n.id, n]));
-    applyParametricEnvironmentChange(false);
-  });
-
-  document.getElementById("btnExportCsc").addEventListener("click", () => {
-    if (!appState.scenario) return;
-    const xml = exportCoojaCsc(appState.nodes, appState.scenario, Number(appState.seed) || 101);
-    const blob = new Blob([xml], { type: "application/xml" });
-    const a = document.createElement("a");
-    a.href = URL.createObjectURL(blob);
-    a.download = `simulation_parametric_${appState.scenarioId}.csc`;
-    a.click();
-    URL.revokeObjectURL(a.href);
-  });
-
   // Auto-detect if served directly from FastAPI (/studio/) or GitHub Pages
   if (window.location.port === "8000" && window.location.protocol.startsWith("http")) {
     elFastApiUrl.value = window.location.origin;
@@ -323,12 +316,19 @@ function populateFactoryBenchTable() {
   const tbody = document.getElementById("factoryBenchTableBody");
   const f1 = STUDIO_DATA.factory1000_summary;
   const f2 = STUDIO_DATA.factory200_summary;
+  const f3 = STUDIO_DATA.factory350_summary;
   const rows = [
     ["1,000 m² Open Hall (40×25m)", "16", `${(f1.open.overall_pdr * 100).toFixed(1)}%`, `${f1.open.latency_p50_ms} ms`, `${f1.open.latency_p95_ms} ms`, "1 hop", "factory1000_open"],
-    ["1,000 m² Walled Factory (MRM)", "16", `${(f1.walled.overall_pdr * 100).toFixed(1)}%`, `${f1.walled.latency_p50_ms} ms`, `${f1.walled.latency_p95_ms} ms`, "1–3 hops", "factory1000_walls"],
+    ["1,000 m² Walled Factory (+30% Loss)", "16", `${(f1.walled.overall_pdr * 100).toFixed(1)}%`, `${f1.walled.latency_p50_ms} ms`, `${f1.walled.latency_p95_ms} ms`, "1–3 hops", "factory1000_walls"],
     ["10,000 m² Open Hall (200×50m)", "28", `${(f2.open.overall_pdr * 100).toFixed(1)}%`, `${f2.open.latency_p50_ms} ms`, `${f2.open.latency_p95_ms} ms`, "1–2 hops", "factory200_open"],
-    ["10,000 m² Walled Megafactory", "28", `${(f2.walled.overall_pdr * 100).toFixed(1)}%`, `${f2.walled.latency_p50_ms} ms`, `${f2.walled.latency_p95_ms} ms`, "1–7 hops", "factory200_walls"],
+    ["10,000 m² Walled Megafactory (+30% Loss)", "28", `${(f2.walled.overall_pdr * 100).toFixed(1)}%`, `${f2.walled.latency_p50_ms} ms`, `${f2.walled.latency_p95_ms} ms`, "1–7 hops", "factory200_walls"],
   ];
+  if (f3 && f3.open && f3.walled) {
+    rows.push(
+      ["56,000 m² Open-Field Site (350×160m)", "80", `${(f3.open.overall_pdr * 100).toFixed(1)}%`, `${f3.open.latency_p50_ms} ms`, `${f3.open.latency_p95_ms} ms`, "1–2 hops", "factory350_open"],
+      ["56,000 m² Factory + EV Car Park & IoT ★", "80", `${(f3.walled.overall_pdr * 100).toFixed(1)}%`, `${f3.walled.latency_p50_ms} ms`, `${f3.walled.latency_p95_ms} ms`, "1–5 hops", "factory350_walls"]
+    );
+  }
 
   tbody.innerHTML = "";
   rows.forEach((r) => {
@@ -402,9 +402,10 @@ function loadScenario(id) {
   // Clone scenario obstacles & nodes so parametric edits stay isolated and reversible
   const sc = {
     ...scRaw,
-    obstacleAttenuation: -14.0,
-    refracCoeff: -6.5,
+    obstacleAttenuation: -18.2,
+    refracCoeff: -8.45,
     rxSensitivity: -92.5,
+    rfFieldMode: appState.rfFieldMode,
     obstacles: (scRaw.obstacles || []).map((o) => ({ ...o })),
     nodes: scRaw.nodes.map((n) => ({ ...n })),
   };
@@ -436,62 +437,82 @@ function loadScenario(id) {
   renderer3d.setScenario(sc);
   renderer2d.setScenario(sc);
 
+  updateJevBoundariesUI();
   resetSimulation();
   selectNode(appState.selectedNodeId);
 }
 
-function handleMapObstacleAction(mx, my, tool) {
-  const sc = appState.scenario;
-  if (!sc) return;
-
-  if (tool === "erase") {
-    const idx = sc.obstacles.findIndex(
-      (ob) => ob.kind !== "Outer Perimeter" && mx >= ob.x - 1.0 && mx <= ob.x + ob.w + 1.0 && my >= ob.y - 1.0 && my <= ob.y + ob.h + 1.0
-    );
-    if (idx !== -1) {
-      sc.obstacles.splice(idx, 1);
-      applyParametricEnvironmentChange();
-    }
-    return;
+function updateJevBoundariesUI() {
+  const b = engine.getDecisionBoundaries();
+  const elNu = document.getElementById("lblNuStar");
+  const elFl = document.getElementById("lblFlushStar");
+  if (elNu) {
+    elNu.textContent =
+      engine.policy === "send_all" ? "Send-All (100% Cloud)" : `ν ≥ ${b.nuDirectStar.toFixed(2)} ➔ DIRECT`;
   }
-
-  const scale = sc.width >= 150 ? 1.0 : sc.width <= 50 ? 0.45 : 0.7;
-  let newOb = null;
-  if (tool === "wall") {
-    const w = 10.0 * scale, h = 1.2 * scale;
-    newOb = { x: mx - w * 0.5, y: my - h * 0.5, w, h, z: 4.5, kind: "Concrete Wall", custom: true };
-  } else if (tool === "firewall") {
-    const w = 1.4 * scale, h = 10.0 * scale;
-    newOb = { x: mx - w * 0.5, y: my - h * 0.5, w, h, z: 5.2, kind: "Heavy Firewall", custom: true };
-  } else if (tool === "steel") {
-    const w = 6.5 * scale, h = 5.5 * scale;
-    newOb = { x: mx - w * 0.5, y: my - h * 0.5, w, h, z: 3.6, kind: "Steel CNC Block", custom: true };
-  }
-
-  if (newOb) {
-    newOb.x = Math.max(0.5, Math.min(sc.width - newOb.w - 0.5, newOb.x));
-    newOb.y = Math.max(0.5, Math.min(sc.height - newOb.h - 0.5, newOb.y));
-    sc.obstacles.push(newOb);
-    applyParametricEnvironmentChange();
+  if (elFl) {
+    const K = Math.round(engine.cacheLimit);
+    elFl.textContent =
+      engine.policy === "send_all" ? "Cache ανενεργό" : `${b.flushCount} / ${K} pkts (${b.flushPct}%)`;
   }
 }
 
-function applyParametricEnvironmentChange(recomputeRpl = true) {
-  if (!appState.scenario) return;
-  if (recomputeRpl) {
-    recomputeRplTopology(appState.nodes, appState.scenario);
-    for (const [nid, live] of appState.nodeLive.entries()) {
-      const n = appState.nodeMap.get(nid);
-      if (n) {
-        live.parent = n.parent;
-        live.hops = n.hops;
-        live.rssi = n.rssi;
+function onJevParameterChanged() {
+  updateJevBoundariesUI();
+  pushFogConfigToFastApi();
+
+  if (appState.sourceMode === "replay" && appState.trace.length > 0) {
+    // Live parametric re-evaluation of the real Cooja packet stream [0 .. current index]
+    const targetIdx = appState.traceIdx;
+    const savedPlaying = appState.playing;
+    const savedClock = appState.simClockSec;
+
+    engine.reset();
+    appState.nodeLive.clear();
+    appState.chartHistory = [];
+    appState.lastDecision = null;
+    appState.bufferedCount = 0;
+    appState.savingsPct = 0.0;
+    document.getElementById("eventFeed").innerHTML = "";
+
+    const evalCount = Math.max(0, Math.min(appState.trace.length, targetIdx));
+    const feedStart = Math.max(0, evalCount - 14);
+    for (let i = 0; i < evalCount; i++) {
+      const pkt = tupleToPacket(appState.trace[i]);
+      const res = engine.processPacket(pkt);
+      recordDecisionState(pkt, res, false);
+      if (i >= feedStart) {
+        prependFeedEntry(pkt, res);
       }
     }
+
+    if (evalCount === 0 && appState.trace.length > 0) {
+      // Preview utility bars at t=0 without advancing simulation clock
+      const sampleVoI = 0.08;
+      const previewU = engine.computeUtilities(sampleVoI, 0, engine.fogPressure);
+      const winAct =
+        engine.policy === "send_all"
+          ? "DIRECT_FORWARD"
+          : previewU.DIRECT_FORWARD >= previewU.CACHE && previewU.DIRECT_FORWARD >= previewU.SUMMARIZE
+          ? "DIRECT_FORWARD"
+          : previewU.SUMMARIZE >= previewU.CACHE
+          ? "SUMMARIZE"
+          : "CACHE";
+      drawJevUtilityChart(chartUtility, previewU, winAct);
+    }
+
+    appState.traceIdx = evalCount;
+    appState.playing = savedPlaying;
+    appState.simClockSec = savedClock;
+
+    refreshMetricsUI();
+    if (evalCount > 0) refreshCharts();
+    updateInspectorUI();
+    renderSensorRoster();
+  } else {
+    renderCacheSlots();
+    refreshCharts();
   }
-  renderer3d.refreshEnvironment();
-  renderer2d.refreshEnvironment();
-  updateInspectorUI();
 }
 
 function resetSimulation() {
@@ -517,10 +538,12 @@ function resetSimulation() {
       ? "Αναμονή ζωντανής ροής από FastAPI (fog_agent.py -> /api/live)..."
       : "Έτοιμο. Παρακολούθηση πακέτων CoAP CON POST /telemetry...";
 
+  updateJevBoundariesUI();
   renderCacheSlots();
   refreshMetricsUI();
   refreshCharts();
   updateInspectorUI();
+  renderSensorRoster();
 }
 
 function fastSeekToIndex(targetIdx) {
@@ -618,10 +641,13 @@ function recordDecisionState(pkt, res, animate) {
     parent: pkt.parent,
     rssi: pkt.rssi,
     hops: pkt.hops,
+    bat: pkt.bat ?? 100,
     lastTemp: pkt.temp,
     lastVib: pkt.vib,
     lastVoi: res.nu_k,
     lastAction: res.action,
+    lastCategory: res.category || "ROUTINE",
+    lastSimSec: pkt.t_sec ?? appState.simClockSec,
     lastPacketWallSec: nowSec,
   });
 
@@ -689,34 +715,130 @@ function prependFeedEntry(pkt, res) {
   }
 }
 
+function getNodeStatusAndFreshness(n, st, nowSec) {
+  if (n.id === 1) {
+    return { status: "ROOT", cls: "root", ageSec: null, ageText: "LIVE GW", isFresh: true };
+  }
+  if (n.unreachable) {
+    return { status: "OFFLINE", cls: "crit", ageSec: null, ageText: "NO LINK", isFresh: false };
+  }
+  if (st.lastTemp === undefined) {
+    return { status: "WAIT", cls: "wait", ageSec: null, ageText: "—", isFresh: false };
+  }
+  const ageSec =
+    appState.sourceMode === "replay" && st.lastSimSec !== undefined
+      ? Math.max(0, appState.simClockSec - st.lastSimSec)
+      : Math.max(0, nowSec - (st.lastPacketWallSec || nowSec));
+
+  const ageText =
+    ageSec < 0.8 ? "μόλις τώρα" : ageSec < 60 ? `${ageSec.toFixed(1)}s πριν` : `${Math.floor(ageSec)}s πριν`;
+  const ageShort = ageSec < 0.8 ? "<1s" : ageSec < 60 ? `${ageSec.toFixed(1)}s` : `${Math.floor(ageSec)}s`;
+
+  let status = "OK";
+  let cls = "ok";
+  if ((st.lastVoi || 0) >= 0.70 || st.lastCategory === "CRITICAL") {
+    status = "CRIT";
+    cls = "crit";
+  } else if ((st.lastVoi || 0) >= 0.38 || st.lastCategory === "WARNING") {
+    status = "WARN";
+    cls = "warn";
+  }
+  return { status, cls, ageSec, ageText, ageShort, isFresh: ageSec <= 4.5 };
+}
+
 function selectNode(nodeId) {
   if (!appState.nodeMap.has(nodeId)) return;
   appState.selectedNodeId = nodeId;
   updateInspectorUI();
+  renderSensorRoster();
 }
 
 function updateInspectorUI() {
   const n = appState.nodeMap.get(appState.selectedNodeId);
   if (!n) return;
   const st = appState.nodeLive.get(n.id) || {};
+  const nowSec = performance.now() * 0.001;
+  const info = getNodeStatusAndFreshness(n, st, nowSec);
 
   document.getElementById("inspId").textContent = `N${n.id}`;
   document.getElementById("inspRole").textContent = n.role;
+  const elType = document.getElementById("inspType");
+  if (elType) elType.textContent = n.sensor_type || (n.tier === "relay" ? "RPL Mesh Relay" : "CoAP Sensor");
   document.getElementById("inspZone").textContent = n.zone;
-  document.getElementById("inspParent").textContent = n.id === 1 ? "DODAG Root" : `N${st.parent || n.parent}`;
-  document.getElementById("inspHops").textContent = n.id === 1 ? "0 (Gateway)" : String(st.hops || n.hops);
+
+  const elStatus = document.getElementById("inspStatus");
+  if (elStatus) {
+    elStatus.className = `status-chip ${info.cls}`;
+    elStatus.textContent = info.status;
+  }
+
+  document.getElementById("inspParent").textContent =
+    n.id === 1 ? "DODAG Root (0h)" : `N${st.parent || n.parent} (${st.hops || n.hops}h)`;
   document.getElementById("inspRssi").textContent =
     n.id === 1 ? "—" : `${st.rssi ?? n.rssi} dBm / ${n.etx}`;
   document.getElementById("inspDuty").textContent = `${n.tx_duty_pct}%`;
   document.getElementById("inspTelemetry").textContent =
-    st.lastTemp !== undefined ? `${st.lastTemp.toFixed(1)}°C | ${st.lastVib.toFixed(2)}g` : "Αναμονή...";
+    n.id === 1
+      ? `Rx: ${engine.stats.total_processed} pkts`
+      : st.lastTemp !== undefined
+      ? `${st.lastTemp.toFixed(1)}°C · ${st.lastVib.toFixed(2)}g (#${st.seq})`
+      : "Αναμονή...";
+  const elFresh = document.getElementById("inspFreshness");
+  if (elFresh) {
+    elFresh.textContent = info.ageText;
+    elFresh.style.color = info.isFresh ? "#34d399" : "#e2e8f0";
+  }
   document.getElementById("inspAction").textContent =
     st.lastAction ? `${st.lastAction} (ν=${(st.lastVoi || 0).toFixed(2)})` : "—";
 }
 
+let lastRosterRenderMs = 0;
+function renderSensorRoster() {
+  const list = document.getElementById("sensorRosterList");
+  if (!list || !appState.nodes.length) return;
+  const nowSec = performance.now() * 0.001;
+  const rf = appState.rosterFilter || "all";
+
+  const filtered = appState.nodes.filter((n) => {
+    if (rf === "ev") return n.domain === "outdoor_ev" || (n.zone && n.zone.includes("Car Park"));
+    if (rf === "out") return n.domain && n.domain !== "indoor";
+    if (rf === "in") return !n.domain || n.domain === "indoor";
+    return true;
+  });
+
+  const cntLbl = document.getElementById("rosterCountLbl");
+  if (cntLbl) cntLbl.textContent = String(filtered.length);
+
+  const frag = document.createDocumentFragment();
+  for (const n of filtered) {
+    const st = appState.nodeLive.get(n.id) || {};
+    const info = getNodeStatusAndFreshness(n, st, nowSec);
+    const row = document.createElement("div");
+    row.className = `roster-row${appState.selectedNodeId === n.id ? " selected" : ""}`;
+    const typeShort = n.type_short || (n.tier === "root" ? "FOG-GW" : n.tier === "relay" ? "RELAY" : "IOT");
+    const sentStr =
+      n.id === 1
+        ? `Rx ${engine.stats.total_processed}p`
+        : st.lastTemp !== undefined
+        ? `${st.lastTemp.toFixed(1)}°C ${st.lastVib.toFixed(2)}g`
+        : "αναμονή";
+    const ageCol = info.ageShort || info.ageText;
+    row.innerHTML = `
+      <span class="r-id"><i class="r-dot ${info.cls}"></i>N${n.id}</span>
+      <span class="r-type" title="${n.sensor_type || n.role}">${typeShort}</span>
+      <span class="r-sent">${sentStr}</span>
+      <span class="r-age${info.isFresh ? " fresh" : ""}">${ageCol}</span>
+    `;
+    row.addEventListener("click", () => selectNode(n.id));
+    frag.appendChild(row);
+  }
+  list.innerHTML = "";
+  list.appendChild(frag);
+}
+
 function renderCacheSlots() {
   const bar = document.getElementById("cacheSlotsBar");
-  const cap = Math.max(4, Math.min(14, appState.cacheLimit));
+  const cap = Math.max(4, Math.min(24, appState.cacheLimit));
   bar.style.gridTemplateColumns = `repeat(${cap}, 1fr)`;
   bar.innerHTML = "";
   for (let i = 0; i < cap; i++) {
@@ -748,6 +870,13 @@ function refreshMetricsUI() {
   }
 
   renderCacheSlots();
+
+  const nowMs = performance.now();
+  if (nowMs - lastRosterRenderMs > 320 || s.total_processed <= 2) {
+    lastRosterRenderMs = nowMs;
+    renderSensorRoster();
+    updateInspectorUI();
+  }
 
   if (appState.lastDecision) {
     const { pkt, res } = appState.lastDecision;
@@ -818,6 +947,39 @@ function updateApiPill() {
     elApiPill.className = "api-pill offline";
     elApiText.textContent = appState.sourceMode === "live" ? "FastAPI Offline" : "Replay Mode";
   }
+}
+
+let cfgPushTimer = null;
+function pushFogConfigToFastApi() {
+  const hint = document.getElementById("lblJevSyncState");
+  if (!appState.fastApiOnline && appState.sourceMode !== "live" && !elChkPushApi.checked) {
+    if (hint) hint.textContent = "Live Επαναϋπολογισμός";
+    return;
+  }
+  if (cfgPushTimer) clearTimeout(cfgPushTimer);
+  cfgPushTimer = setTimeout(async () => {
+    const base = elFastApiUrl.value.trim().replace(/\/+$/, "");
+    try {
+      const resp = await fetch(`${base}/api/fog/config`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          policy: engine.policy,
+          novelty_threshold: engine.noveltyThreshold,
+          w_v: engine.w_v,
+          w_e: engine.w_e,
+          w_t: engine.w_t,
+          cache_limit: Math.round(engine.cacheLimit),
+          fog_pressure_override: engine.fogPressure,
+        }),
+      });
+      if (resp.ok && hint) {
+        hint.textContent = "Synced ➔ Fog Agent";
+      }
+    } catch {
+      if (hint) hint.textContent = "Live Επαναϋπολογισμός";
+    }
+  }, 120);
 }
 
 async function mirrorDecisionToFastApi(pkt, res) {
@@ -986,5 +1148,7 @@ function animateLoop(nowMs) {
 
 // Boot Studio
 initUI();
-loadScenario("grid16");
+const defaultSc = STUDIO_DATA.scenarios.factory350_walls ? "factory350_walls" : "grid16";
+elScenario.value = defaultSc;
+loadScenario(defaultSc);
 requestAnimationFrame(animateLoop);

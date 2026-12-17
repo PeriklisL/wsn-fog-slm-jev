@@ -277,6 +277,7 @@ export class StudioRenderer3D {
     this.showHeatmap = true;
     this.wallXray = false;
     this.showLabels = true;
+    this.labelMode = "compact"; // compact | minimal | off
 
     // Orbit camera state
     this.cam = {
@@ -397,7 +398,7 @@ export class StudioRenderer3D {
       (e) => {
         e.preventDefault();
         const factor = e.deltaY > 0 ? 1.1 : 0.91;
-        this.cam.dist = Math.max(14, Math.min(360, this.cam.dist * factor));
+        this.cam.dist = Math.max(14, Math.min(640, this.cam.dist * factor));
       },
       { passive: false }
     );
@@ -488,6 +489,25 @@ export class StudioRenderer3D {
     floorB.addBox(0, -0.45, 0, W + 4, 0.8, H + 4, [0.055, 0.082, 0.145, 1.0]);
     floorB.addBox(0, -0.04, 0, W, 0.06, H, [0.075, 0.11, 0.185, 1.0]);
 
+    // Extra lightweight 3D architectural grounds for the 56,000 m^2 (350x160m) Expanded Site
+    if (W >= 340) {
+      // Outdoor perimeter green belt & asphalt roads/aprons
+      floorB.addBox(0, -0.005, 0, W - 1.2, 0.015, H - 1.2, [0.07, 0.14, 0.12, 0.95]);
+      // Perimeter loop road & southern Car Park / Loading Yard asphalt
+      floorB.addBox(0, 0.004, 15.0 - H * 0.5, 316.0, 0.014, 13.0, [0.10, 0.13, 0.19, 0.95]);
+      floorB.addBox(18.0 - W * 0.5, 0.004, -5.0, 14.0, 0.014, 118.0, [0.10, 0.13, 0.19, 0.95]);
+      floorB.addBox(182.0 - W * 0.5, 0.004, 131.0 - H * 0.5, 312.0, 0.014, 48.0, [0.09, 0.12, 0.18, 0.95]);
+      // Indoor Factory Building Concrete Floor Slab (250x80m + New Logistics Wing)
+      floorB.addBox(156.7 - W * 0.5, 0.010, 65.1 - H * 0.5, 251.0, 0.018, 76.5, [0.12, 0.16, 0.25, 1.0]);
+      floorB.addBox(304.1 - W * 0.5, 0.010, 67.3 - H * 0.5, 43.8, 0.018, 42.7, [0.12, 0.16, 0.25, 1.0]);
+      // Dedicated Green-Trimmed EV Charging Plaza Pad in Car Park
+      floorB.addBox(113.0 - W * 0.5, 0.024, 132.5 - H * 0.5, 42.0, 0.015, 17.5, [0.06, 0.28, 0.20, 0.85]);
+      // 3 Docked Semi-Truck Loading Bays under New Logistics Wing
+      for (const tx of [290.2, 299.0, 307.8]) {
+        floorB.addBox(tx - W * 0.5, 0.38, 97.5 - H * 0.5, 3.2, 0.72, 11.5, [0.20, 0.26, 0.36, 0.72]);
+      }
+    }
+
     for (const z of sc.zones || []) {
       const rgb = hexToRgb01(z.color);
       const cx = z.x + z.w * 0.5 - W * 0.5;
@@ -510,8 +530,8 @@ export class StudioRenderer3D {
 
     // 2. 2.4 GHz Cooja MRM / UDGM RF Coverage Heatmap Mesh
     const heatB = new MeshBuilder();
-    const nx = W >= 150 ? 64 : 44;
-    const ny = H >= 80 ? 44 : 28;
+    const nx = W >= 300 ? 96 : W >= 150 ? 64 : 44;
+    const ny = H >= 120 ? 52 : H >= 80 ? 44 : 28;
     const dx = W / nx;
     const dy = H / ny;
 
@@ -635,7 +655,7 @@ export class StudioRenderer3D {
     const ey = this.cam.target[1] + this.cam.dist * Math.sin(this.cam.pitch);
     const ez = this.cam.target[2] + this.cam.dist * Math.cos(this.cam.pitch) * Math.cos(this.cam.yaw);
 
-    const proj = mat4Perspective((45 * Math.PI) / 180, cssW / cssH, 0.5, 900.0);
+    const proj = mat4Perspective((45 * Math.PI) / 180, cssW / cssH, 0.5, 1600.0);
     const view = mat4LookAt([ex, ey, ez], this.cam.target, [0, 1, 0]);
     this.vpMatrix = mat4Multiply(proj, view);
     gl.uniformMatrix4fv(this.locVP, false, this.vpMatrix);
@@ -662,11 +682,15 @@ export class StudioRenderer3D {
       const st = state.nodeLive.get(node.id) || {};
       const isSelected = state.selectedNodeId === node.id;
 
-      let baseCol = [0.10, 0.74, 0.61, 1.0]; // Leaf emerald
+      let baseCol = [0.10, 0.74, 0.61, 1.0]; // Indoor leaf emerald
       if (node.tier === "root") {
         baseCol = [0.94, 0.28, 0.28, 1.0];
       } else if (node.tier === "relay") {
         baseCol = [0.22, 0.58, 0.96, 1.0];
+      } else if (node.tier === "ev" || node.domain === "outdoor_ev") {
+        baseCol = [0.16, 0.86, 0.38, 1.0]; // EV Charger bright green
+      } else if (node.domain === "outdoor_iot") {
+        baseCol = [0.20, 0.76, 0.96, 1.0]; // Outdoor Open-Field IoT cyan
       }
 
       // Shift node glow when experiencing elevated temp/vib/VoI
@@ -690,6 +714,11 @@ export class StudioRenderer3D {
       } else if (node.tier === "relay") {
         litB.addBox(nw[0], 0.55 * nodeScale, nw[2], 1.35 * nodeScale, 1.1 * nodeScale, 1.35 * nodeScale, baseCol);
         litB.addCylinder(nw[0], 1.1 * nodeScale, nw[2], 0.16 * nodeScale, 1.15 * nodeScale, 8, [0.82, 0.90, 1.0, 1]);
+      } else if (node.tier === "ev" || node.domain === "outdoor_ev") {
+        // 3D EV Charging Kiosk Pedestal in Car Park
+        litB.addBox(nw[0], 0.95 * nodeScale, nw[2], 0.95 * nodeScale, 1.9 * nodeScale, 0.65 * nodeScale, [0.12, 0.20, 0.28, 1]);
+        litB.addBox(nw[0], 1.15 * nodeScale, nw[2], 1.02 * nodeScale, 0.55 * nodeScale, 0.72 * nodeScale, baseCol);
+        glowB.addFlatRing(nw[0], 0.10, nw[2], 0.85 * nodeScale, 1.15 * nodeScale, 16, [0.18, 0.92, 0.44, 0.48]);
       } else {
         litB.addCylinder(nw[0], 0, nw[2], 0.85 * nodeScale, 0.85 * nodeScale, 12, baseCol);
         litB.addCylinder(nw[0], 0.85 * nodeScale, nw[2], 0.13 * nodeScale, 0.75 * nodeScale, 8, [0.75, 0.95, 0.90, 1]);
@@ -745,10 +774,10 @@ export class StudioRenderer3D {
       glowB.addFlatRing(fogPos[0], fogPos[1], fogPos[2], slmR * 0.85, slmR, 32, [0.76, 0.44, 1.0, 0.85]);
     }
 
-    // Orbiting JEV Cache Buffer Crystals (1..K)
-    const cap = Math.max(4, Math.min(16, state.cacheLimit || 8));
+    // Orbiting JEV Cache Buffer Crystals (1..K, expanded default K=16 up to 24)
+    const cap = Math.max(4, Math.min(24, state.cacheLimit || 16));
     const filled = state.bufferedCount || 0;
-    const ringR = 3.6 * nodeScale;
+    const ringR = (cap > 12 ? 4.35 : 3.6) * nodeScale;
     for (let i = 0; i < cap; i++) {
       const ang = nowSec * 0.65 + (i / cap) * Math.PI * 2;
       const cx = fogPos[0] + Math.cos(ang) * ringR;
@@ -873,57 +902,201 @@ export class StudioRenderer3D {
       for (const z of this.scenario.zones) {
         const zw = this.toWorld(z.x + z.w * 0.5, z.y + z.h * 0.5, 0.15);
         const sp = projectToScreen(this.vpMatrix, zw[0], zw[1], zw[2], cssW, cssH);
-        if (sp && sp.depth < 240) {
+        if (sp && sp.depth < 460) {
           ctx.fillStyle = "rgba(186, 208, 238, 0.45)";
           ctx.fillText(z.label, sp.x, sp.y);
         }
       }
     }
 
-    // Project Sensor Nodes
+    // Project Sensor Nodes with Compact, Non-Massive Status + Type + Sent Data + Freshness HUD
+    const rawProj = [];
     for (const node of state.nodes) {
       const nw = this.toWorld(node.x, node.y, (node.tier === "root" ? 3.4 : 1.9) * nodeScale);
       const sp = projectToScreen(this.vpMatrix, nw[0], nw[1], nw[2], cssW, cssH);
       if (!sp) continue;
-
       this.projectedNodes.push({ id: node.id, sx: sp.x, sy: sp.y + 8, node });
+      rawProj.push({ node, sp });
+    }
 
-      if (!this.showLabels) continue;
+    if (this.showLabels && this.labelMode !== "off") {
+      const nowWallSec = performance.now() * 0.001;
+      // Prioritize selected, critical/warning, recently active, and closer nodes for full 2-line compact chip
+      const enriched = rawProj.map(({ node, sp }) => {
+        const st = state.nodeLive.get(node.id) || {};
+        const isSel = state.selectedNodeId === node.id;
+        const hasTx = st.lastTemp !== undefined;
+        const ageSec = hasTx
+          ? state.sourceMode === "replay" && st.lastSimSec !== undefined
+            ? Math.max(0, state.simClockSec - st.lastSimSec)
+            : Math.max(0, nowWallSec - (st.lastPacketWallSec || nowWallSec))
+          : null;
+        const voi = st.lastVoi || 0;
+        let status = node.id === 1 ? "ROOT" : node.unreachable ? "OFF" : !hasTx ? "WAIT" : voi >= 0.70 ? "CRIT" : voi >= 0.38 ? "WARN" : "OK";
+        const prio =
+          (isSel ? 1000 : 0) +
+          (node.id === 1 ? 800 : 0) +
+          (status === "CRIT" ? 500 : status === "WARN" ? 300 : 0) +
+          (ageSec !== null && ageSec < 3.0 ? 180 : 0) -
+          sp.depth * 0.35;
+        return { node, sp, st, isSel, hasTx, ageSec, status, prio };
+      });
 
-      const isSel = state.selectedNodeId === node.id;
-      const st = state.nodeLive.get(node.id) || {};
-      const label = node.id === 1 ? "N1 • ROOT" : `N${node.id}`;
+      enriched.sort((a, b) => b.prio - a.prio);
+      const occupied = []; // Placed screen boxes to prevent massive overlapping clutter
 
-      ctx.font = isSel ? "700 11px 'JetBrains Mono', monospace" : "600 10px 'JetBrains Mono', monospace";
-      const tw = ctx.measureText(label).width;
-      const bx = sp.x - tw * 0.5 - 5;
-      const by = sp.y - 13;
+      for (const item of enriched) {
+        const { node, sp, st, isSel, hasTx, ageSec, status } = item;
+        const typeShort = node.type_short || (node.tier === "root" ? "FOG-GW" : node.tier === "relay" ? "RELAY" : "IOT");
+        const ageTxt =
+          node.id === 1
+            ? "LIVE"
+            : ageSec === null
+            ? "—"
+            : ageSec < 0.9
+            ? "new"
+            : ageSec < 60
+            ? `${ageSec.toFixed(0)}s`
+            : `${Math.floor(ageSec)}s`;
 
-      ctx.fillStyle = isSel
-        ? "rgba(250, 204, 21, 0.95)"
-        : node.id === 1
-        ? "rgba(220, 38, 38, 0.88)"
-        : "rgba(15, 23, 42, 0.82)";
-      ctx.strokeStyle = isSel
-        ? "#fef08a"
-        : node.tier === "relay"
-        ? "rgba(56, 189, 248, 0.7)"
-        : "rgba(45, 212, 191, 0.55)";
-      ctx.lineWidth = 1;
-      ctx.beginPath();
-      ctx.roundRect(bx, by, tw + 10, 16, 4);
-      ctx.fill();
-      ctx.stroke();
+        const dotCol =
+          status === "CRIT"
+            ? "#ef4444"
+            : status === "WARN"
+            ? "#f59e0b"
+            : status === "OK"
+            ? "#10b981"
+            : status === "ROOT"
+            ? "#f87171"
+            : "#64748b";
 
-      ctx.fillStyle = isSel ? "#0f172a" : "#f8fafc";
-      ctx.textAlign = "center";
-      ctx.fillText(label, sp.x, by + 11.5);
+        // Check if full 2-line micro-chip (~76x21px) fits without colliding with a higher-priority chip
+        const wantTwoLine = this.labelMode === "compact" && (isSel || node.id === 1 || sp.depth < 360);
+        const fullW = isSel ? 88 : 76;
+        const fullH = 21;
+        const candX = sp.x - fullW * 0.5;
+        const candY = sp.y - fullH - 2;
 
-      if (st.lastTemp !== undefined && (isSel || st.lastVoi >= 0.45)) {
-        const tag = `${st.lastTemp.toFixed(0)}°C | ν=${(st.lastVoi || 0).toFixed(2)}`;
-        ctx.font = "600 9.5px 'JetBrains Mono', monospace";
-        ctx.fillStyle = st.lastVoi >= 0.7 ? "#fca5a5" : "#fde68a";
-        ctx.fillText(tag, sp.x, by - 4);
+        let collides = false;
+        if (!isSel && node.id !== 1) {
+          for (const b of occupied) {
+            if (
+              candX < b.x + b.w + 2 &&
+              candX + fullW + 2 > b.x &&
+              candY < b.y + b.h + 2 &&
+              candY + fullH + 2 > b.y
+            ) {
+              collides = true;
+              break;
+            }
+          }
+        }
+
+        if (wantTwoLine && !collides) {
+          // Compact 2-line micro-chip: [● N#·TYPE   Δt] + [25.4°C·0.28g] + 1.5px freshness bar
+          occupied.push({ x: candX, y: candY, w: fullW, h: fullH });
+
+          ctx.fillStyle = isSel ? "rgba(250, 204, 21, 0.94)" : "rgba(11, 18, 34, 0.80)";
+          ctx.strokeStyle = isSel
+            ? "#fef08a"
+            : status === "CRIT"
+            ? "rgba(239, 68, 68, 0.85)"
+            : status === "WARN"
+            ? "rgba(245, 158, 11, 0.8)"
+            : node.domain === "outdoor_ev"
+            ? "rgba(34, 197, 94, 0.65)"
+            : node.tier === "relay"
+            ? "rgba(56, 189, 248, 0.6)"
+            : "rgba(45, 212, 191, 0.45)";
+          ctx.lineWidth = isSel ? 1.3 : 0.9;
+          ctx.beginPath();
+          ctx.roundRect(candX, candY, fullW, fullH, 4);
+          ctx.fill();
+          ctx.stroke();
+
+          // Status dot
+          ctx.fillStyle = isSel ? "#0f172a" : dotCol;
+          ctx.beginPath();
+          ctx.arc(candX + 5.5, candY + 6.5, 2.3, 0, Math.PI * 2);
+          ctx.fill();
+
+          // Line 1: N#·TYPE (left) & freshness age (right)
+          ctx.font = "700 8.5px 'JetBrains Mono', monospace";
+          ctx.fillStyle = isSel ? "#0f172a" : "#f8fafc";
+          ctx.textAlign = "left";
+          ctx.fillText(`N${node.id}·${typeShort}`, candX + 10, candY + 9.2);
+
+          ctx.font = "600 7.8px 'JetBrains Mono', monospace";
+          ctx.fillStyle = isSel
+            ? "#1e293b"
+            : ageSec !== null && ageSec <= 4.0
+            ? "#34d399"
+            : "#94a3b8";
+          ctx.textAlign = "right";
+          ctx.fillText(ageTxt, candX + fullW - 3.5, candY + 9.2);
+
+          // Line 2: What it sent (or status if waiting)
+          const sentLine =
+            node.id === 1
+              ? `GW·${status}`
+              : hasTx
+              ? `${st.lastTemp.toFixed(1)}° ${st.lastVib.toFixed(2)}g`
+              : `${status}·idle`;
+          ctx.font = "500 8px 'JetBrains Mono', monospace";
+          ctx.fillStyle = isSel
+            ? "#0f172a"
+            : status === "CRIT"
+            ? "#fca5a5"
+            : status === "WARN"
+            ? "#fde68a"
+            : hasTx
+            ? "#bae6fd"
+            : "#64748b";
+          ctx.textAlign = "left";
+          ctx.fillText(sentLine, candX + 4.5, candY + 18.0);
+
+          // Ultra-thin bottom freshness decay bar (1.5px)
+          if (ageSec !== null && !isSel) {
+            const freshFrac = Math.max(0.08, 1.0 - Math.min(1.0, ageSec / 16.0));
+            ctx.fillStyle = ageSec <= 4.0 ? "#10b981" : "#38bdf8";
+            ctx.fillRect(candX + 2, candY + fullH - 1.8, (fullW - 4) * freshFrac, 1.4);
+          }
+        } else {
+          // Ultra-compact 1-line mini-pill (~46x12px) when zoomed out / crowded so screen is never massive!
+          const miniTxt = `N${node.id}·${typeShort.slice(0, 4)}`;
+          const mw = 48;
+          const mh = 12;
+          const mx = sp.x - mw * 0.5;
+          const my = sp.y - 12;
+
+          let miniHit = false;
+          for (const b of occupied) {
+            if (mx < b.x + b.w && mx + mw > b.x && my < b.y + b.h && my + mh > b.y) {
+              miniHit = true;
+              break;
+            }
+          }
+          if (!miniHit) {
+            occupied.push({ x: mx, y: my, w: mw, h: mh });
+            ctx.fillStyle = "rgba(11, 18, 34, 0.72)";
+            ctx.strokeStyle = "rgba(100, 116, 139, 0.38)";
+            ctx.lineWidth = 0.7;
+            ctx.beginPath();
+            ctx.roundRect(mx, my, mw, mh, 3);
+            ctx.fill();
+            ctx.stroke();
+
+            ctx.fillStyle = dotCol;
+            ctx.beginPath();
+            ctx.arc(mx + 4.2, my + 6, 1.9, 0, Math.PI * 2);
+            ctx.fill();
+
+            ctx.font = "600 7.6px 'JetBrains Mono', monospace";
+            ctx.fillStyle = "#e2e8f0";
+            ctx.textAlign = "left";
+            ctx.fillText(miniTxt, mx + 7.8, my + 8.8);
+          }
+        }
       }
     }
 
@@ -982,15 +1155,37 @@ export class StudioRenderer3D {
       }
       if (hovered) {
         const st = state.nodeLive.get(hovered.id) || {};
-        const lines = [
-          `Node ${hovered.id}: ${hovered.role}`,
-          `Zone: ${hovered.zone} | Tier: ${hovered.tier.toUpperCase()}`,
+        const hasTx = st.lastTemp !== undefined;
+        const nowWallSec = performance.now() * 0.001;
+        const ageSec = hasTx
+          ? state.sourceMode === "replay" && st.lastSimSec !== undefined
+            ? Math.max(0, state.simClockSec - st.lastSimSec)
+            : Math.max(0, nowWallSec - (st.lastPacketWallSec || nowWallSec))
+          : null;
+        const statusStr =
           hovered.id === 1
-            ? `DODAG Root • Duty TX: ${hovered.tx_duty_pct}%`
-            : `Parent: N${st.parent || hovered.parent} (${st.hops || hovered.hops} hops) • RSSI: ${st.rssi ?? hovered.rssi} dBm • ETX: ${hovered.etx}`,
-          st.lastTemp !== undefined
-            ? `Latest: ${st.lastTemp.toFixed(1)}°C, ${st.lastVib.toFixed(2)}g • VoI ν=${(st.lastVoi || 0).toFixed(2)} [${st.lastAction || "—"}]`
-            : "Click to inspect or inject fault",
+            ? "ACTIVE GATEWAY"
+            : hovered.unreachable
+            ? "OFFLINE"
+            : !hasTx
+            ? "WAITING FOR TX"
+            : (st.lastVoi || 0) >= 0.7
+            ? "CRITICAL ALERT"
+            : (st.lastVoi || 0) >= 0.38
+            ? "WARNING DRIFT"
+            : "ONLINE (NOMINAL)";
+        const freshStr =
+          ageSec === null ? "No packet yet" : ageSec < 0.8 ? "Just transmitted (<1s ago)" : `${ageSec.toFixed(1)}s ago (Seq #${st.seq})`;
+        const lines = [
+          `N${hovered.id}: ${hovered.role} [${statusStr}]`,
+          `Sensor Type: ${hovered.sensor_type || hovered.tier.toUpperCase()} • Zone: ${hovered.zone}`,
+          hovered.id === 1
+            ? `Indoor Fog DODAG Root • Duty TX: ${hovered.tx_duty_pct}%`
+            : `Route: Parent N${st.parent || hovered.parent} (${st.hops || hovered.hops} hops) • RSSI: ${st.rssi ?? hovered.rssi} dBm • ETX: ${hovered.etx}`,
+          hasTx
+            ? `Sent: ${st.lastTemp.toFixed(1)}°C, ${st.lastVib.toFixed(2)}g, Bat ${st.bat ?? 100}% • VoI ν=${(st.lastVoi || 0).toFixed(2)} [${st.lastAction || "—"}]`
+            : "Sent: — (waiting for next CoAP cycle)",
+          `Transmission Age: ${freshStr}`,
         ];
         this._drawTooltip(ctx, hx + 14, hy + 12, lines, cssW, cssH);
       }

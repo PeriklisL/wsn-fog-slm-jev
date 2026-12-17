@@ -21,9 +21,9 @@
       <rt_max_refractions value="2" />
       <rt_max_reflections value="0" />
       <rt_max_diffractions value="0" />
-      <rt_refrac_coefficient value="-6.5" />
-      <rt_reflec_coefficient value="-5.0" />
-      <obstacle_attenuation value="-14.0" />
+      <rt_refrac_coefficient value="-8.45" />
+      <rt_reflec_coefficient value="-6.5" />
+      <obstacle_attenuation value="-18.2" />
       <captureEffect value="true" />
       <obstacles>
         <obst>0.00;0.00;200.00;0.40</obst>
@@ -266,7 +266,7 @@
       <show_channel>true</show_channel>
       <show_radios>true</show_radios>
       <show_arrow>true</show_arrow>
-      <background_image>/home/user/workspace/wsn/factory_200x50_floorplan.png</background_image>
+      <background_image>/home/periklis/wsn-fog-slm-jev/wsn/factory_200x50_floorplan.png</background_image>
       <back_start_x>0.0</back_start_x>
       <back_start_y>0.0</back_start_y>
       <back_width>200.0</back_width>

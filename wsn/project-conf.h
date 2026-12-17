@@ -14,10 +14,10 @@
 #define LOG_CONF_LEVEL_6LOWPAN                     LOG_LEVEL_WARN
 #define LOG_CONF_LEVEL_COAP                        LOG_LEVEL_WARN
 
-/* CoAP & uIP buffers (sized for 28-node multi-hop factory spine) */
+/* CoAP & uIP buffers (sized for 80-node multi-hop expanded factory + outdoor IoT site) */
 #define UIP_CONF_BUFFER_SIZE                       1280
-#define QUEUEBUF_CONF_NUM                          64
+#define QUEUEBUF_CONF_NUM                          128
 #define COAP_MAX_CHUNK_SIZE                        128
-#define COAP_MAX_OPEN_TRANSACTIONS                 12
+#define COAP_MAX_OPEN_TRANSACTIONS                 24
 
 #endif /* PROJECT_CONF_H_ */
